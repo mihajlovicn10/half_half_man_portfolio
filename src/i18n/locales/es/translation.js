@@ -1,3 +1,5 @@
+import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
+
 const translation = {
   nav: {
     home: 'Inicio',
@@ -383,9 +385,11 @@ Aprecio sinceramente su dedicación, capacidad de respuesta y experiencia técni
       projectGallery: "Galería del Proyecto",
       viewImage: "Ver Imagen",
       visitGithub: "Ver Repositorio en GitHub",
-      visitDemo: "Ver Demo en Vivo"
+      visitDemo: "Ver Demo en Vivo",
+      ...PROJECT_DETAIL_EXTRAS.es,
     },
     items: {
+      ...MINIVOD_ITEMS.es,
       portfolio: {
         title: "Dentro del Portafolio de Half Half Man",
         summary: "Un sitio full-stack seguro en React, Tailwind y Sanity — prueba de arquitectura limpia, velocidad y alcance multilingüe.",
@@ -719,6 +723,7 @@ Aprecio sinceramente su dedicación, capacidad de respuesta y experiencia técni
       privacypolicy: "Política de Privacidad"
     }
   },
+  comingSoon: COMING_SOON.es,
   chatbot: {
     title: 'Theo',
     welcome: "¡Hola! Mi nombre es Theo. Soy tu guía virtual en este sitio web. Si tienes preguntas sobre proyectos, servicios o la forma de trabajar de Half Half Man, estoy aquí para ayudarte. Sin prisa. Sin ruido. Solo las respuestas que necesitas.",

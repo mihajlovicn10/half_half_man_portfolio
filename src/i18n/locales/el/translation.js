@@ -1,3 +1,5 @@
+import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
+
 const translation = {
     home: { 
         
@@ -233,9 +235,11 @@ const translation = {
             projectGallery: 'Συλλογή Έργου',
             viewImage: 'Δείτε Εικόνα',
             visitGithub: 'Δείτε το Αποθετήριο στο Github',
-            visitDemo: 'Δείτε το Demo'
+            visitDemo: 'Δείτε το Demo',
+            ...PROJECT_DETAIL_EXTRAS.el,
         },
         items: {
+            ...MINIVOD_ITEMS.el,
             portfolio: {
                 title: 'Μέσα στο Portfolio του Half Half Man',
                 summary: 'Ένας ασφαλής, full-stack ιστότοπος σε React, Tailwind και Sanity — απόδειξη καθαρής αρχιτεκτονικής, ταχύτητας και πολυγλωσσικής εμβέλειας.',
@@ -619,6 +623,7 @@ const translation = {
             privacypolicy: "Πολιτική Απορρήτου"
         }
     },
+    comingSoon: COMING_SOON.el,
     chatbot: {
         title: 'Θεό',
         welcome: "Γεια σας! Το όνομά μου είναι Θεό. Είμαι ο εικονικός σας οδηγός σε αυτή την ιστοσελίδα. Αν έχετε ερωτήσεις για έργα, υπηρεσίες και τον τρόπο εργασίας του Half Half Man - είμαι εδώ για να βοηθήσω. Χωρίς βιασύνες. Χωρίς θόρυβο. Μόνο οι απαντήσεις που χρειάζεστε.",

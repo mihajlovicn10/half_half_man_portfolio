@@ -8,9 +8,12 @@ import welearngreekThumb from '../assets/images/Projects/List/wlg_home.png';
 import secureAccessThumb from '../assets/images/Projects/List/saf_login.png';
 import bughuntersThumb from '../assets/images/Projects/List/bht_home.png';
 import webflowThumb from '../assets/images/Projects/List/webflow_home.png';
+import minivodThumb from '../assets/images/Projects/List/minivod_home.png';
+import minivodMobileThumb from '../assets/images/Projects/List/minivod_mobile_home.png';
 import { useSEO } from '../hooks/useSEO';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import PageShell from '../components/layout/PageShell';
+import { sortProjectsNewestFirst } from '../data/projectSortOrder';
 
 const Projects = () => {
   const { t } = useTranslation();
@@ -33,7 +36,23 @@ const Projects = () => {
   const listTopRef = useRef(null);
   const didMountRef = useRef(false);
 
-  const projects = [
+  const projects = sortProjectsNewestFirst([
+    {
+      title: t('projects.items.minivod.title'),
+      slug: "minivod",
+      summary: t('projects.items.minivod.summary'),
+      thumbnail: minivodThumb,
+      tech: ['React', 'TypeScript', 'Django', 'PostgreSQL', 'Stripe', 'Lovable'],
+      types: ['OTT', 'SaaS'],
+    },
+    {
+      title: t('projects.items.minivodMobile.title'),
+      slug: "minivod-mobile",
+      summary: t('projects.items.minivodMobile.summary'),
+      thumbnail: minivodMobileThumb,
+      tech: ['React Native', 'TypeScript', 'Django', 'IAP', 'iOS', 'Android'],
+      types: ['OTT', 'Mobile'],
+    },
     {
       title: t('projects.items.portfolio.title'),
       slug: "portfolio",
@@ -74,7 +93,7 @@ const Projects = () => {
       tech: ['Webflow', 'Netlify', 'Design'],
       types: ['Marketing site'],
     }
-  ];
+  ]);
 
   const toggle = (slug) => {
     setExpandedSlug((prev) => (prev === slug ? null : slug));

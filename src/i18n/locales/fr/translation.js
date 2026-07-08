@@ -1,3 +1,5 @@
+import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
+
 const translation = {
   nav: {
     home: 'Accueil',
@@ -357,9 +359,11 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
       projectGallery: "Galerie du Projet",
       viewImage: "Voir l'Image",
       visitGithub: "Voir le Dépôt Github",
-      visitDemo: "Voir la Démo en Direct"
+      visitDemo: "Voir la Démo en Direct",
+      ...PROJECT_DETAIL_EXTRAS.fr,
     },
     items: {
+      ...MINIVOD_ITEMS.fr,
       portfolio: {
         title: "À l'Intérieur du Portfolio Half Half Man",
         summary: "Un site full-stack sécurisé en React, Tailwind et Sanity — la preuve d'une architecture propre, de la rapidité et d'une portée multilingue.",
@@ -692,6 +696,7 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
       privacypolicy: "Politique de Confidentialité"
     }
   },
+  comingSoon: COMING_SOON.fr,
   chatbot: {
     title: 'Theo',
     welcome: "Bonjour ! Je m'appelle Theo. Je suis votre guide virtuel sur ce site web. Si vous avez des questions sur les projets, les services et la façon de travailler de Half Half Man - je suis là pour vous aider. Pas de précipitation. Pas de bruit. Seulement les réponses dont vous avez besoin.",
