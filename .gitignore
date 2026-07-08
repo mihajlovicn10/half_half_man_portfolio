@@ -38,3 +38,7 @@ yarn-error.log*
 
 # OS generated files
 Thumbs.db
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars*
