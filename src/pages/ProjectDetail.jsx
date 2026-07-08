@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { FaGithub } from 'react-icons/fa';
+import { FaGithub, FaApple, FaGooglePlay } from 'react-icons/fa';
 import { useSEO } from '../hooks/useSEO';
 import { generateCanonicalUrl } from '../utils/seo';
 import { buildCreativeWork, buildBreadcrumbList } from '../utils/structuredData';
@@ -26,6 +26,17 @@ import webflowImage1 from '../assets/images/Projects/List/webflow_home.png';
 import webflowImage2 from '../assets/images/Projects/Detail/webflow_about.png';
 import webflowImage3 from '../assets/images/Projects/Detail/webflow_services.png';
 import webflowImage4 from '../assets/images/Projects/Detail/webflow_internship.png';
+import minivodImage1 from '../assets/images/Projects/Detail/minivod_showcase 1 .png';
+import minivodImage2 from '../assets/images/Projects/Detail/minivod_showcase_2.png';
+import minivodImage3 from '../assets/images/Projects/Detail/minivod_showcase_3.png';
+import minivodImage4 from '../assets/images/Projects/Detail/minivod_showcase_4 .png';
+import minivodImage5 from '../assets/images/Projects/Detail/minivod_showcase_5.png';
+import minivodMobileImage1 from '../assets/images/Projects/Detail/minivod_mobile_showcase_1 .png';
+import minivodMobileImage2 from '../assets/images/Projects/Detail/minivod_mobile_showcase_2.png';
+import minivodMobileImage3 from '../assets/images/Projects/Detail/minivod_mobile_showcase_3.png';
+import minivodMobileImage4 from '../assets/images/Projects/Detail/minivod_mobile_showcase_4.png';
+import minivodMobileImage5 from '../assets/images/Projects/Detail/minivod_mobile_showcase_5.png';
+import { getProjectSortOrder } from '../data/projectSortOrder';
 
 const ProjectDetail = () => {
   const { t } = useTranslation();
@@ -40,6 +51,98 @@ const ProjectDetail = () => {
     : 'https://half-half-man.com/projects';
 
   const projectsData = {
+    'minivod': {
+      title: t('projects.items.minivod.title'),
+      description: t('projects.items.minivod.description'),
+      technologies: [
+        "React 18", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query",
+        "React Router", "i18next", "Axios", "Django 5.2", "Django REST Framework",
+        "SimpleJWT", "PostgreSQL", "Stripe", "Apple StoreKit 2", "Google Play Billing",
+        "Google OAuth", "Facebook OAuth", "Sign in with Apple", "SproutVideo", "Bunny CDN",
+        "Lovable", "Heroku", "Codemagic", "TestFlight"
+      ],
+      types: ['OTT', 'SaaS'],
+      caseStudy: {
+        context: t('projects.items.minivod.description'),
+        goals: t('projects.items.minivod.features', { returnObjects: true }),
+        constraints: t('projects.items.minivod.challenges', { returnObjects: true }),
+        approach: t('projects.items.minivod.solutions', { returnObjects: true }),
+        results: [
+          'Production API on Heroku serving catalog, auth, subscriptions, and playback for web and mobile.',
+          '20+ routed web pages — from splash and catalog to profile, plans, checkout, and legal compliance.',
+          'Full subscription commerce — Stripe on web; plan tiers with cancel-at-period-end in profile.',
+          'Dynamic catalog — series, episodes, categories, and featured sections driven by the API.',
+          'iOS app on TestFlight — native client with in-app billing validation and Apple-compliant account deletion.',
+          'Backend test coverage across auth, OAuth, subscriptions, billing, and account deletion.',
+        ],
+        stack: {
+          frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'Lovable'],
+          backend: ['Django REST Framework', 'PostgreSQL', 'SimpleJWT', 'Heroku'],
+          security: ['OAuth 2.0', 'JWT refresh rotation', 'Rate limiting', 'CSP', 'Account deletion'],
+          ops: ['Codemagic', 'TestFlight (iOS beta)'],
+        },
+        metrics: ['Web + API + iOS clients', '3 languages (EN / EL / AR)'],
+      },
+      features: t('projects.items.minivod.features', { returnObjects: true }),
+      challenges: t('projects.items.minivod.challenges', { returnObjects: true }),
+      solutions: t('projects.items.minivod.solutions', { returnObjects: true }),
+      images: [
+        minivodImage1,
+        minivodImage2,
+        minivodImage3,
+        minivodImage4,
+        minivodImage5,
+      ],
+      liveDemo: 'https://www.minivod.com/home',
+      liveDemoLabelKey: 'projects.detail.visitLiveSite',
+    },
+    'minivod-mobile': {
+      title: t('projects.items.minivodMobile.title'),
+      description: t('projects.items.minivodMobile.description'),
+      technologies: [
+        "React Native 0.85", "React 19", "TypeScript", "React Navigation",
+        "Zustand", "Axios", "react-native-iap", "StoreKit 2", "Google Play Billing",
+        "Sign in with Apple", "Google Sign-In", "react-native-keychain", "AsyncStorage",
+        "i18next", "react-native-localize", "react-native-webview", "Jest",
+        "Django REST Framework", "SimpleJWT", "Heroku",
+        "Codemagic", "TestFlight", "Google Play Console", "Xcode", "Gradle"
+      ],
+      types: ['OTT', 'Mobile'],
+      caseStudy: {
+        context: t('projects.items.minivodMobile.description'),
+        goals: t('projects.items.minivodMobile.features', { returnObjects: true }),
+        constraints: t('projects.items.minivodMobile.challenges', { returnObjects: true }),
+        approach: t('projects.items.minivodMobile.solutions', { returnObjects: true }),
+        results: [
+          'Feature-complete, store-compliant streaming app for iOS and Android built from the ground up.',
+          'Full subscription lifecycle — product discovery, purchase, receipt validation, restore, and episode gating.',
+          'App Store compliance resolved across account deletion, subscription disclosures, and resilient IAP handling.',
+          'Trilingual RTL-capable UX with email, Apple, and Google auth working on both platforms.',
+          'Repeatable release pipeline — Codemagic to TestFlight and Play closed testing, plus local StoreKit test harness.',
+        ],
+        stack: {
+          frontend: ['React Native', 'TypeScript', 'React Navigation', 'Zustand', 'react-native-iap'],
+          backend: ['Django REST Framework', 'JWT', 'Heroku', 'Receipt validation'],
+          security: ['Keychain', 'Sign in with Apple', 'Google Sign-In', 'Account deletion', 'Token blacklist'],
+          ops: ['Codemagic', 'TestFlight', 'Google Play Console', 'StoreKit configuration'],
+        },
+        metrics: ['2 platforms (iOS + Android)', '170+ store regions', '3 languages (EN / EL / AR)'],
+      },
+      features: t('projects.items.minivodMobile.features', { returnObjects: true }),
+      challenges: t('projects.items.minivodMobile.challenges', { returnObjects: true }),
+      solutions: t('projects.items.minivodMobile.solutions', { returnObjects: true }),
+      images: [
+        minivodMobileImage1,
+        minivodMobileImage2,
+        minivodMobileImage3,
+        minivodMobileImage4,
+        minivodMobileImage5,
+      ],
+      storeDownloadLinks: [
+        { to: '/coming-soon/app-store', labelKey: 'projects.detail.downloadAppStore', icon: 'app-store' },
+        { to: '/coming-soon/google-play', labelKey: 'projects.detail.downloadGooglePlay', icon: 'google-play' },
+      ],
+    },
     'portfolio': {
       title: t('projects.items.portfolio.title'),
       description: t('projects.items.portfolio.description'),
@@ -288,14 +391,17 @@ const ProjectDetail = () => {
     );
   }
 
-  const allProjectsList = Object.entries(projectsData).map(([s, p]) => ({
-    slug: s,
-    title: p.title,
-    description: p.description,
-    types: p.types || [],
-    tech: Array.isArray(p.technologies) ? p.technologies : [],
-    image: Array.isArray(p.images) ? p.images[0] : null,
-  }));
+  const allProjectsList = Object.entries(projectsData)
+    .map(([s, p]) => ({
+      slug: s,
+      title: p.title,
+      description: p.description,
+      types: p.types || [],
+      tech: Array.isArray(p.technologies) ? p.technologies : [],
+      image: Array.isArray(p.images) ? p.images[0] : null,
+      sortOrder: getProjectSortOrder(s),
+    }))
+    .sort((a, b) => b.sortOrder - a.sortOrder);
 
   const normalize = (v) => (v || '').toString().toLowerCase();
   const setFrom = (arr) => new Set((arr || []).map(normalize));
@@ -495,12 +601,29 @@ const ProjectDetail = () => {
         </motion.div>
 
         {/* Links */}
+        {(project.githubLink || project.liveDemo || (Array.isArray(project.storeDownloadLinks) && project.storeDownloadLinks.length > 0)) && (
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
           className="flex flex-wrap gap-4 justify-center"
         >
+          {Array.isArray(project.storeDownloadLinks) && project.storeDownloadLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-primary-dark transition-colors duration-300 group"
+            >
+              {link.icon === 'app-store' && (
+                <FaApple className="mr-2 w-5 h-5 transform group-hover:scale-110 transition-transform" />
+              )}
+              {link.icon === 'google-play' && (
+                <FaGooglePlay className="mr-2 w-5 h-5 transform group-hover:scale-110 transition-transform" />
+              )}
+              {t(link.labelKey)}
+            </Link>
+          ))}
+          {project.githubLink && (
           <a 
             href={project.githubLink}
             target="_blank"
@@ -510,15 +633,19 @@ const ProjectDetail = () => {
             {t('projects.detail.visitGithub')}
             <FaGithub className="ml-2 w-5 h-5 transform group-hover:scale-110 transition-transform" />
           </a>
+          )}
+          {project.liveDemo && (
           <a 
             href={project.liveDemo}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-primary-dark transition-colors duration-300"
           >
-            {t('projects.detail.visitDemo')}
+            {t(project.liveDemoLabelKey || 'projects.detail.visitDemo')}
           </a>
+          )}
         </motion.div>
+        )}
 
         {/* Related projects */}
         {relatedProjects.length > 0 && (

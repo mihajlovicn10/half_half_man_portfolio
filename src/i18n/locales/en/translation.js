@@ -297,9 +297,69 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       projectGallery: "Project Gallery",
       viewImage: "View Image",
       visitGithub: "View Github Repository",
-      visitDemo: "View Live Demo"
+      visitDemo: "View Live Demo",
+      visitLiveSite: "Visit site",
+      downloadAppStore: "Download on the App Store",
+      downloadGooglePlay: "Get it on Google Play"
     },
     items: {
+      minivod: {
+        title: "Streaming, End to End",
+        summary: "A multilingual OTT web app for premium short-form series — React, Django REST, Stripe checkout, and a subscription-ready viewer experience.",
+        description: "MiniVod is a commercial video-on-demand product built for ViewMini — premium short-form series and films for English, Greek, and Arabic audiences. What began as an AI-assisted frontend scaffold grew into a production system: a React SPA hosted on Lovable, a Django REST API on Heroku, and a native iOS app with TestFlight beta distribution.",
+        features: [
+          "Catalog, search, series detail, and episodic playback with embedded streaming (SproutVideo / Bunny CDN).",
+          "Full authentication — registration, login, password reset, Google/Facebook/Apple OAuth, and JWT session persistence.",
+          "Subscription monetization — Stripe Checkout on web; App Store and Google Play in-app purchases on mobile.",
+          "Multilingual UX — English, Greek, and Arabic with RTL layout support.",
+          "Account hub — profile editing, watchlist, viewing history, subscription management, and account deletion.",
+          "Native iOS client — StoreKit billing, Apple-compliant account deletion, and TestFlight beta distribution.",
+          "API-first entitlement model — one backend decides who can play what for web and mobile clients.",
+          "Compliance and hardening — cookie consent, security headers, rate limiting, and Apple account-deletion requirements."
+        ],
+        challenges: [
+          "Integrating a UI-first codebase with a Django API built in parallel — replacing mocks with live data incrementally.",
+          "Serving the Lovable-hosted web app, local dev, and native iOS clients from one API with correct CORS and per-environment OAuth clients.",
+          "Independent release tracks — Lovable web deploys, Heroku API migrations, and iOS builds (Codemagic → TestFlight) ship on separate schedules.",
+          "Embedding third-party video instead of self-hosting — playback URLs and gating logic must stay consistent.",
+          "JWT security at scale — short-lived access tokens, refresh rotation, blacklist, and hard rejection of deleted accounts."
+        ],
+        solutions: [
+          "Modular Django apps — authentication, content, subscriptions, billing, and engagement behind a versioned REST API.",
+          "Typed React client — TanStack Query, Axios interceptors, route guards, lazy-loaded routes, and vendor code splitting.",
+          "Unified billing — Stripe on web; StoreKit 2 JWS validation for iOS; shared entitlement helpers across channels.",
+          "ActiveUserJWTAuthentication and scoped throttling on auth and payment endpoints.",
+          "i18next with RTL document switching; sanitized errors and OWASP-aligned security headers on the Lovable-hosted web app."
+        ]
+      },
+      minivodMobile: {
+        title: "Native Streams, Shipped",
+        summary: "A cross-platform streaming app for iOS and Android — React Native, native in-app purchases, and store-ready auth in EN, EL, and AR.",
+        description: "MiniVod Mobile is the native client for ViewMini's licensed VOD catalog — films and series aimed at Greek, English, and Arabic audiences across 170+ App Store and Play regions. Built in React Native against the same Django REST backend as the web product, it delivers native subscriptions, multi-provider sign-in, and the compliance bar both stores demand.",
+        features: [
+          "Production streaming client targeting App Store and Google Play with episodic playback and entitlement gating.",
+          "Native monetization — auto-renewable subscriptions and one-time access passes via App Store and Play Billing.",
+          "Flexible sign-in — email/password, Sign in with Apple, and Google Sign-In on both platforms.",
+          "Trilingual, RTL-aware UX — English, Greek, and Arabic with device-locale detection.",
+          "Store compliance end-to-end — privacy disclosures, subscription terms, account deletion, and content-rights metadata.",
+          "Resilient subscriptions UI — plan cards that never dead-end when the store is slow or unavailable.",
+          "Secure sessions — Keychain-backed tokens, refresh rotation with blacklist, and in-app account deletion."
+        ],
+        challenges: [
+          "Independent App Store and Play review gates — account deletion, IAP handling, and subscription disclosures each block launch on their own.",
+          "Native IAP only resolves under correct commercial agreements — banking, tax, and Paid Applications setup must be reflected in resilient UI.",
+          "Regulatory overhead — EU Digital Services Act trader verification and cross-border legal-entity setup (UAE/Greece).",
+          "Shipping without a local native toolchain — signing, versioning, and store uploads must be reproducible through CI/CD.",
+          "Arabic RTL plus correct pluralization and locale formatting across navigation, billing, and playback flows."
+        ],
+        solutions: [
+          "React Native (new architecture) with typed React Navigation, Zustand state, and a normalized Axios service layer.",
+          "Billing facade abstracting native store, mock, and Stripe modes — unified catalog with backend receipt validation.",
+          "Subscriptions screen hardened for review — fetch timeouts, inline retry, and always-visible Privacy/EULA links.",
+          "Platform OAuth pipeline for Apple and Google; Keychain token storage with tested account-deletion flow.",
+          "i18next with RTL support; Codemagic builds for TestFlight and Google Play closed testing, plus local StoreKit harness."
+        ]
+      },
       portfolio: {
         title: "Inside the Half Half Man Portfolio",
         summary: "A secure, full-stack site in React, Tailwind, and Sanity — proof of clean architecture, speed, and multilingual reach.",
@@ -524,6 +584,14 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
     contact: [
       "Half Half Man is quite eager to talk. If you want to get in touch, you can send a message or schedule a call with Half Half Man!"
     ]
+  },
+  comingSoon: {
+    title: 'COMING SOON',
+    appStoreKicker: 'MiniVod for iOS is in final review — the App Store listing goes live shortly.',
+    googlePlayKicker: 'MiniVod for Android is wrapping up release — Google Play availability is just ahead.',
+    defaultKicker: 'This download is not available yet. Check back soon.',
+    backToProject: 'Back to MiniVod Mobile',
+    backToProjects: 'All projects',
   },
   common: {
     loading: 'Loading...',

@@ -1,3 +1,5 @@
+import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
+
 const translation = {
   nav: {
     home: 'Startseite',
@@ -376,9 +378,11 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
       previousImage: 'Vorheriges Bild',
       nextImage: 'Nächstes Bild',
       visitGithub: 'Code auf GitHub',
-      visitDemo: 'Live-Demo'
+      visitDemo: 'Live-Demo',
+      ...PROJECT_DETAIL_EXTRAS.de,
     },
     items: {
+      ...MINIVOD_ITEMS.de,
       ecommerce: {
         title: 'Sichere E-Commerce-Plattform',
         description: 'Ein vollständiger Web-Shop mit Login, Admin, Zahlungen und mehr.',
@@ -729,6 +733,7 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
       privacypolicy: "Datenschutzrichtlinie"
     }
   },
+  comingSoon: COMING_SOON.de,
   chatbot: {
     title: 'Theo',
     welcome: "Hallo! Mein Name ist Theo. Ich bin dein virtueller Assistent auf dieser Website. Wenn du Fragen zu Projekten, Dienstleistungen oder zur Arbeitsweise von Half Half Man hast – ich bin hier, um zu helfen. Kein Stress. Kein Lärm. Nur die Antworten, die du brauchst.",

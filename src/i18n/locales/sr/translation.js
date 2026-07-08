@@ -1,3 +1,5 @@
+import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
+
 const translation = {
     home: {
         
@@ -410,9 +412,11 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             projectGallery: 'Galerija projekta',
             viewImage: 'Pogledaj sliku',
             visitGithub: 'Pogledaj Github repozitorijum',
-            visitDemo: 'Pogledaj demo'
+            visitDemo: 'Pogledaj demo',
+            ...PROJECT_DETAIL_EXTRAS.sr,
         },
         items: {
+            ...MINIVOD_ITEMS.sr,
             portfolio: {
                 title: 'Unutar Half Half Man portfolija',
                 summary: 'Bezbedan, full-stack sajt u React-u, Tailwind-u i Sanity-ju — dokaz čiste arhitekture, brzine i višejezičnog dometa.',
@@ -675,6 +679,7 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             contact: 'Za sva pitanja ili nedoumice u vezi sa privatnošću, kontaktirajte nas putem naše sigurne kontakt forme.'
         }
     },
+    comingSoon: COMING_SOON.sr,
     chatbot: {
         title: 'Teo',
         welcome: 'Zdravo! Moje ime je Teo. Ja sam vaš virtuelni vodič na ovom sajtu. Ako imate pitanja o projektima, uslugama i načinu rada Half Half Man-a — tu sam da pomognem. Bez žurbe. Bez buke. Samo odgovori koji su vam potrebni.',

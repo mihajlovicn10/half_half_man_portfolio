@@ -22,27 +22,27 @@ export const TECH_STACK_CATEGORY_META = {
 // Tool keys must match translation keys used in TechStackDetail.jsx
 export const TECH_STACK_TOOL_RELATED = {
   backendSystems: {
-    projects: ['welearngreek', 'secureaccess', 'bughunters'],
+    projects: ['minivod', 'minivod-mobile', 'welearngreek', 'secureaccess', 'bughunters'],
     posts: [],
   },
   frontendEngineering: {
-    projects: ['portfolio', 'welearngreek'],
+    projects: ['minivod', 'minivod-mobile', 'portfolio', 'welearngreek'],
     posts: [],
   },
   apiIntegration: {
-    projects: ['welearngreek', 'secureaccess'],
+    projects: ['minivod', 'minivod-mobile', 'welearngreek', 'secureaccess'],
     posts: [],
   },
   databasesPersistence: {
-    projects: ['welearngreek'],
+    projects: ['minivod', 'welearngreek'],
     posts: [],
   },
   deploymentArchitecture: {
-    projects: ['portfolio', 'webflow'],
+    projects: ['minivod', 'minivod-mobile', 'portfolio', 'webflow'],
     posts: [],
   },
   architectureSystemsThinking: {
-    projects: ['portfolio'],
+    projects: ['minivod', 'minivod-mobile', 'portfolio'],
     posts: [],
   },
 
@@ -68,12 +68,12 @@ export const TECH_STACK_TOOL_RELATED = {
     posts: [],
   },
   secureCodingAudits: {
-    projects: ['portfolio', 'secureaccess'],
+    projects: ['minivod', 'minivod-mobile', 'portfolio', 'secureaccess'],
     posts: [],
   },
 
   performanceOptimization: {
-    projects: ['portfolio'],
+    projects: ['minivod', 'portfolio'],
     posts: [],
   },
   uptimeStability: {

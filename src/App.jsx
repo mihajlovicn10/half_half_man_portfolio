@@ -16,6 +16,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import { initGA, trackPageView } from './utils/analytics';
 import TechStackDetail from './pages/TechStackDetail';
 import NotFound from './pages/NotFound';
+import ComingSoon from './pages/ComingSoon';
 import Chatbot from './components/Chatbot';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import './App.css'
@@ -145,6 +146,7 @@ const App = () => {
                 <Route path="/tech-stack/:category" element={<TechStackDetail />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/projects/:slug" element={<ProjectDetail />} />
+                <Route path="/coming-soon/:platform" element={<ComingSoon />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/contact" element={<Contact />} />
