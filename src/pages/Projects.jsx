@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import portfolioThumb from '../assets/images/Projects/List/portfolio_screenshot.png';
@@ -10,22 +9,13 @@ import bughuntersThumb from '../assets/images/Projects/List/bht_home.png';
 import webflowThumb from '../assets/images/Projects/List/webflow_home.png';
 import minivodThumb from '../assets/images/Projects/List/minivod_home.png';
 import minivodMobileThumb from '../assets/images/Projects/List/minivod_mobile_home.png';
-import { useSEO } from '../hooks/useSEO';
+import Seo from '../components/common/Seo';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import PageShell from '../components/layout/PageShell';
 import { sortProjectsNewestFirst } from '../data/projectSortOrder';
 
 const Projects = () => {
   const { t } = useTranslation();
-  
-  // SEO meta tags for Projects page
-  useSEO({
-    title: 'Projects | Half Half Man - Web Development Portfolio',
-    description: 'Explore my portfolio of web development and security projects. From modern web applications to cybersecurity solutions.',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website'
-  });
-
 
   const [expandedSlug, setExpandedSlug] = useState(null);
   const [query, setQuery] = useState('');
@@ -233,18 +223,15 @@ const Projects = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{t('projects.meta.title')}</title>
-        <meta name="description" content={t('projects.meta.description')} />
-        <script type="application/ld+json">
-          {JSON.stringify(
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Projects', url: '/projects' },
-            ])
-          )}
-        </script>
-      </Helmet>
+      <Seo
+        title={t('seo.projects.title')}
+        description={t('seo.projects.description')}
+        path="/projects"
+        jsonLd={buildBreadcrumbList([
+          { name: 'Home', url: '/' },
+          { name: 'Projects', url: '/projects' },
+        ])}
+      />
       <PageShell>
         <section className="w-full py-16">
           <div ref={listTopRef} className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">

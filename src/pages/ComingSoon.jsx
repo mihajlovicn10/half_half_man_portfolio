@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useSEO } from '../hooks/useSEO';
+import Seo from '../components/common/Seo';
 import PageShell from '../components/layout/PageShell';
 
 const ComingSoon = () => {
@@ -16,17 +16,9 @@ const ComingSoon = () => {
       ? 'comingSoon.googlePlayKicker'
       : 'comingSoon.defaultKicker';
 
-  useSEO({
-    title: `${t('comingSoon.title')} | Half Half Man`,
-    description: t(kickerKey),
-    noindex: true,
-    nofollow: true,
-    type: 'website',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-  });
-
   return (
     <PageShell className="flex items-center justify-center">
+      <Seo title={t('comingSoon.title')} description={t(kickerKey)} noindex />
       <div className="max-w-2xl mx-auto px-6 pt-28 sm:pt-36 lg:pt-40 pb-24 text-center">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-mono tracking-tight text-primary">
           {t('comingSoon.title')}

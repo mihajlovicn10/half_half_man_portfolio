@@ -1,23 +1,22 @@
 import { PortableText } from '@portabletext/react';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { client } from '../utils/sanityClient';
-import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import { toast } from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
-import { useSEO } from '../hooks/useSEO';
-import { generateCanonicalUrl } from '../utils/seo';
+import Seo from '../components/common/Seo';
 import { buildBlogPosting, buildBreadcrumbList } from '../utils/structuredData';
 import { track } from '../utils/events';
 import PageShell from '../components/layout/PageShell';
+import NotFound from './NotFound';
 
 const BlogPost = () => {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [notFound, setNotFound] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const hasTrackedViewRef = useRef(false);
   const { i18n } = useTranslation();
@@ -29,29 +28,19 @@ const BlogPost = () => {
     return `${url}${hasQuery ? '&' : '?'}w=1200&h=630&fit=crop&auto=format`;
   };
 
-  // SEO meta tags for Blog Post page - will be updated when post is loaded
-  useSEO({
-    title: post ? `${post.title} | Half Half Man Blog` : 'Blog Post | Half Half Man',
-    description: post ? (post.excerpt || `Read ${post.title} on Half Half Man Blog`) : 'Blog post on Half Half Man',
-    image: getOgImageUrl(post?.mainImage?.asset?.url) || 'https://half-half-man.com/images/og-image.jpg',
-    type: 'article'
-  });
-
   useEffect(() => {
     const onLangChange = () => setLang(i18n.language);
     i18n.on('languageChanged', onLangChange);
     return () => i18n.off('languageChanged', onLangChange);
   }, [i18n]);
 
-  const canonicalUrl = typeof window !== 'undefined'
-    ? generateCanonicalUrl(window.location.pathname)
-    : 'https://half-half-man.com/blog';
-
   useEffect(() => {
     const fetchPost = async () => {
       try {
+        setNotFound(false);
         const query = `*[_type == "post" && slug.current == $slug][0]{
           _id,
+          _updatedAt,
           "title": coalesce(title.${i18n.language}, title.rs, title.sr, title.en),
           slug,
           author->{name, image{asset->{url}}},
@@ -71,7 +60,7 @@ const BlogPost = () => {
         const result = await Promise.race([fetchPromise, timeoutPromise]);
         
         if (!result) {
-          setError('Post not found');
+          setNotFound(true);
           return;
         }
 
@@ -155,9 +144,14 @@ const BlogPost = () => {
     );
   }
 
+  if (notFound) {
+    return <NotFound />;
+  }
+
   if (error) {
     return (
       <PageShell>
+        <Seo title="Blog Post" noindex />
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
           <motion.div 
             initial={{ opacity: 0 }}
@@ -178,40 +172,40 @@ const BlogPost = () => {
     );
   }
 
+  const postTitle = typeof post.title === 'object' ? post.title[i18n.language] || post.title.en : post.title;
+  const postDescription = post.excerpt || `Read ${postTitle} on the Half Half Man blog.`;
+  const ogImage = getOgImageUrl(post.mainImage?.asset?.url) || undefined;
+
   return (
     <>
-      <Helmet>
-        <title>{typeof post?.title === 'object' ? post.title[i18n.language] || post.title.en : post?.title} | Half Half Man Blog</title>
-        
-        {/* Basic meta tags */}
-        <meta name="description" content={post?.excerpt || `Read ${typeof post?.title === 'object' ? post.title[i18n.language] || post.title.en : post?.title} on Half Half Man Blog`} />
-        <meta name="author" content={post?.author?.name || 'Half Half Man'} />
+      <Seo
+        title={postTitle}
+        description={postDescription}
+        path={`/blog/${slug}`}
+        image={ogImage}
+        imageAlt={postTitle}
+        type="article"
+        publishedTime={post.publishedAt}
+        modifiedTime={post._updatedAt}
+        jsonLd={[
+          buildBlogPosting({
+            headline: postTitle,
+            description: postDescription,
+            imageUrl: ogImage || 'https://half-half-man.com/images/og-image.jpg',
+            datePublished: post.publishedAt,
+            authorName: post.author?.name || 'Half Half Man',
+            url: `/blog/${slug}`,
+            publisherName: 'Half Half Man',
+            publisherLogoUrl: 'https://half-half-man.com/images/og-image.jpg',
+          }),
+          buildBreadcrumbList([
+            { name: 'Home', url: '/' },
+            { name: 'Blog', url: '/blog' },
+            { name: postTitle, url: `/blog/${slug}` },
+          ]),
+        ]}
+      />
 
-        {/* JSON-LD structured data */}
-        <script type="application/ld+json">
-          {JSON.stringify([
-            buildBlogPosting({
-              headline: typeof post?.title === 'object' ? post.title[i18n.language] || post.title.en : post?.title,
-              description: post?.excerpt || `Read ${typeof post?.title === 'object' ? post.title[i18n.language] || post.title.en : post?.title} on Half Half Man Blog`,
-              imageUrl: getOgImageUrl(post?.mainImage?.asset?.url) || 'https://half-half-man.com/images/og-image.jpg',
-              datePublished: post?.publishedAt,
-              authorName: post?.author?.name || 'Half Half Man',
-              url: canonicalUrl,
-              publisherName: 'Half Half Man',
-              publisherLogoUrl: 'https://half-half-man.com/images/og-image.jpg',
-            }),
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Blog', url: '/blog' },
-              {
-                name: typeof post?.title === 'object' ? post.title[i18n.language] || post.title.en : post?.title,
-                url: `/blog/${slug}`,
-              },
-            ]),
-          ])}
-        </script>
-      </Helmet>
-      
       <PageShell>
         <article className="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-32 pb-24">
           <motion.div 

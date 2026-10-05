@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
+import Seo from '../components/common/Seo';
+import { motion } from 'framer-motion';
+import Collapsible from '../components/common/Collapsible';
 import { useTranslation } from 'react-i18next';
 import PageShell from '../components/layout/PageShell';
+
+// Bump this whenever the policy text in the translation files changes.
+const PRIVACY_POLICY_UPDATED = '2026-10-05T12:00:00Z';
 
 const PrivacyPolicy = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -14,10 +18,7 @@ const PrivacyPolicy = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{t('privacy.meta.title')}</title>
-        <meta name="description" content={t('privacy.meta.description')} />
-      </Helmet>
+      <Seo title={t('seo.privacy.title')} description={t('seo.privacy.description')} path="/privacy-policy" />
       <PageShell>
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
@@ -35,7 +36,7 @@ const PrivacyPolicy = () => {
             transition={{ duration: 0.8 }}
           >
             {t('privacy.lastUpdated', { 
-              date: new Date().toLocaleDateString(i18n.language, { 
+              date: new Date(PRIVACY_POLICY_UPDATED).toLocaleDateString(i18n.language, { 
                 month: 'long', 
                 day: 'numeric', 
                 year: 'numeric' 
@@ -64,10 +65,10 @@ const PrivacyPolicy = () => {
               >
                 <motion.button
                   onClick={() => toggleSection(index)}
-                  className="w-full px-8 py-6 text-left flex justify-between items-center bg-white hover:bg-tertiary/5 transition-colors focus:outline-none"
+                  className="w-full px-8 py-6 text-left flex justify-between items-center bg-white hover:bg-tertiary/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
                   whileHover={{ scale: 1.01 }}
                   transition={{ type: "spring", stiffness: 400 }}
-                  style={{ borderBottom: 'none', outline: 'none' }}
+                  style={{ borderBottom: 'none' }}
                   aria-expanded={openIndex === index}
                   aria-controls={`privacy-section-${section.id || index}`}
                   id={`privacy-title-${section.id || index}`}
@@ -97,46 +98,17 @@ const PrivacyPolicy = () => {
                   </motion.div>
                 </motion.button>
                 
-                <AnimatePresence mode="wait">
-                  {openIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ 
-                        height: "auto", 
-                        opacity: 1,
-                        transition: {
-                          height: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.25, ease: "linear" }
-                        }
-                      }}
-                      exit={{ 
-                        height: 0, 
-                        opacity: 0,
-                        transition: {
-                          height: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.15, ease: "linear" }
-                        }
-                      }}
-                      className="overflow-hidden"
-                      style={{ borderTop: 'none' }}
-                      id={`privacy-section-${section.id || index}`}
-                      role="region"
-                      aria-labelledby={`privacy-title-${section.id || index}`}
-                    >
-                      <motion.div 
-                        className="px-8 pb-6"
-                        initial={{ y: -10, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -10, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <div className="p-6">
-                          <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">{section.content}</p>
-                        </div>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <Collapsible
+                  isOpen={openIndex === index}
+                  id={`privacy-section-${section.id || index}`}
+                  labelledBy={`privacy-title-${section.id || index}`}
+                >
+                  <div className="px-8 pb-6">
+                    <div className="p-6">
+                      <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">{section.content}</p>
+                    </div>
+                  </div>
+                </Collapsible>
               </motion.div>
             ))}
           </motion.div>

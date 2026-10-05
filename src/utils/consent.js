@@ -13,7 +13,9 @@ export const getConsent = () => {
     const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     if (!raw) return { ...defaultConsent };
     const parsed = JSON.parse(raw);
-    return { ...defaultConsent, ...parsed, necessary: true };
+    // Drop legacy AdSense `ads` flag from older consent payloads.
+    const { ads: _legacyAds, ...rest } = parsed;
+    return { ...defaultConsent, ...rest, necessary: true };
   } catch {
     return { ...defaultConsent };
   }
@@ -52,22 +54,18 @@ export const onConsentChange = (handler) => {
 
 export const hasAnalyticsConsent = () => getConsent().analytics === true;
 
-let gtmLoaded = false;
-export const ensureGtmLoaded = (containerId) => {
+// Reopens the cookie banner (e.g. from the footer) so visitors can change or
+// withdraw consent as easily as they gave it.
+const OPEN_SETTINGS_EVENT = 'hhm:open-consent-settings';
+
+export const openConsentSettings = () => {
   if (typeof window === 'undefined') return;
-  if (!containerId) return;
-  if (gtmLoaded) return;
-  if (!hasAnalyticsConsent()) return;
+  window.dispatchEvent(new CustomEvent(OPEN_SETTINGS_EVENT));
+};
 
-  // Basic GTM bootstrap. (Noscript iframe is optional for SPAs.)
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`;
-  document.head.appendChild(script);
-
-  gtmLoaded = true;
+export const onOpenConsentSettings = (handler) => {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener(OPEN_SETTINGS_EVENT, handler);
+  return () => window.removeEventListener(OPEN_SETTINGS_EVENT, handler);
 };
 

@@ -1,27 +1,49 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ensureGtmLoaded,
   getConsent,
   onConsentChange,
+  onOpenConsentSettings,
   setConsent,
 } from '../../utils/consent';
-import { initGA } from '../../utils/analytics';
-
-const GTM_CONTAINER_ID = 'GTM-MSWNC7DL';
+import { initGA, revokeAnalyticsConsent } from '../../utils/analytics';
+import { isPrerendering } from '../../utils/prerender';
 
 const CookieBanner = () => {
   const [consent, setConsentState] = useState(() => getConsent());
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isReopened, setIsReopened] = useState(false);
+  // Render only after mount so prerendered HTML never contains the banner and
+  // hydration matches; returning visitors who already chose never see a flash.
+  const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => onConsentChange(setConsentState), []);
+  useEffect(() => setIsMounted(true), []);
+
+  useEffect(
+    () =>
+      onConsentChange((next) => {
+        setConsentState(next);
+        setIsReopened(false);
+      }),
+    []
+  );
+
+  useEffect(
+    () =>
+      onOpenConsentSettings(() => {
+        setIsReopened(true);
+        setIsExpanded(true);
+      }),
+    []
+  );
 
   // Side effects after consent.
   useEffect(() => {
     if (!consent?.decided) return;
     if (consent.analytics) {
       initGA();
-      ensureGtmLoaded(GTM_CONTAINER_ID);
+    } else {
+      revokeAnalyticsConsent();
     }
   }, [consent?.decided, consent?.analytics]);
 
@@ -35,7 +57,8 @@ const CookieBanner = () => {
   const [draft, setDraft] = useState(model);
   useEffect(() => setDraft(model), [model]);
 
-  if (consent?.decided) return null;
+  if (!isMounted || isPrerendering()) return null;
+  if (consent?.decided && !isReopened) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60]">

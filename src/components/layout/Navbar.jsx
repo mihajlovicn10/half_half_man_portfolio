@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import logo from '../../assets/logo/hhm_logo.png';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 
 const Navbar = () => {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -92,8 +93,9 @@ const Navbar = () => {
             className="h-16 md:h-20 w-auto"
             src={logo}
             alt={t('common.logoAlt')}
-            loading="lazy"
-            decoding="async"
+            width="80"
+            height="80"
+            fetchpriority="high"
           />
         </Link>
 
@@ -106,7 +108,7 @@ const Navbar = () => {
                 to={item.path}
                 onClick={(e) => handleNavClick(item, e)}
                 className="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group"
-                aria-current={window.location.pathname === item.path ? 'page' : undefined}
+                aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
               >
                 {item.name}
                 <span 
@@ -159,7 +161,7 @@ const Navbar = () => {
                       className="block px-4 py-2 text-muted hover:text-tertiary transition-all duration-200 hover:bg-secondary/10 relative group"
                       onClick={() => setIsDropdownOpen(false)}
                       role="menuitem"
-                      aria-current={window.location.pathname === item.path ? 'page' : undefined}
+                      aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
                     >
                       {item.name}
                       <span 
@@ -184,7 +186,7 @@ const Navbar = () => {
           <button
             ref={menuButtonRef}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="inline-flex items-center justify-center p-2 rounded-md text-muted hover:text-tertiary hover:bg-secondary/10 transition-colors duration-200 focus:outline-none"
+            className="inline-flex items-center justify-center p-2 rounded-md text-muted hover:text-tertiary hover:bg-secondary/10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
             aria-label={t('nav.toggleMenu')}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
@@ -243,7 +245,7 @@ const Navbar = () => {
               onClick={(e) => handleNavClick(item, e)}
               className="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200"
               role="menuitem"
-              aria-current={window.location.pathname === item.path ? 'page' : undefined}
+              aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
             >
               {item.name}
             </Link>
@@ -256,7 +258,7 @@ const Navbar = () => {
               className="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200"
               onClick={() => setIsMenuOpen(false)}
               role="menuitem"
-              aria-current={window.location.pathname === item.path ? 'page' : undefined}
+              aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
             >
               {item.name}
             </Link>
