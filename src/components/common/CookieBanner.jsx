@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ensureAdSenseLoaded,
   ensureGtmLoaded,
   getConsent,
   onConsentChange,
@@ -9,7 +8,6 @@ import {
 } from '../../utils/consent';
 import { initGA } from '../../utils/analytics';
 
-const ADSENSE_CLIENT_ID = 'ca-pub-1380111364110876';
 const GTM_CONTAINER_ID = 'GTM-MSWNC7DL';
 
 const CookieBanner = () => {
@@ -25,17 +23,13 @@ const CookieBanner = () => {
       initGA();
       ensureGtmLoaded(GTM_CONTAINER_ID);
     }
-    if (consent.ads) {
-      ensureAdSenseLoaded(ADSENSE_CLIENT_ID);
-    }
-  }, [consent?.decided, consent?.analytics, consent?.ads]);
+  }, [consent?.decided, consent?.analytics]);
 
   const model = useMemo(
     () => ({
       analytics: Boolean(consent?.analytics),
-      ads: Boolean(consent?.ads),
     }),
-    [consent?.analytics, consent?.ads]
+    [consent?.analytics]
   );
 
   const [draft, setDraft] = useState(model);
@@ -52,8 +46,8 @@ const CookieBanner = () => {
               <div className="max-w-2xl">
                 <h2 className="text-base font-semibold">Cookies & privacy</h2>
                 <p className="mt-1 text-sm text-white/80">
-                  We use necessary cookies for site functionality. With your consent, we also use cookies for
-                  analytics (GA4) and ads (AdSense).
+                  We use necessary cookies for site functionality. With your consent, we also use analytics
+                  cookies (Google Analytics) to understand how the site is used.
                 </p>
                 <p className="mt-2 text-xs text-white/70">
                   Read more in the <Link to="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>.
@@ -71,14 +65,14 @@ const CookieBanner = () => {
                 <button
                   type="button"
                   className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
-                  onClick={() => setConsent({ analytics: false, ads: false })}
+                  onClick={() => setConsent({ analytics: false })}
                 >
                   Reject non‑essential
                 </button>
                 <button
                   type="button"
                   className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
-                  onClick={() => setConsent({ analytics: true, ads: true })}
+                  onClick={() => setConsent({ analytics: true })}
                 >
                   Accept all
                 </button>
@@ -107,25 +101,11 @@ const CookieBanner = () => {
                       />
                     </label>
 
-                    <label className="flex items-start justify-between gap-3 rounded-lg border border-white/10 bg-black/20 p-3">
-                      <div>
-                        <div className="text-sm font-semibold">Ads</div>
-                        <div className="text-xs text-white/70">Enables Google AdSense scripts and ad personalization.</div>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={draft.ads}
-                        onChange={(e) => setDraft((d) => ({ ...d, ads: e.target.checked }))}
-                        className="mt-1 h-4 w-4 accent-primary"
-                        aria-label="Enable advertising cookies"
-                      />
-                    </label>
-
                     <div className="flex justify-end">
                       <button
                         type="button"
                         className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-white/90"
-                        onClick={() => setConsent({ analytics: draft.analytics, ads: draft.ads })}
+                        onClick={() => setConsent({ analytics: draft.analytics })}
                       >
                         Save preferences
                       </button>
@@ -142,4 +122,3 @@ const CookieBanner = () => {
 };
 
 export default CookieBanner;
-

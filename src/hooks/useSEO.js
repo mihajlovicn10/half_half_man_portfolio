@@ -33,13 +33,7 @@ export const useSEO = (customMeta = {}) => {
     const normalizedPath = normalizePath(location.pathname);
     const canonicalUrl = generateCanonicalUrl(normalizedPath);
     const alternateUrls = generateAlternateUrls(normalizedPath);
-    
-    // Ensure canonical URL is always correct regardless of current URL variation
-    const expectedCanonical = generateCanonicalUrl(location.pathname);
-    if (canonicalUrl !== expectedCanonical) {
-      console.warn('Canonical URL mismatch, using expected:', expectedCanonical);
-    }
-    
+
     // Update document head with SEO meta tags
     const updateMetaTags = () => {
       // Remove any existing canonical tags to prevent duplicates
@@ -51,10 +45,6 @@ export const useSEO = (customMeta = {}) => {
       canonical.rel = 'canonical';
       canonical.href = canonicalUrl;
       document.head.appendChild(canonical);
-      
-      // Debug logging (remove in production)
-      console.log('SEO: Setting canonical URL to:', canonicalUrl);
-      
       // Ensure canonical consistency after a short delay
       setTimeout(() => {
         ensureConsistentCanonical();

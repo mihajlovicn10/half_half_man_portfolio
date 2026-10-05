@@ -30,12 +30,7 @@ const Layout = ({ children }) => {
             https://*.calendly.com
             https://calendly-assets.s3.amazonaws.com
             https://www.googletagmanager.com
-            https://www.google-analytics.com
-            https://pagead2.googlesyndication.com
-            https://googleads.g.doubleclick.net
-            https://tpc.googlesyndication.com
-            https://adservice.google.com
-            https://www.googletagservices.com;
+            https://www.google-analytics.com;
           script-src-elem 'self' 'unsafe-inline' 'unsafe-eval'
             https://www.google.com
             https://www.gstatic.com
@@ -43,15 +38,8 @@ const Layout = ({ children }) => {
             https://calendly.com
             https://*.calendly.com
             https://calendly-assets.s3.amazonaws.com
-            https://ep2.adtrafficquality.google
             https://www.googletagmanager.com
-            https://www.google-analytics.com
-            https://pagead2.googlesyndication.com
-            https://googleads.g.doubleclick.net
-            https://tpc.googlesyndication.com
-            https://adservice.google.com
-            https://www.googletagservices.com
-            https://fundingchoicesmessages.google.com;
+            https://www.google-analytics.com;
           style-src 'self' 'unsafe-inline'
             https://assets.calendly.com
             https://calendly.com
@@ -73,12 +61,7 @@ const Layout = ({ children }) => {
             https://assets.calendly.com
             https://calendly.com
             https://*.calendly.com
-            https://calendly-assets.s3.amazonaws.com
-            https://pagead2.googlesyndication.com
-            https://googleads.g.doubleclick.net
-            https://tpc.googlesyndication.com
-            https://adservice.google.com
-            https://www.googletagservices.com;
+            https://calendly-assets.s3.amazonaws.com;
           font-src 'self' data: https://fonts.gstatic.com;
           connect-src 'self'
             https://formspree.io
@@ -92,27 +75,16 @@ const Layout = ({ children }) => {
             https://www.googletagmanager.com
             https://www.google-analytics.com
             https://region1.google-analytics.com
-            https://ep1.adtrafficquality.google
-            https://fundingchoicesmessages.google.com
             https://*.sanity.io
             https://api.sanity.io
             https://cdn.sanity.io
-            https://pagead2.googlesyndication.com
-            https://googleads.g.doubleclick.net
-            https://tpc.googlesyndication.com
-            https://adservice.google.com
-            https://www.googletagservices.com;
+            https://*.apicdn.sanity.io;
           frame-src
             https://calendly.com
             https://*.calendly.com
             https://assets.calendly.com
             https://calendly-assets.s3.amazonaws.com
-            https://www.google.com
-            https://pagead2.googlesyndication.com
-            https://googleads.g.doubleclick.net
-            https://tpc.googlesyndication.com
-            https://adservice.google.com
-            https://www.googletagservices.com;
+            https://www.google.com;
           object-src 'none';
           base-uri 'self';
           form-action 'self' https://formspree.io;
