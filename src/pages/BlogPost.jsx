@@ -19,7 +19,8 @@ const BlogPost = () => {
   const [notFound, setNotFound] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const hasTrackedViewRef = useRef(false);
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [linkCopied, setLinkCopied] = useState(false);
   const [, setLang] = useState(i18n.language);
 
   const getOgImageUrl = (url) => {
@@ -67,9 +68,7 @@ const BlogPost = () => {
         setPost(result);
       } catch (err) {
         console.error('Error fetching post:', err);
-        setError(err.message === 'Request timeout' ? 
-          'Blog post is taking longer than expected to load. Please try again.' : 
-          err.message);
+        setError(err.message === 'Request timeout' ? 'timeout' : 'generic');
       } finally {
         setLoading(false);
       }
@@ -118,7 +117,10 @@ const BlogPost = () => {
 
       case 'copy':
         navigator.clipboard.writeText(currentUrl)
-          .then(() => alert('Link copied to clipboard!'))
+          .then(() => {
+            setLinkCopied(true);
+            setTimeout(() => setLinkCopied(false), 2500);
+          })
           .catch(err => console.error('Failed to copy link:', err));
         break;
 
@@ -137,7 +139,7 @@ const BlogPost = () => {
             className="text-center"
           >
             <LoadingSpinner size="large" color="primary" />
-            <p className="mt-4 text-primary">Loading blog post...</p>
+            <p className="mt-4 text-primary">{t('blogPost.loading')}</p>
           </motion.div>
         </div>
       </PageShell>
@@ -151,20 +153,20 @@ const BlogPost = () => {
   if (error) {
     return (
       <PageShell>
-        <Seo title="Blog Post" noindex />
+        <Seo title={t('blogPost.errorTitle')} noindex />
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-center"
           >
-            <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Blog Post</h2>
-            <p className="text-red-500 mb-6">{error}</p>
+            <h2 className="text-2xl font-bold text-red-600 mb-4">{t('blogPost.errorTitle')}</h2>
+            <p className="text-red-500 mb-6">{t(`blogPost.errors.${error}`)}</p>
             <button 
               onClick={() => setRetryCount(prev => prev + 1)}
               className="px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-primary-dark transition-colors duration-300"
             >
-              Try Again
+              {t('blogPost.tryAgain')}
             </button>
           </motion.div>
         </div>
@@ -193,10 +195,9 @@ const BlogPost = () => {
             description: postDescription,
             imageUrl: ogImage || 'https://half-half-man.com/images/og-image.jpg',
             datePublished: post.publishedAt,
+            dateModified: post._updatedAt,
             authorName: post.author?.name || 'Half Half Man',
             url: `/blog/${slug}`,
-            publisherName: 'Half Half Man',
-            publisherLogoUrl: 'https://half-half-man.com/images/og-image.jpg',
           }),
           buildBreadcrumbList([
             { name: 'Home', url: '/' },
@@ -225,7 +226,7 @@ const BlogPost = () => {
                 >
                   ←
                 </motion.span>
-                Back to Blog
+                {t('blogPost.backToBlog')}
               </Link>
             </div>
 
@@ -247,7 +248,7 @@ const BlogPost = () => {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
                 >
-                  {new Date(post.publishedAt).toLocaleDateString('en-GB', {
+                  {new Date(post.publishedAt).toLocaleDateString(i18n.language, {
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric'
@@ -272,7 +273,7 @@ const BlogPost = () => {
                     />
                   )}
                   <span className="text-primary/80">
-                    By {post.author.name}
+                    {t('blogPost.byAuthor', { name: post.author.name })}
                   </span>
                 </motion.div>
               )}
@@ -405,20 +406,20 @@ const BlogPost = () => {
                 <p className="text-red-500 italic">
                   {typeof post.body === 'string'
                     ? post.body
-                    : 'This content is not available or improperly formatted.'}
+                    : t('blogPost.errors.unavailable')}
                 </p>
               )}
             </motion.div>
 
             {/* Share Section */}
             <div className="flex items-center gap-4 mt-16 border-t border-primary/10 pt-8">
-              <span className="text-primary/60">Share:</span>
+              <span className="text-primary/60">{t('blogPost.share')}</span>
               <div className="flex items-center gap-3">
                 {/* Facebook */}
                 <button
                   className="text-primary hover:text-[#1877F2] transition-colors duration-300"
                   onClick={() => handleShare('facebook')}
-                  aria-label="Share on Facebook"
+                  aria-label={t('blogPost.shareOn', { network: 'Facebook' })}
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4z"/>
@@ -428,7 +429,7 @@ const BlogPost = () => {
                 <button
                   className="text-primary hover:text-black transition-colors duration-300"
                   onClick={() => handleShare('twitter')}
-                  aria-label="Share on X (Twitter)"
+                  aria-label={t('blogPost.shareOn', { network: 'X (Twitter)' })}
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -438,7 +439,7 @@ const BlogPost = () => {
                 <button
                   className="text-primary hover:text-[#0A66C2] transition-colors duration-300"
                   onClick={() => handleShare('linkedin')}
-                  aria-label="Share on LinkedIn"
+                  aria-label={t('blogPost.shareOn', { network: 'LinkedIn' })}
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -448,13 +449,16 @@ const BlogPost = () => {
                 <button
                   className="text-primary hover:text-gray-700 transition-colors duration-300"
                   onClick={() => handleShare('copy')}
-                  aria-label="Copy link"
+                  aria-label={t('blogPost.copyLink')}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                 </button>
               </div>
+              <span className="text-sm text-primary/70" role="status" aria-live="polite">
+                {linkCopied ? t('blogPost.linkCopied') : ''}
+              </span>
             </div>
           </motion.div>
         </article>

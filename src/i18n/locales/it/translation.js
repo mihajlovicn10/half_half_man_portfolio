@@ -14,7 +14,8 @@ const translation = {
     dropdown: {
       faq: 'FAQ',
       privacy: 'Privacy Policy'
-    }
+    },
+    bookCall: "Prenota una call"
   },
   hero: {
     title: 'Collegare Tecnologia e Innovazione',
@@ -293,7 +294,8 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
     meta: {
       title: 'Chi sono - Half Half Man',
       description: 'Scopri il mio approccio allo sviluppo, alla sicurezza e all’innovazione.'
-    }
+    },
+    profileAlt: "Foto profilo di Half Half Man"
   },
   
   services: {
@@ -481,7 +483,8 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
       },
       pagination: {
         pageOf: 'Pagina {{page}} di {{total}}'
-      }
+      },
+      noResults: "Nessun progetto corrisponde a questi filtri."
     },
     categories: {
       all: 'Tutti',
@@ -603,7 +606,58 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
       submit: "Invia messaggio",
       sending: "Invio in corso...",
       success: "Messaggio inviato con successo!",
-      error: "Qualcosa è andato storto. Riprova più tardi."
+      error: "Qualcosa è andato storto. Riprova più tardi.",
+      back: "Indietro",
+      next: "Avanti",
+      budget: {
+        label: "Budget indicativo",
+      },
+      projectType: {
+        label: "Con cosa ti serve aiuto?",
+        options: {
+          new_website: "Nuovo sito web",
+          redesign: "Restyling del sito",
+          security_review: "Revisione di sicurezza",
+          course_mentoring: "Corso / mentoring",
+          other: "Altro",
+        },
+      },
+      timeline: {
+        label: "Quando vorresti iniziare?",
+        options: {
+          asap: "Il prima possibile (1–4 settimane)",
+          quarter: "Questo trimestre (1–3 mesi)",
+          flexible: "Flessibile (3+ mesi)",
+        },
+      },
+      step2Hint: "Vanno bene cifre indicative: servono solo a chiarire le aspettative.",
+      step3Hint: "Dai un po’ di contesto: situazione attuale, obiettivi e cosa renderebbe il progetto un successo.",
+      nextSteps: "Prossimi passi:",
+      nextStepsScheduleLabel: "Call:",
+      nextStepsSchedule: "prenota una call di 30 minuti se vuoi accelerare.",
+      nextStepsEmailLabel: "Email:",
+      nextStepsEmail: "risponderò all’indirizzo che hai indicato.",
+      nextStepsFaqLabel: "FAQ:",
+      nextStepsFaq: "consulta le domande frequenti nel frattempo.",
+      scheduleButton: "Prenota una call",
+      faqButton: "Leggi le FAQ",
+      sendAnother: "Invia un altro messaggio",
+      errors: {
+        nameRequired: "Il nome è obbligatorio",
+        nameInvalid: "Inserisci un nome valido",
+        emailRequired: "L’email è obbligatoria",
+        emailInvalid: "Inserisci un indirizzo email valido",
+        subjectRequired: "L’oggetto è obbligatorio",
+        subjectInvalid: "Inserisci un oggetto valido",
+        messageRequired: "Il messaggio è obbligatorio",
+        messageTooShort: "Il messaggio deve contenere almeno 10 caratteri",
+        projectTypeRequired: "Seleziona un tipo di progetto",
+        budgetRangeRequired: "Seleziona una fascia di budget",
+        timelineRequired: "Seleziona una tempistica",
+      },
+      validationError: "Correggi i campi evidenziati.",
+      rateLimit: "Attendi un momento prima di riprovare.",
+      blocked: "Invio bloccato. Attendi un momento e riprova."
     },
     contact: [
       "Mi fa sempre piacere entrare in contatto con nuove persone. Puoi scrivermi un messaggio oppure prenotare una chiamata direttamente: sarò felice di parlare con te."
@@ -620,7 +674,8 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
     prev: 'Indietro',
     close: 'Chiudi',
     scrollToExplore: 'Scorri per esplorare',
-    logoAlt: 'Logo Half Half Man'
+    logoAlt: 'Logo Half Half Man',
+    skipToContent: "Vai al contenuto"
   },
   faq: {
     meta: {
@@ -718,7 +773,8 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
       contact: "Contatti",
       faq: "FAQ",
       privacypolicy: "Privacy Policy"
-    }
+    },
+    cookieSettings: "Impostazioni cookie"
   },
   comingSoon: COMING_SOON.it,
   chatbot: {
@@ -769,6 +825,98 @@ Apprezzo sinceramente la sua dedizione, reattività e competenza tecnica, e racc
         0: 'Half Half Man è molto felice di parlare. Se vuoi metterti in contatto, puoi inviare un messaggio o fissare una chiamata con Half Half Man!'
       }
     }
+  },
+  home: {
+    hero: {
+      primaryCta: "Prenota una call gratuita di 30 min",
+      secondaryCta: "Guarda i progetti",
+    },
+    featured: {
+      readCaseStudy: "Leggi il caso studio",
+    },
+    closing: {
+      title: "Hai un progetto in mente?",
+      subtitle: "Racconta a Half Half Man cosa stai costruendo. Una call gratuita di 30 minuti basta per definirlo, individuare i rischi e concordare i prossimi passi.",
+      secondaryCta: "Invia un messaggio",
+    },
+  },
+  cookies: {
+    title: "Cookie e privacy",
+    intro: "Usiamo cookie necessari per il funzionamento del sito. Con il tuo consenso usiamo anche cookie analitici (Google Analytics) per capire come viene utilizzato il sito.",
+    readMore: "Maggiori informazioni nella",
+    privacyPolicy: "Informativa sulla privacy",
+    customize: "Personalizza",
+    hideOptions: "Nascondi opzioni",
+    rejectNonEssential: "Rifiuta i non essenziali",
+    acceptAll: "Accetta tutti",
+    necessary: "Necessari",
+    necessaryDescription: "Sempre attivi. Necessari per le funzioni di base.",
+    analytics: "Analitici",
+    analyticsDescription: "Ci aiutano a capire l’utilizzo e a migliorare il sito.",
+    enableAnalytics: "Attiva i cookie analitici",
+    savePreferences: "Salva preferenze",
+  },
+  notFound: {
+    title: "Pagina non trovata",
+    description: "La pagina che cerchi non esiste (o è stata spostata).",
+    goHome: "Vai alla home",
+    viewProjects: "Vedi i progetti",
+  },
+  blogPost: {
+    loading: "Caricamento dell’articolo...",
+    errorTitle: "Errore nel caricamento dell’articolo",
+    tryAgain: "Riprova",
+    backToBlog: "Torna al blog",
+    byAuthor: "Di {{name}}",
+    share: "Condividi:",
+    shareOn: "Condividi su {{network}}",
+    copyLink: "Copia link",
+    linkCopied: "Link copiato",
+    errors: {
+      timeout: "L’articolo sta impiegando più del previsto a caricarsi. Riprova.",
+      generic: "Si è verificato un errore durante il caricamento dell’articolo. Riprova.",
+      unavailable: "Questo contenuto non è disponibile o non è formattato correttamente.",
+    },
+  },
+  seo: {
+    home: {
+      title: "Half Half Man | Studio di sviluppo web e sicurezza",
+      description: "Half Half Man realizza siti, web app e app mobile veloci e sicure per founder e team: React, Django e sicurezza fatti bene. Prenota una call gratuita.",
+    },
+    techStack: {
+      title: "Tech stack: gli strumenti che usiamo",
+      description: "Framework, piattaforme e pratiche di sicurezza che Half Half Man usa per creare prodotti web e mobile veloci e manutenibili.",
+    },
+    techStackDetail: {
+      title: "{{category}}: tech stack",
+    },
+    projects: {
+      title: "Progetti e casi studio",
+      description: "Casi studio di web app, app mobile e strumenti di sicurezza realizzati da Half Half Man, dalle piattaforme di streaming agli strumenti per imparare le lingue.",
+    },
+    projectDetail: {
+      title: "{{title}}: caso studio",
+    },
+    blog: {
+      title: "Blog: sviluppo, sicurezza e prodotti",
+      description: "Articoli pratici su sviluppo, sicurezza e lancio di prodotti reali. Idee chiare, niente hype.",
+    },
+    contact: {
+      title: "Contatti: prenota una call gratuita di 30 min",
+      description: "Racconta a Half Half Man il tuo progetto o prenota una call gratuita di 30 minuti. Siti web, web app, app mobile e revisioni di sicurezza.",
+    },
+    faq: {
+      title: "Domande frequenti",
+      description: "Risposte alle domande più comuni su come lavorare con Half Half Man: processo, tempistiche, tecnologie e supporto continuativo.",
+    },
+    privacy: {
+      title: "Informativa sulla privacy",
+      description: "Come Half Half Man raccoglie, usa e protegge i tuoi dati personali, inclusi analytics e invii del modulo di contatto.",
+    },
+    notFound: {
+      title: "Pagina non trovata",
+      description: "La pagina che cerchi non esiste o è stata spostata.",
+    },
   }
 };
 

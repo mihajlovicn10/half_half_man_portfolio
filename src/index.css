@@ -123,3 +123,8 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* In-page anchors (/#services, /contact#schedule) land below the fixed 80px navbar. */
+[id] {
+  scroll-margin-top: 6rem;
+}

@@ -3,6 +3,7 @@
 //   1. dist/spa-shell.html  untouched SPA entry, served for routes that weren't prerendered
 //   2. dist/_headers        security + caching headers for static files
 //   3. dist/sitemap.xml     static routes + every published Sanity post
+//      dist/llms.txt        plain-text site summary for AI assistants (llmstxt.org)
 //   4. dist/**/*.html       prerendered HTML per route (headless Chrome), incl. 404.html
 //
 // Steps 1–3 always run. Prerendering is best-effort: if Chrome can't start
@@ -14,7 +15,8 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
-import { INDEXABLE_ROUTES, NOINDEX_ROUTES } from '../src/config/routes.js';
+import { INDEXABLE_ROUTES, NOINDEX_ROUTES, PROJECT_SLUGS } from '../src/config/routes.js';
+import enLocale from '../src/i18n/locales/en/translation.js';
 import { securityHeaders } from '../src/config/securityHeaders.js';
 import { SITE_URL } from '../src/utils/seo.js';
 
@@ -35,7 +37,8 @@ const routeToFile = (route) => {
 };
 
 const fetchBlogPosts = async () => {
-  const query = '*[_type == "post" && defined(slug.current)]{ "slug": slug.current, _updatedAt }';
+  const query =
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){ "slug": slug.current, _updatedAt, "title": coalesce(title.en, title.sr), "excerpt": coalesce(excerpt.en, excerpt.sr) }';
   const url = `https://t3tjtxfl.apicdn.sanity.io/v2024-03-19/data/query/production?query=${encodeURIComponent(query)}`;
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -75,6 +78,53 @@ const writeSitemap = async (posts) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
   await writeFile(distPath('sitemap.xml'), xml);
   return entries.length;
+};
+
+// Translation keys use camelCase where the URL slug is kebab-case.
+const PROJECT_KEYS = { 'minivod-mobile': 'minivodMobile' };
+
+const writeLlmsTxt = async (posts) => {
+  const en = enLocale.translation;
+  const oneLine = (text = '') => text.replace(/\s+/g, ' ').trim();
+  const services = ['webDev', 'security', 'tools', 'maintenance', 'performance', 'consulting']
+    .map((key) => en.services?.[key])
+    .filter(Boolean)
+    .map(({ title, description }) => `- ${title}: ${oneLine(description)}`);
+  const projects = PROJECT_SLUGS.map((slug) => {
+    const item = en.projects?.items?.[PROJECT_KEYS[slug] || slug];
+    return item && `- [${item.title}](${SITE_URL}/projects/${slug}): ${oneLine(item.summary)}`;
+  }).filter(Boolean);
+  const articles = posts
+    .filter((post) => post.title)
+    .map((post) => `- [${oneLine(post.title)}](${SITE_URL}/blog/${post.slug})${post.excerpt ? `: ${oneLine(post.excerpt)}` : ''}`);
+  const faq = (en.faq?.items || []).map((item) => `- ${oneLine(item.question)} ${oneLine(item.answer)}`);
+
+  const text = [
+    '# Half Half Man',
+    '',
+    `> ${en.seo.home.description}`,
+    '',
+    'Half Half Man is a web development and cybersecurity studio working with founders, small businesses and tech teams worldwide, remotely. It designs, builds and secures websites, web apps and mobile apps (React, React Native, Django), and runs security reviews and penetration tests.',
+    '',
+    `To start a project, book a free 30-minute call or send a message: ${SITE_URL}/contact`,
+    '',
+    '## Services',
+    ...services,
+    '',
+    '## Case studies',
+    ...projects,
+    ...(articles.length ? ['', '## Articles', ...articles] : []),
+    '',
+    '## Key pages',
+    `- [Projects](${SITE_URL}/projects): all case studies`,
+    `- [Tech stack](${SITE_URL}/tech-stack): technologies and practices used`,
+    `- [Blog](${SITE_URL}/blog): writing on engineering, security and shipping products`,
+    `- [FAQ](${SITE_URL}/faq): process, timelines and support`,
+    `- [Contact](${SITE_URL}/contact): book a call or send a message`,
+    ...(faq.length ? ['', '## FAQ', ...faq] : []),
+    '',
+  ].join('\n');
+  await writeFile(distPath('llms.txt'), text);
 };
 
 const autoScroll = () =>
@@ -222,7 +272,8 @@ const main = async () => {
 
   const posts = await fetchBlogPosts();
   const sitemapCount = await writeSitemap(posts);
-  log(`wrote _headers, spa-shell.html, 404.html and sitemap.xml (${sitemapCount} URLs)`);
+  await writeLlmsTxt(posts);
+  log(`wrote _headers, spa-shell.html, 404.html, llms.txt and sitemap.xml (${sitemapCount} URLs)`);
 
   const routes = [
     ...INDEXABLE_ROUTES,

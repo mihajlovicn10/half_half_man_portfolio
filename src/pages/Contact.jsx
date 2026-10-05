@@ -573,10 +573,10 @@ const ContactForm = () => {
                       </svg>
                     </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-2">
-                      {t('contact.calendly.error.title') || 'Schedule a Call'}
+                      {t('contact.calendly.error.title')}
                     </h3>
                     <p className="text-gray-600 mb-4">
-                      {t('contact.calendly.error.description') || 'Unable to load the scheduling widget. Please use the contact form below or schedule directly.'}
+                      {t('contact.calendly.error.description')}
                     </p>
                     <a
                       href="https://calendly.com/nikola-mihajlovic1/30min"
@@ -588,7 +588,7 @@ const ContactForm = () => {
                         trackEvent('Contact', 'Calendly Direct Link', 'Contact Page');
                       }}
                     >
-                      {t('contact.calendly.error.button') || 'Schedule on Calendly'}
+                      {t('contact.calendly.error.button')}
                     </a>
                   </div>
                 )}
@@ -987,9 +987,9 @@ const ContactForm = () => {
                       aria-live="assertive"
                     >
                       {submitStatus === 'error' ? t('contact.form.error') :
-                       submitStatus === 'rateLimit' ? (t('contact.form.rateLimit') || 'Please wait a bit before trying again.') :
-                       submitStatus === 'blocked' ? (t('contact.form.blocked') || 'Submission blocked. Please take a moment and try again.') :
-                       (t('contact.form.validationError') || 'Please fix the highlighted fields.')}
+                       submitStatus === 'rateLimit' ? t('contact.form.rateLimit') :
+                       submitStatus === 'blocked' ? t('contact.form.blocked') :
+                       t('contact.form.validationError')}
                     </motion.div>
                   )}
                 </AnimatePresence>

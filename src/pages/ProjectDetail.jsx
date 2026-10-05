@@ -397,7 +397,6 @@ const ProjectDetail = () => {
             description: project.description,
             imageUrl: ogImage,
             url: `/projects/${slug}`,
-            authorName: 'Half Half Man',
           }),
           buildBreadcrumbList([
             { name: 'Home', url: '/' },
