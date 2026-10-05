@@ -1,4 +1,46 @@
 const translation = {
+  // Page <title> and meta description. Titles get " | Half Half Man" appended
+  // automatically (keep them under ~44 characters); descriptions ~150 characters.
+  seo: {
+    home: {
+      title: 'Half Half Man | Web Development & Security Studio',
+      description: 'Half Half Man builds fast, secure websites, web apps and mobile apps for founders and teams: React, Django and security done right. Book a free call.',
+    },
+    techStack: {
+      title: 'Tech Stack: The Tools We Build With',
+      description: 'The frameworks, platforms and security practices Half Half Man uses to build fast, maintainable web and mobile products.',
+    },
+    techStackDetail: {
+      title: '{{category}}: Tech Stack',
+    },
+    projects: {
+      title: 'Projects & Case Studies',
+      description: 'Case studies of web apps, mobile apps and security tools built by Half Half Man, from streaming platforms to language-learning tools.',
+    },
+    projectDetail: {
+      title: '{{title}}: Case Study',
+    },
+    blog: {
+      title: 'Blog: Engineering, Security & Shipping',
+      description: 'Practical writing on engineering, security, and shipping real products. Clear thinking, no hype.',
+    },
+    contact: {
+      title: 'Contact: Book a Free 30-Minute Call',
+      description: 'Tell Half Half Man about your project or book a free 30-minute call. Websites, web apps, mobile apps and security reviews.',
+    },
+    faq: {
+      title: 'Frequently Asked Questions',
+      description: 'Answers to common questions about working with Half Half Man: process, timelines, technologies and ongoing support.',
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      description: 'How Half Half Man collects, uses and protects your personal data, including analytics and contact form submissions.',
+    },
+    notFound: {
+      title: 'Page Not Found',
+      description: 'The page you are looking for does not exist or has moved.',
+    },
+  },
   nav: {
     home: 'Home',
     about: 'About',

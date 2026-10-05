@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Card from '../components/common/Card';
-import Button from '../components/common/Button';
-import { FaArrowLeft } from 'react-icons/fa';
-import { useSEO } from '../hooks/useSEO';
-import { generateCanonicalUrl } from '../utils/seo';
+import Seo from '../components/common/Seo';
+import NotFound from './NotFound';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import { TECH_STACK_CATEGORY_META, TECH_STACK_TOOL_RELATED } from '../data/techStackMeta';
 import PageShell from '../components/layout/PageShell';
@@ -15,10 +12,6 @@ import PageShell from '../components/layout/PageShell';
 const TechStackDetail = () => {
   const { t, i18n } = useTranslation();
   const { category } = useParams();
-  const navigate = useNavigate();
-  const canonicalUrl = typeof window !== 'undefined'
-    ? generateCanonicalUrl(window.location.pathname)
-    : 'https://half-half-man.com/tech-stack';
 
   const backendTools = [
     {
@@ -171,49 +164,22 @@ const TechStackDetail = () => {
     };
   }, [category]);
 
-  useSEO({
-    title: currentCategory ? `${currentCategory.title} | ${t('techStack.title')}` : `${t('techStack.title')}`,
-    description: currentCategory
-      ? t('techStack.meta.categoryDescription', { category: currentCategory.title.toLowerCase() })
-      : t('techStack.meta.description'),
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website',
-  });
-
   if (!currentCategory) {
-    return (
-      <PageShell className="flex items-center justify-center">
-        <Card variant="primary" padding="large" className="text-center">
-          <h2 className="text-2xl font-bold text-primary mb-4">{t('techStack.categoryNotFound')}</h2>
-          <Button variant="primary" onClick={() => navigate('/tech-stack')}>
-            <FaArrowLeft className="mr-2" />
-            {t('techStack.backToTechStack')}
-          </Button>
-        </Card>
-      </PageShell>
-    );
+    return <NotFound />;
   }
 
   return (
     <>
-      <Helmet>
-        <title>{`${currentCategory.title} | ${t('common.brand')} - ${t('techStack.title')}`}</title>
-        <meta 
-          name="description" 
-          content={t('techStack.meta.categoryDescription', {
-            category: currentCategory.title.toLowerCase()
-          })} 
-        />
-        <script type="application/ld+json">
-          {JSON.stringify(
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Tech Stack', url: '/tech-stack' },
-              { name: currentCategory.title, url: `/tech-stack/${category}` },
-            ])
-          )}
-        </script>
-      </Helmet>
+      <Seo
+        title={t('seo.techStackDetail.title', { category: currentCategory.title })}
+        description={currentCategory.description}
+        path={`/tech-stack/${category}`}
+        jsonLd={buildBreadcrumbList([
+          { name: 'Home', url: '/' },
+          { name: 'Tech Stack', url: '/tech-stack' },
+          { name: currentCategory.title, url: `/tech-stack/${category}` },
+        ])}
+      />
       <PageShell>
         <div className="max-w-7xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-24">
           <motion.div

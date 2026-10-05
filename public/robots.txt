@@ -1,11 +1,7 @@
 User-agent: *
 Allow: /
 
-# Disallow admin and private routes
-Disallow: /admin/
-Disallow: /private/
-Disallow: /dev/ 
-Disallow: /404 
+# Internal: the bare SPA entry the Worker serves for non-prerendered routes.
+Disallow: /spa-shell
 
-# Sitemap location
-Sitemap: https://half-half-man.com/sitemap.xml 
+Sitemap: https://half-half-man.com/sitemap.xml

@@ -1,12 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { InlineWidget } from 'react-calendly';
 import { trackEvent } from '../utils/analytics';
 import { track } from '../utils/events';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import DOMPurify from 'dompurify';
-import { useSEO } from '../hooks/useSEO';
+import Seo from '../components/common/Seo';
 import { Link } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
 // Temporarily commenting out reCAPTCHA for Formspree free plan
@@ -128,8 +127,8 @@ const ContactForm = () => {
     name: /^[\p{L}\s\-'.]{2,100}$/u,
     // RFC 5322 compliant email regex
     email: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,
-    // Reasonable subject line characters
-    subject: /^[a-zA-Z0-9\s\-_,.!?()]{2,200}$/
+    // Letters and digits in any script (Greek, Cyrillic, ...) plus common punctuation
+    subject: /^[\p{L}\p{N}\s\-_,.!?()'"&:\/+#@]{2,200}$/u
   };
 
   // Sanitize input before validation
@@ -151,7 +150,7 @@ const ContactForm = () => {
         return sanitized.replace(/[^\w\-\.\@\+]/g, '').slice(0, 100);
       case 'subject':
         // Allow basic punctuation but remove any potentially dangerous characters
-        return sanitized.replace(/[^\w\s\-_,\.!?()]/g, '').slice(0, 200);
+        return sanitized.replace(/[^\p{L}\p{N}\s\-_,.!?()'"&:\/+#@]/gu, '').slice(0, 200);
       case 'message':
         // Allow more characters but still sanitize
         return sanitized.slice(0, 2000);
@@ -163,42 +162,44 @@ const ContactForm = () => {
   const validateField = (field, rawValue) => {
     const sanitized = sanitizeInput(rawValue || '', field);
 
+    const error = (key, defaultValue) => t(`contact.form.errors.${key}`, { defaultValue });
+
     if (field === 'name') {
-      if (!sanitized) return 'Name is required';
-      if (!VALIDATION_PATTERNS.name.test(sanitized)) return 'Please enter a valid name';
+      if (!sanitized) return error('nameRequired', 'Name is required');
+      if (!VALIDATION_PATTERNS.name.test(sanitized)) return error('nameInvalid', 'Please enter a valid name');
       return null;
     }
 
     if (field === 'email') {
-      if (!sanitized) return 'Email is required';
-      if (!VALIDATION_PATTERNS.email.test(sanitized)) return 'Please enter a valid email address';
+      if (!sanitized) return error('emailRequired', 'Email is required');
+      if (!VALIDATION_PATTERNS.email.test(sanitized)) return error('emailInvalid', 'Please enter a valid email address');
       return null;
     }
 
     if (field === 'subject') {
-      if (!sanitized) return 'Subject is required';
-      if (!VALIDATION_PATTERNS.subject.test(sanitized)) return 'Please enter a valid subject';
+      if (!sanitized) return error('subjectRequired', 'Subject is required');
+      if (!VALIDATION_PATTERNS.subject.test(sanitized)) return error('subjectInvalid', 'Please enter a valid subject');
       return null;
     }
 
     if (field === 'message') {
-      if (!sanitized) return 'Message is required';
-      if (sanitized.length < 10) return 'Message must be at least 10 characters long';
+      if (!sanitized) return error('messageRequired', 'Message is required');
+      if (sanitized.length < 10) return error('messageTooShort', 'Message must be at least 10 characters long');
       return null;
     }
 
     if (field === 'projectType') {
-      if (!sanitized) return 'Please select a project type';
+      if (!sanitized) return error('projectTypeRequired', 'Please select a project type');
       return null;
     }
 
     if (field === 'budgetRange') {
-      if (!sanitized) return 'Please select a budget range';
+      if (!sanitized) return error('budgetRangeRequired', 'Please select a budget range');
       return null;
     }
 
     if (field === 'timeline') {
-      if (!sanitized) return 'Please select a timeline';
+      if (!sanitized) return error('timelineRequired', 'Please select a timeline');
       return null;
     }
 
@@ -484,10 +485,7 @@ const ContactForm = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{t('contact.meta.title')}</title>
-        <meta name="description" content={t('contact.meta.description')} />
-      </Helmet>
+      <Seo title={t('seo.contact.title')} description={t('seo.contact.description')} path="/contact" />
       <PageShell>
         <div className="max-w-7xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
@@ -810,11 +808,11 @@ const ContactForm = () => {
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {[
-                          { value: 'new_website', label: 'New website' },
-                          { value: 'redesign', label: 'Website redesign' },
-                          { value: 'security_review', label: 'Security review' },
-                          { value: 'course_mentoring', label: 'Course / mentoring' },
-                          { value: 'other', label: 'Something else' },
+                          { value: 'new_website', label: t('contact.form.projectType.options.new_website', { defaultValue: 'New website' }) },
+                          { value: 'redesign', label: t('contact.form.projectType.options.redesign', { defaultValue: 'Website redesign' }) },
+                          { value: 'security_review', label: t('contact.form.projectType.options.security_review', { defaultValue: 'Security review' }) },
+                          { value: 'course_mentoring', label: t('contact.form.projectType.options.course_mentoring', { defaultValue: 'Course / mentoring' }) },
+                          { value: 'other', label: t('contact.form.projectType.options.other', { defaultValue: 'Something else' }) },
                         ].map((opt) => (
                           <label
                             key={opt.value}
@@ -899,9 +897,9 @@ const ContactForm = () => {
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {[
-                          { value: 'asap', label: 'ASAP (1–4 weeks)' },
-                          { value: 'quarter', label: 'This quarter (1–3 months)' },
-                          { value: 'flexible', label: 'Flexible (3+ months)' },
+                          { value: 'asap', label: t('contact.form.timeline.options.asap', { defaultValue: 'ASAP (1–4 weeks)' }) },
+                          { value: 'quarter', label: t('contact.form.timeline.options.quarter', { defaultValue: 'This quarter (1–3 months)' }) },
+                          { value: 'flexible', label: t('contact.form.timeline.options.flexible', { defaultValue: 'Flexible (3+ months)' }) },
                         ].map((opt) => (
                           <label
                             key={opt.value}
@@ -1055,15 +1053,6 @@ const ContactForm = () => {
 };
 
 const Contact = () => {
-  // SEO meta tags for Contact page
-  useSEO({
-    title: 'Contact | Half Half Man - Freelance Programmer & Developer',
-    description: 'Get in touch with Half Half Man for freelance programming and web development services. Schedule a call or send a message for expert developer consultation.',
-    keywords: 'contact Half Half Man, freelance programmer contact, developer consultation, web development services, schedule call, hire developer',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website'
-  });
-
   return (
     // Temporarily commenting out reCAPTCHA provider for Formspree free plan
     /*
