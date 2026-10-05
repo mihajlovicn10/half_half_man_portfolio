@@ -55,7 +55,7 @@ const Alert = ({
       {dismissible && (
         <button
           type="button"
-          className="ml-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex h-8 w-8 hover:bg-black/5 focus:outline-none"
+          className="ml-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex h-8 w-8 hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
           onClick={onDismiss}
           aria-label="Dismiss"
         >

@@ -1,19 +1,14 @@
 import { Link } from 'react-router-dom';
-import { useSEO } from '../hooks/useSEO';
+import { useTranslation } from 'react-i18next';
+import Seo from '../components/common/Seo';
 import PageShell from '../components/layout/PageShell';
 
 const NotFound = () => {
-  useSEO({
-    title: '404 | Half Half Man',
-    description: 'Page not found.',
-    noindex: true,
-    nofollow: true,
-    type: 'website',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-  });
+  const { t } = useTranslation();
 
   return (
     <PageShell>
+      <Seo title={t('seo.notFound.title')} description={t('seo.notFound.description')} noindex />
       <div className="max-w-3xl mx-auto px-6 pt-40 pb-16 text-center">
         <p className="text-primary/80 font-medium">404</p>
         <h1 className="mt-3 text-4xl sm:text-5xl font-bold text-primary">

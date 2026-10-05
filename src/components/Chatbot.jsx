@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import avatarImage from '../assets/logo/hhm_logo.png';
 import { track } from '../utils/events';
+import { isPrerendering } from '../utils/prerender';
 
 const INTENTIONS = [
   {
@@ -103,6 +104,7 @@ const Chatbot = () => {
 
   // Show the chatbot button after 10 seconds
   useEffect(() => {
+    if (isPrerendering()) return;
     const timer = setTimeout(() => {
       setShowButton(true);
     }, 10000);
@@ -119,6 +121,7 @@ const Chatbot = () => {
       if (!sentence) return;
       setIsTyping(true);
       let index = 0;
+      let timeoutId;
       function typeChar() {
         if (index <= sentence.length) {
           setDisplayedMessage(sentence.substring(0, index));
@@ -128,13 +131,14 @@ const Chatbot = () => {
           const punctuationDelay = ['.', ',', '!', '?', ':', ';'].includes(sentence[index - 2]) ? 180 : 0;
           const spaceDelay = sentence[index - 2] === ' ' ? 80 : 0;
           const totalDelay = baseDelay + randomDelay + punctuationDelay + spaceDelay;
-          setTimeout(typeChar, totalDelay);
+          timeoutId = setTimeout(typeChar, totalDelay);
         } else {
           setIsTyping(false);
         }
       }
       setDisplayedMessage('');
       typeChar();
+      return () => clearTimeout(timeoutId);
     }
   }, [screen, currentSentence, t]);
 

@@ -2,11 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
-import { useSEO } from '../hooks/useSEO';
+import Seo from '../components/common/Seo';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import SystemMap from '../components/techStack/SystemMap';
 import { TECH_STACK_CATEGORY_META } from '../data/techStackMeta';
@@ -49,13 +48,6 @@ const TechStack = () => {
   const [isAnimating, setIsAnimating] = useState(false);
   const navigate = useNavigate();
 
-  useSEO({
-    title: t('techStack.meta.title'),
-    description: t('techStack.meta.description'),
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website',
-  });
-
   useEffect(() => {
     const interval = setInterval(() => {
       if (!isAnimating) {
@@ -79,18 +71,15 @@ const TechStack = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{t('techStack.meta.title')}</title>
-        <meta name="description" content={t('techStack.meta.description')} />
-        <script type="application/ld+json">
-          {JSON.stringify(
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Tech Stack', url: '/tech-stack' },
-            ])
-          )}
-        </script>
-      </Helmet>
+      <Seo
+        title={t('seo.techStack.title')}
+        description={t('seo.techStack.description')}
+        path="/tech-stack"
+        jsonLd={buildBreadcrumbList([
+          { name: 'Home', url: '/' },
+          { name: 'Tech Stack', url: '/tech-stack' },
+        ])}
+      />
       <PageShell>
         <div className="max-w-7xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-16">
           <motion.div

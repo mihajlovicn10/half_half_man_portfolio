@@ -1,26 +1,26 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { client, postsQuery } from '../utils/sanityClient';
-import { useSEO } from '../hooks/useSEO';
+import Seo from '../components/common/Seo';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import PageShell from '../components/layout/PageShell';
 
 const Blog = () => {
   const { t, i18n } = useTranslation();
-  
-  // SEO meta tags for Blog page
-  useSEO({
-    title: 'Blog | Half Half Man - Freelance Programmer & Developer Insights',
-    description: 'Developer blog with insights on web development, React, cybersecurity, and programming. Expert articles from Half Half Man - freelance programmer and developer.',
-    keywords: 'Half Half Man blog, developer blog, programmer blog, web development blog, React blog, cybersecurity blog, coding blog, programming insights, developer articles, freelance developer blog',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website'
-  });
 
-
+  const seo = (
+    <Seo
+      title={t('seo.blog.title')}
+      description={t('seo.blog.description')}
+      path="/blog"
+      jsonLd={buildBreadcrumbList([
+        { name: 'Home', url: '/' },
+        { name: 'Blog', url: '/blog' },
+      ])}
+    />
+  );
 
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -61,6 +61,7 @@ const Blog = () => {
   if (loading) {
     return (
       <PageShell>
+        {seo}
         <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
           <motion.div 
             initial={{ opacity: 0 }}
@@ -78,6 +79,7 @@ const Blog = () => {
   if (error) {
     return (
       <PageShell>
+        {seo}
         <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -100,18 +102,7 @@ const Blog = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{typeof t('blog.meta.title') === 'object' ? t('blog.meta.title')[i18n.language] || t('blog.meta.title').en : t('blog.meta.title')}</title>
-        <meta name="description" content={typeof t('blog.meta.description') === 'object' ? t('blog.meta.description')[i18n.language] || t('blog.meta.description').en : t('blog.meta.description')} />
-        <script type="application/ld+json">
-          {JSON.stringify(
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Blog', url: '/blog' },
-            ])
-          )}
-        </script>
-      </Helmet>
+      {seo}
       <PageShell>
         <section className="w-full py-16">
           <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
