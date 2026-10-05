@@ -18,6 +18,7 @@ const Footer = () => {
       { name: 'faq', path: '/faq' },
       { name: 'privacypolicy', path: '/privacy-policy' },
     ],
+    emails: ['info@half-half-man.com', 'contact@half-half-man.com'],
     social: [
       { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61591582768040', icon: 'facebook' },
       { name: 'Instagram', url: 'https://www.instagram.com/half_half_man/', icon: 'instagram' },
@@ -105,6 +106,18 @@ const Footer = () => {
           {/* Social Links */}
           <div>
             <h3 className="text-tertiary font-medium mb-2 text-center">{t('footer.connectTitle')}</h3>
+            <ul className="mb-4 space-y-1 flex flex-col items-center">
+              {footerLinks.emails.map((email) => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-muted hover:text-tertiary text-sm transition-colors duration-200"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="flex justify-center space-x-4">
               {footerLinks.social.map((social) => (
                 <a

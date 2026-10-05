@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import portfolioThumb from '../assets/images/Projects/List/portfolio_screenshot.webp';
 import welearngreekThumb from '../assets/images/Projects/List/wlg_home.webp';
@@ -17,14 +17,9 @@ import { sortProjectsNewestFirst } from '../data/projectSortOrder';
 const Projects = () => {
   const { t } = useTranslation();
 
-  const [expandedSlug, setExpandedSlug] = useState(null);
   const [query, setQuery] = useState('');
   const [selectedTech, setSelectedTech] = useState(() => new Set());
   const [selectedTypes, setSelectedTypes] = useState(() => new Set());
-  const [page, setPage] = useState(1);
-  const PAGE_SIZE = 3;
-  const listTopRef = useRef(null);
-  const didMountRef = useRef(false);
 
   const projects = sortProjectsNewestFirst([
     {
@@ -85,10 +80,6 @@ const Projects = () => {
     }
   ]);
 
-  const toggle = (slug) => {
-    setExpandedSlug((prev) => (prev === slug ? null : slug));
-  };
-
   const normalize = (s) => (s || '').toString().toLowerCase().trim();
 
   const allTech = Array.from(
@@ -128,37 +119,6 @@ const Projects = () => {
     return techOk && typeOk;
   });
 
-  // Pagination (over filtered results)
-  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
-  const safePage = Math.min(Math.max(page, 1), totalPages);
-  const startIdx = (safePage - 1) * PAGE_SIZE;
-  const pagedProjects = filteredProjects.slice(startIdx, startIdx + PAGE_SIZE);
-
-  // When paginating, scroll back to the top of the list (skip initial mount).
-  useEffect(() => {
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-
-    const el = listTopRef.current;
-    if (!el) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const NAV_OFFSET_PX = 112; // fixed navbar (h-20) + breathing room
-    const y = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET_PX;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-  }, [safePage]);
-
-  useEffect(() => {
-    // Reset pagination when filters/search change
-    setPage(1);
-    // Collapse any expanded card to avoid "missing" expanded item across pages
-    setExpandedSlug(null);
-  }, [query, selectedTech, selectedTypes]);
-
   const toggleSetValue = (setState, value) => {
     const key = normalize(value);
     setState((prev) => {
@@ -173,52 +133,6 @@ const Projects = () => {
     setQuery('');
     setSelectedTech(new Set());
     setSelectedTypes(new Set());
-    setExpandedSlug(null);
-    setPage(1);
-  };
-
-  // Restore scroll position and expanded project when navigating back from detail
-  useEffect(() => {
-    const storedState = sessionStorage.getItem('hhm_projects_state');
-    if (!storedState) return;
-
-    try {
-      const { scrollY, expandedIndex, expandedSlug: storedSlug } = JSON.parse(storedState);
-
-      if (typeof storedSlug === 'string') {
-        setExpandedSlug(storedSlug);
-      } else if (typeof expandedIndex === 'number' && projects[expandedIndex]) {
-        setExpandedSlug(projects[expandedIndex].slug);
-      }
-
-      // Defer scroll until after paint to avoid layout thrash
-      requestAnimationFrame(() => {
-        window.scrollTo({
-          top: typeof scrollY === 'number' ? scrollY : 0,
-          behavior: 'instant',
-        });
-      });
-    } catch (e) {
-      console.error('Failed to restore projects state:', e);
-    } finally {
-      // Clear state so fresh visits to /projects don't use stale data
-      sessionStorage.removeItem('hhm_projects_state');
-    }
-  }, [projects]);
-
-  const handleProjectNavigate = (slugToStore) => {
-    const expandedIndex = projects.findIndex((p) => p.slug === slugToStore);
-    const state = {
-      scrollY: window.scrollY,
-      expandedIndex,
-      expandedSlug: slugToStore || null,
-      timestamp: Date.now(),
-    };
-    try {
-      sessionStorage.setItem('hhm_projects_state', JSON.stringify(state));
-    } catch (e) {
-      console.error('Failed to persist projects state:', e);
-    }
   };
 
   return (
@@ -234,7 +148,7 @@ const Projects = () => {
       />
       <PageShell>
         <section className="w-full py-16">
-          <div ref={listTopRef} className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
+          <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -277,7 +191,7 @@ const Projects = () => {
                       type="button"
                       className="text-sm font-semibold text-primary hover:underline"
                       onClick={clearAll}
-                      disabled={query === '' && selectedTech.size === 0 && selectedTypes.size === 0 && !expandedSlug}
+                      disabled={query === '' && selectedTech.size === 0 && selectedTypes.size === 0}
                     >
                       {t('projects.list.clearAll')}
                     </button>
@@ -336,137 +250,62 @@ const Projects = () => {
               </div>
             </div>
 
-            <div className="space-y-6">
-              {pagedProjects.map((project, index) => (
-                <motion.div 
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredProjects.map((project, index) => (
+                <motion.li
                   key={project.slug}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="bg-[#f8fafc]/80 backdrop-blur-sm shadow-xl rounded-2xl p-8 transition-all duration-300 hover:bg-[#f1f5f9]/90 border border-[#e2e8f0] cursor-pointer"
-                  onClick={() => toggle(project.slug)}
-                  layout
+                  transition={{ duration: 0.5, delay: (index % 3) * 0.05 }}
                 >
-                  <motion.div layout className="flex flex-col items-center text-center">
-                    <motion.div 
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                      className="w-24 h-24 rounded-xl overflow-hidden shadow-md ring-2 ring-primary/20 mb-4"
-                    >
-                      <img 
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <div className="aspect-video overflow-hidden bg-primary/5">
+                      <img
                         src={project.thumbnail}
                         loading="lazy"
-                        decoding="async" 
-                        alt={t('projects.items.ecommerce.thumbnail.alt')}
-                        className="w-full h-full object-cover"
+                        decoding="async"
+                        width="640"
+                        height="360"
+                        alt=""
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
-                    </motion.div>
-                    <h3 className="text-2xl font-semibold text-primary mb-2">{project.title}</h3>
-                    <p className="text-[17px] text-primary/80">{project.summary}</p>
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                      {(project.types || []).map((type) => (
-                        <span key={type} className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
-                          {type}
-                        </span>
-                      ))}
-                      {(project.tech || []).slice(0, 4).map((tech) => (
-                        <span key={tech} className="px-2.5 py-1 rounded-full bg-white text-primary/80 text-xs font-medium border border-primary/10">
-                          {tech}
-                        </span>
-                      ))}
                     </div>
-                    <div className="text-sm text-primary/60 mt-2">{t('projects.featured')}</div>
-                  </motion.div>
-                  <AnimatePresence>
-                    {expandedSlug === project.slug && (
-                      <motion.div 
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <motion.div 
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 10 }}
-                          transition={{ duration: 0.3, delay: 0.1 }}
-                          className="mt-6 relative lg:max-w-3xl mx-auto bg-gradient-to-br from-[#f8fafc]/50 to-white/30 backdrop-blur-sm rounded-xl p-8"
-                        >
-                          <span className="absolute -left-4 -top-4 text-6xl text-primary/10 font-serif">"</span>
-                          <div className="text-[17px] text-primary/80 leading-relaxed relative z-10 flex justify-center">
-                            <Link 
-                              to={`/projects/${project.slug}`}
-                              onClick={() => handleProjectNavigate(project.slug)}
-                              className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full font-semibold hover:bg-primary-dark transition-colors duration-300 group"
-                            >
-                              {t('projects.viewDetails')}
-                              <svg 
-                                className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" 
-                                fill="none" 
-                                stroke="currentColor" 
-                                viewBox="0 0 24 24"
-                              >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                              </svg>
-                            </Link>
-                          </div>
-                          <span className="absolute -bottom-8 right-0 text-6xl text-primary/10 font-serif">"</span>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="mb-3 flex flex-wrap gap-2">
+                        {(project.types || []).map((type) => (
+                          <span key={type} className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                            {type}
+                          </span>
+                        ))}
+                      </div>
+                      <h2 className="text-xl font-semibold text-primary mb-2">{project.title}</h2>
+                      <p className="flex-1 text-[15px] leading-relaxed text-primary/80">{project.summary}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {(project.tech || []).slice(0, 4).map((tech) => (
+                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white text-primary/80 text-xs font-medium border border-primary/10">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                        {t('projects.viewDetails')}
+                        <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                      </span>
+                    </div>
+                  </Link>
+                </motion.li>
               ))}
-            </div>
-
-            {/* Pagination */}
-            {filteredProjects.length > PAGE_SIZE && (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <div className="text-sm text-primary/70">
-                  {t('projects.list.pagination.pageOf', { page: safePage, total: totalPages })}
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    disabled={safePage === 1}
-                    className="px-3 py-2 rounded-lg border border-primary/15 bg-white text-primary text-sm font-semibold disabled:opacity-50"
-                  >
-                    {t('common.prev')}
-                  </button>
-
-                  {Array.from({ length: totalPages }).map((_, i) => {
-                    const n = i + 1;
-                    const active = n === safePage;
-                    return (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setPage(n)}
-                        className={`w-10 h-10 rounded-lg border text-sm font-semibold transition-colors ${
-                          active
-                            ? 'bg-primary text-white border-primary'
-                            : 'bg-white text-primary border-primary/15 hover:bg-primary/5'
-                        }`}
-                        aria-current={active ? 'page' : undefined}
-                      >
-                        {n}
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    type="button"
-                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    disabled={safePage === totalPages}
-                    className="px-3 py-2 rounded-lg border border-primary/15 bg-white text-primary text-sm font-semibold disabled:opacity-50"
-                  >
-                    {t('common.next')}
-                  </button>
-                </div>
-              </div>
+            </ul>
+            {filteredProjects.length === 0 && (
+              <p className="py-12 text-center text-primary/70">
+                {t('projects.list.noResults', { defaultValue: 'No projects match these filters.' })}
+              </p>
             )}
           </div>
         </section>

@@ -1,0 +1,44 @@
+# Half Half Man
+
+> Half Half Man builds fast, secure websites, web apps and mobile apps for founders and teams: React, Django and security done right. Book a free call.
+
+Half Half Man is a web development and cybersecurity studio working with founders, small businesses and tech teams worldwide, remotely. It designs, builds and secures websites, web apps and mobile apps (React, React Native, Django), and runs security reviews and penetration tests.
+
+To start a project, book a free 30-minute call or send a message: https://half-half-man.com/contact
+
+## Services
+- Web & Mobile Development: Fast, secure web and mobile apps built around your goals — from a marketing site to a full cross-platform product.
+- Cybersecurity: Penetration testing and hardening that find the gaps before attackers do — keeping your data and users safe.
+- Tooling & Automation: Custom tools that remove the repetitive work, so your team ships faster and wastes less time.
+- Maintenance: Ongoing updates and monitoring that keep your platform stable, current, and online.
+- Performance Optimization: Audits and fixes that speed up your app — faster load times, a smoother experience, better conversions.
+- Technical Consulting: Clear guidance on architecture, stack, and security — the right calls made while they're still cheap to make.
+
+## Case studies
+- [Streaming, End to End](https://half-half-man.com/projects/minivod): A multilingual OTT web app for premium short-form series — React, Django REST, Stripe checkout, and a subscription-ready viewer experience.
+- [Native Streams, Shipped](https://half-half-man.com/projects/minivod-mobile): A cross-platform streaming app for iOS and Android — React Native, native in-app purchases, and store-ready auth in EN, EL, and AR.
+- [Inside the Half Half Man Portfolio](https://half-half-man.com/projects/portfolio): A secure, full-stack site in React, Tailwind, and Sanity — proof of clean architecture, speed, and multilingual reach.
+- [Grammar, Engineered](https://half-half-man.com/projects/welearngreek): A web app that turns complex Greek grammar into intuitive tools — how Half-Half Man designs real products around real users.
+- [Decoding OAuth Flow](https://half-half-man.com/projects/secureaccess): A clean demo of the OAuth 2.0 flow — secure authentication, designed and explained the right way.
+- [Simulating the Hunt](https://half-half-man.com/projects/bughunters): A controlled environment demonstrating penetration-testing logic and ethical, responsible security practice.
+- [From Webflow to Workflow](https://half-half-man.com/projects/webflow): A no-code Webflow build refactored with AI into clean, semantic, production-grade code — bridging speed and quality.
+
+## Articles
+- [The Birth of Half-Half Man: A Different Approach to Technology](https://half-half-man.com/blog/the-birth-of-half-half-man-a-different-approach-to-technology)
+- [How to Start Web Development in 2026 (Without Wasting Time)](https://half-half-man.com/blog/how-to-start-web-development-in-2026-without-wasting-time)
+- [What Swimming Taught Me About Consistency in Engineering](https://half-half-man.com/blog/what-swimming-taught-me-about-consistency-in-engineering)
+
+## Key pages
+- [Projects](https://half-half-man.com/projects): all case studies
+- [Tech stack](https://half-half-man.com/tech-stack): technologies and practices used
+- [Blog](https://half-half-man.com/blog): writing on engineering, security and shipping products
+- [FAQ](https://half-half-man.com/faq): process, timelines and support
+- [Contact](https://half-half-man.com/contact): book a call or send a message
+
+## FAQ
+- What services do you offer? We offer full-stack web development, cybersecurity consulting, and technical maintenance services. Our expertise includes React, Node.js, Python, and security testing.
+- What is your development process? We follow an agile methodology with regular client communication. Each project starts with thorough requirements gathering, followed by iterative development with continuous feedback and testing.
+- How do you ensure security in projects? Security is integrated from the start. We implement best practices like OWASP guidelines, regular security audits, and penetration testing to ensure your application is protected against common vulnerabilities.
+- What is the typical project timeline? Project timelines vary based on complexity and requirements. A typical web application takes 2-3 months from concept to launch, with ongoing support and maintenance afterward.
+- How can I get in touch? You can reach us through the contact form on our website or schedule a 30-minute consultation call. We typically respond within 24 hours on business days.
+- Do you provide ongoing maintenance? Yes, we offer comprehensive maintenance packages including regular updates, security patches, performance monitoring, and technical support to keep your application running smoothly.

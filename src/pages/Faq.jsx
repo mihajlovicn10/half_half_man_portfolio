@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Seo from '../components/common/Seo';
+import { buildBreadcrumbList, buildFaqPage } from '../utils/structuredData';
 import { motion } from 'framer-motion';
 import Collapsible from '../components/common/Collapsible';
 import { useTranslation } from 'react-i18next';
@@ -9,13 +10,26 @@ const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
   const { t } = useTranslation();
 
+  const faqItems = t('faq.items', { returnObjects: true });
+
   const toggleQuestion = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
     <>
-      <Seo title={t('seo.faq.title')} description={t('seo.faq.description')} path="/faq" />
+      <Seo
+        title={t('seo.faq.title')}
+        description={t('seo.faq.description')}
+        path="/faq"
+        jsonLd={[
+          buildFaqPage(faqItems),
+          buildBreadcrumbList([
+            { name: 'Home', url: '/' },
+            { name: 'FAQ', url: '/faq' },
+          ]),
+        ]}
+      />
       <PageShell>
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
@@ -33,7 +47,7 @@ const Faq = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
           >
-            {t('faq.items', { returnObjects: true }).map((item, index) => (
+            {faqItems.map((item, index) => (
               <motion.div 
                 key={item.id || index}
                 initial={{ opacity: 0, y: 20 }}
