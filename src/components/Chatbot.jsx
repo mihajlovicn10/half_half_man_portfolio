@@ -175,13 +175,13 @@ const Chatbot = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-8 right-8 z-50 bg-transparent group"
+            className="fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-50 bg-transparent group"
             style={{ background: 'none' }}
             aria-label={t('chatbot.title')}
           >
             <motion.img 
               src={avatarImage} 
-              alt="Virtual Assistant" 
+              alt="" 
               className="w-24 h-24"
               style={{ background: 'none' }}
               animate={{
@@ -216,7 +216,7 @@ const Chatbot = () => {
               <div className="flex items-center space-x-3">
                 <motion.img 
                   src={avatarImage} 
-                  alt="Virtual Assistant" 
+                  alt="" 
                   className="w-12 h-12 sm:w-14 sm:h-14"
                   style={{ background: 'none' }}
                   initial={{ scale: 2, y: 100 }}

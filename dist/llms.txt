@@ -5,6 +5,7 @@
 Half Half Man is a web development and cybersecurity studio working with founders, small businesses and tech teams worldwide, remotely. It designs, builds and secures websites, web apps and mobile apps (React, React Native, Django), and runs security reviews and penetration tests.
 
 To start a project, book a free 30-minute call or send a message: https://half-half-man.com/contact
+Email: info@half-half-man.com, contact@half-half-man.com. Based in Greece, working with clients worldwide.
 
 ## Services
 - [Web & Mobile Development](https://half-half-man.com/services/web-mobile-development): Websites, web apps and mobile apps built to be fast, secure and easy to grow, from a focused marketing site to a full cross-platform product.

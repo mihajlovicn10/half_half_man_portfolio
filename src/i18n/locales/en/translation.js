@@ -40,6 +40,10 @@ const translation = {
       title: 'Page Not Found',
       description: 'The page you are looking for does not exist or has moved.',
     },
+    thankYou: {
+      title: "Thank you",
+      description: "Your message has been sent. Half Half Man will reply within 24 hours on business days.",
+    },
   },
   nav: {
     home: 'Home',
@@ -686,7 +690,12 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
     },
     contact: [
       "Half Half Man is quite eager to talk. If you want to get in touch, you can send a message or schedule a call with Half Half Man!"
-    ]
+    ],
+    info: {
+      title: "Prefer email?",
+      location: "Based in Greece, working with clients worldwide.",
+      replyTime: "We reply within 24 hours on business days.",
+    }
   },
   comingSoon: {
     title: 'COMING SOON',
@@ -758,39 +767,59 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
     lastUpdated: "Last updated: {{date}}",
     sections: [
       {
-        id: "data-collection",
-        title: "1. Data Collection",
-        content: "We collect minimal personal information necessary for providing our services. This includes contact details when you reach out to us, technical data for website functionality, and any information you voluntarily provide through our forms."
+        id: "who-we-are",
+        title: "1. Who we are",
+        content: "This website (half-half-man.com) is run by Half Half Man, a web development and cybersecurity studio based in Greece. Half Half Man is the controller of the personal data described in this policy. For any privacy question or request, email contact@half-half-man.com.",
       },
       {
-        id: "data-usage",
-        title: "2. Data Usage",
-        content: "Your data is used solely for communication purposes, service delivery, and improving your experience. We never sell or share your personal information with third parties without your explicit consent."
+        id: "data-we-collect",
+        title: "2. What data we collect",
+        content: "We only collect what we need. Contact form: your name, email address, subject, project type, budget range, timeline and message, plus technical details sent with the form (time of submission, browser type and the page you came from). Call bookings: the details you enter in the Calendly scheduler, such as your name, email and answers to booking questions. Analytics, only if you accept analytics cookies: pages visited, approximate location, device and browser type, and how you found the site, linked to a random identifier. Technical data: like any website, our hosting provider processes your IP address and request details to deliver pages and protect the site from abuse.",
       },
       {
-        id: "data-protection",
-        title: "3. Data Protection",
-        content: "We implement industry-standard security measures to protect your data. This includes encryption, secure servers, and regular security audits to prevent unauthorized access."
+        id: "purposes",
+        title: "3. Why we use it (legal basis)",
+        content: "To answer your enquiry and to prepare or provide our services (Art. 6(1)(b) GDPR: steps taken at your request before a contract, and performance of a contract). To understand how the site is used and improve it, only with your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. To run the site securely and prevent abuse (Art. 6(1)(f) GDPR: our legitimate interest). We do not sell your data, use it for advertising, or make automated decisions about you.",
+      },
+      {
+        id: "providers",
+        title: "4. Service providers",
+        content: "We use trusted providers that process data on our behalf: Cloudflare (hosting, content delivery and security), Formspree (delivers contact form messages to our inbox), Calendly (call scheduling), Google Analytics (website statistics, only with your consent) and Sanity (blog content). Each provider only receives the data it needs for its task.",
+      },
+      {
+        id: "transfers",
+        title: "5. International transfers",
+        content: "Some of these providers are based in, or use servers in, the United States. When personal data leaves the European Economic Area, the transfer relies on the EU–US Data Privacy Framework or on the European Commission’s Standard Contractual Clauses.",
+      },
+      {
+        id: "retention",
+        title: "6. How long we keep data",
+        content: "Enquiries and related emails: as long as needed to handle your request, and up to 2 years after our last contact, unless a contract requires longer (for example for invoicing and accounting). Analytics data: deleted automatically after 14 months. Booking details: kept in Calendly only as long as needed for the meeting and follow-up.",
       },
       {
         id: "cookies",
-        title: "4. Cookies & Tracking",
-        content: "Our website uses essential cookies to ensure basic functionality. Analytics tools help us understand how visitors use our site, always respecting your privacy preferences."
+        title: "7. Cookies and similar technologies",
+        content: "The site stores two small items in your browser that it needs to work: your cookie choice and your preferred language. Google Analytics cookies (_ga, _ga_*) are set only if you accept analytics. The Calendly scheduler on the contact page is provided by Calendly and may set its own cookies when it loads. You can change your choice at any time via “Cookie settings” at the bottom of every page.",
       },
       {
         id: "your-rights",
-        title: "5. Your Rights",
-        content: "You have the right to access, modify, or delete your personal data. Contact us anytime to exercise these rights or ask questions about your data privacy."
+        title: "8. Your rights",
+        content: "Under the GDPR you have the right to access your data, to have it corrected or deleted, to restrict or object to its processing, to data portability, and to withdraw consent at any time without affecting earlier processing. To exercise any of these rights, email contact@half-half-man.com; we reply within one month. You can also lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr).",
+      },
+      {
+        id: "security",
+        title: "9. Security",
+        content: "The site is served only over HTTPS with strict security headers, we collect as little data as possible, and access to enquiries is limited to the people who handle them.",
       },
       {
         id: "updates",
-        title: "6. Policy Updates",
-        content: "This privacy policy may be updated periodically to reflect changes in our practices or legal requirements. We'll notify you of significant changes."
-      }
+        title: "10. Changes to this policy",
+        content: "We may update this policy when our services or the law change. The date at the top shows the current version, and significant changes will be highlighted on this page.",
+      },
     ],
     footer: {
-      overview: "This policy reflects our commitment to protecting your privacy and maintaining transparency about data handling practices.",
-      contact: "For any privacy-related questions or concerns, please contact us through our secure contact form."
+      overview: "This policy explains, in plain language, what personal data this website handles and why.",
+      contact: "Questions about your privacy? Email contact@half-half-man.com.",
     }
   },
   footer: {
@@ -1188,6 +1217,10 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       closingTitle: "Ready to start learning?",
       closingText: "Book a free 30-minute intro call. We’ll talk about where you are now, where you want to be and the best way to get there.",
     },
+  },
+  thankYou: {
+    title: "Thank you! Your message is on its way.",
+    text: "We reply within 24 hours on business days, to the email address you provided.",
   }
 };
 

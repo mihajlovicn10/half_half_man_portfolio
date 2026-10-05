@@ -17,6 +17,7 @@ export const routes = [
   { path: '/blog/:slug', Page: lazyPage(() => import('./pages/BlogPost')) },
   { path: '/contact', Page: lazyPage(() => import('./pages/Contact')) },
   { path: '/faq', Page: lazyPage(() => import('./pages/Faq')) },
+  { path: '/thank-you', Page: lazyPage(() => import('./pages/ThankYou')) },
   { path: '/privacy-policy', Page: lazyPage(() => import('./pages/PrivacyPolicy')) },
 ];
 

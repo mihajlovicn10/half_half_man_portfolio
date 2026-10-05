@@ -6,6 +6,7 @@ import { NotFound, routes } from './routes';
 import { initGA, trackPageView } from './utils/analytics';
 import { onConsentChange } from './utils/consent';
 import ErrorBoundary from './components/common/ErrorBoundary';
+import PageLoader from './components/common/PageLoader';
 import './App.css'
 
 // Appears after 10 seconds, so its code can arrive after the page.
@@ -80,7 +81,7 @@ const App = () => {
             <Layout>
               {/* Only shown when navigating to a page whose chunk hasn't
                   loaded yet; the first page is preloaded in main.jsx. */}
-              <Suspense fallback={<div className="min-h-screen" />}>
+              <Suspense fallback={<PageLoader />}>
                 <Routes>
                   {routes.map(({ path, Page }) => (
                     <Route key={path} path={path} element={<Page />} />

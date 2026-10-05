@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import logo from '../../assets/logo/hhm_logo.webp';
 import { openConsentSettings } from '../../utils/consent';
+import { CONTACT_EMAILS } from '../../config/contact';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -18,7 +19,7 @@ const Footer = () => {
       { name: 'faq', path: '/faq' },
       { name: 'privacypolicy', path: '/privacy-policy' },
     ],
-    emails: ['info@half-half-man.com', 'contact@half-half-man.com'],
+    emails: CONTACT_EMAILS,
     social: [
       { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61591582768040', icon: 'facebook' },
       { name: 'Instagram', url: 'https://www.instagram.com/half_half_man/', icon: 'instagram' },
@@ -69,7 +70,7 @@ const Footer = () => {
                 <img
                   className="w-32 h-32 object-cover rounded-full"
                   src={logo}
-                  alt="Half Half Man Logo"
+                  alt={t('common.logoAlt')}
                   loading="lazy"
                   width="128"
                   height="128"
