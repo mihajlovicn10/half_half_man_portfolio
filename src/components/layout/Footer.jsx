@@ -1,16 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import logo from '../../assets/logo/hhm_logo.png';
-import DOMPurify from 'dompurify';
+import logo from '../../assets/logo/hhm_logo.webp';
 import { openConsentSettings } from '../../utils/consent';
 
 const Footer = () => {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
-  const sanitizeUrl = (url) => {
-    return DOMPurify.sanitize(url, { ALLOWED_URI_REGEXP: /^(https?|mailto|tel):/ });
-  };
 
   const footerLinks = {
     navigation: [
@@ -113,7 +109,7 @@ const Footer = () => {
               {footerLinks.social.map((social) => (
                 <a
                   key={social.name}
-                  href={sanitizeUrl(social.url)}
+                  href={social.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   className="text-muted hover:text-tertiary transition-all duration-200 hover:scale-110"

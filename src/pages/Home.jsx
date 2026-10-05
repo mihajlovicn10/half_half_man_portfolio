@@ -1,15 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import heroVideo from '../assets/videos/hero_video.mp4';
+import heroVideo from '../assets/videos/hero.mp4';
+import heroVideoWebm from '../assets/videos/hero.webm';
 import heroPoster from '../assets/images/hero_poster.svg';
-import giotaPhoto from '../assets/images/testimonials/giota_gatsi.jpeg';
-import rastkoPhoto from '../assets/images/testimonials/rastko_vicic.jpeg';
-import servicesBackground from '../assets/images/services_background.jpg';
+import giotaPhoto from '../assets/images/testimonials/giota_gatsi.webp';
+import rastkoPhoto from '../assets/images/testimonials/rastko_vicic.webp';
+import servicesBackground from '../assets/images/services_background.webp';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import profileImg from '../assets/images/about/profile_img.jpg';
+import profileImg from '../assets/images/about/profile_img.webp';
 import Seo from '../components/common/Seo';
 import { buildOrganization, buildService } from '../utils/structuredData';
 import { useSectionView } from '../hooks/useSectionView';
@@ -52,9 +53,13 @@ const Home = () => {
     return () => clearInterval(interval);
   }, [prefersReducedMotion]);
 
-  // Lazy-load hero video when hero section enters viewport
+  // Lazy-load hero video when hero section enters viewport. It's decorative
+  // (under a dark overlay), so skip it on small screens, data-saver
+  // connections and for visitors who prefer reduced motion; the poster stays.
   useEffect(() => {
-    if (!heroRef.current || shouldLoadVideo) return;
+    if (!heroRef.current || shouldLoadVideo || prefersReducedMotion) return;
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+    if (navigator.connection?.saveData) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -75,7 +80,7 @@ const Home = () => {
     return () => {
       observer.disconnect();
     };
-  }, [shouldLoadVideo]);
+  }, [shouldLoadVideo, prefersReducedMotion]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -223,6 +228,7 @@ const Home = () => {
             preload="metadata"
             poster={heroPoster}
           >
+            <source src={heroVideoWebm} type="video/webm" />
             <source src={heroVideo} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -372,6 +378,10 @@ const Home = () => {
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300 }}
               src={profileImg}
+              loading="lazy"
+              decoding="async"
+              width="96"
+              height="96"
               alt={t('about.profileAlt', { defaultValue: 'Half Half Man profile photo' })}
               className="w-24 h-24 mb-6 rounded-full object-cover shadow-lg ring-2 ring-teal-300/20" 
             />
@@ -562,7 +572,11 @@ const Home = () => {
               >
                 <motion.div layout className="flex flex-col items-center text-center">
                   <img 
-                    src={item.photo} 
+                    src={item.photo}
+                    loading="lazy"
+                    decoding="async"
+                    width="64"
+                    height="64"
                     alt={t(`testimonials.items.${item.key}.name`)}
                     className="w-16 h-16 rounded-full object-cover shadow-md ring-2 ring-primary/20 mb-4"
                   />

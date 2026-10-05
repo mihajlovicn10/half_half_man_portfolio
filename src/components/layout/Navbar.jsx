@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import logo from '../../assets/logo/hhm_logo.png';
+import logo from '../../assets/logo/hhm_logo.webp';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 
 const Navbar = () => {
