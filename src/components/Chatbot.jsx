@@ -205,7 +205,7 @@ const Chatbot = () => {
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             exit={{ opacity: 0, scale: 0.8, rotateY: 90 }}
             transition={{ type: "spring", duration: 0.8 }}
-            className="fixed z-50 bg-white rounded-t-xl md:rounded-xl shadow-2xl overflow-hidden border border-tertiary/20 font-poppins
+            className="fixed z-50 bg-white rounded-t-xl md:rounded-xl shadow-2xl overflow-hidden border border-tertiary/20
               w-full max-w-[98vw] max-w-xs sm:max-w-sm md:max-w-md lg:w-96
               left-0 right-0 mx-auto bottom-0
               md:bottom-8 md:right-8 md:left-auto md:mx-0

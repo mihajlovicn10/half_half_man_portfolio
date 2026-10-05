@@ -328,7 +328,11 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
       "Nous proposons des solutions numériques complètes adaptées à vos besoins.",
       "Chaque service est soutenu par des années d'expérience et une expertise prouvée.",
       "Notre objectif est de créer des solutions sécurisées, évolutives et maintenables."
-    ]
+    ],
+    mentorship: {
+      title: "Mentorat et coaching",
+      description: "Du mentorat individuel et en groupe pour celles et ceux qui veulent entrer dans l’informatique, la programmation ou la cybersécurité, et pour les professionnels qui veulent approfondir une technologie précise.",
+    }
   },
   projects: {
     meta: {
@@ -818,6 +822,11 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
       subtitle: "Dites à Half Half Man ce que vous construisez. Un appel gratuit de 30 minutes suffit pour le cadrer, repérer les risques et convenir des prochaines étapes.",
       secondaryCta: "Envoyer un message",
     },
+    mentorship: {
+      title: "Envie de vous lancer dans l’IT ou de monter en compétences ?",
+      text: "Mentorat individuel et en groupe en programmation, développement web et mobile et cybersécurité, pour les débutants, les personnes en reconversion et les professionnels.",
+      cta: "Découvrir le mentorat et le coaching",
+    },
   },
   cookies: {
     title: "Cookies et confidentialité",
@@ -895,6 +904,280 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
     notFound: {
       title: "Page introuvable",
       description: "La page que vous cherchez n’existe pas ou a été déplacée.",
+    },
+  },
+  servicePages: {
+    common: {
+      allServices: "← Tous les services",
+      learnMore: "En savoir plus",
+      whatYouGet: "Ce que vous obtenez",
+      goodFitFor: "Idéal pour",
+      howItWorks: "Comment ça marche",
+      relatedWork: "Projets associés",
+      faqTitle: "Questions",
+      process: [
+        {
+          title: "Appel découverte gratuit",
+          text: "Un appel de 30 minutes pour comprendre vos objectifs, vos contraintes et votre calendrier.",
+        },
+        {
+          title: "Périmètre et plan",
+          text: "Un périmètre écrit et clair avec jalons, risques et estimation, avant de commencer.",
+        },
+        {
+          title: "Réalisation et revue",
+          text: "Des itérations courtes avec des points réguliers, pour voir l’avancement et ajuster tôt.",
+        },
+        {
+          title: "Lancement et support",
+          text: "Une mise en production soignée, une passation claire et un accompagnement après le lancement.",
+        },
+      ],
+      topics: "Thèmes",
+    },
+    webDev: {
+      intro: "Sites web, applications web et mobiles rapides, sécurisés et faciles à faire évoluer : du site vitrine ciblé au produit multiplateforme complet.",
+      deliverables: [
+        "Un site ou une application web responsive en React avec un backend Django ou Node",
+        "Des apps iOS et Android à partir d’une seule base de code React Native, prêtes pour les stores",
+        "Authentification, paiements et abonnements mis en place de façon sécurisée (Stripe, achats intégrés)",
+        "SEO, accessibilité et performance intégrés dès la première version",
+      ],
+      goodFor: [
+        "Les fondateurs qui veulent transformer une idée ou un prototype en vrai produit",
+        "Les petites entreprises qui ont besoin d’un site professionnel et rapide",
+        "Les équipes qui ont besoin de renfort pour une nouvelle fonctionnalité ou application",
+      ],
+      faq: [
+        {
+          question: "Combien de temps dure un projet type ?",
+          answer: "Un site ciblé prend en général quelques semaines. Une application web type prend 2 à 3 mois de l’idée au lancement, selon le périmètre.",
+        },
+        {
+          question: "Pouvez-vous reprendre un code existant ?",
+          answer: "Oui. Nous commençons par une courte revue du code et de l’architecture, puis nous décidons ensemble quoi garder, améliorer ou reconstruire.",
+        },
+        {
+          question: "Faites-vous du web et du mobile ?",
+          answer: "Oui. Les applications web en React, les applications mobiles en React Native, avec le même backend et souvent une grande partie de la logique partagée.",
+        },
+      ],
+    },
+    security: {
+      intro: "Tests d’intrusion, audits de sécurité et durcissement qui trouvent les failles avant les attaquants, avec des corrections claires que votre équipe peut appliquer.",
+      deliverables: [
+        "Tests d’intrusion d’applications web basés sur l’OWASP Top 10",
+        "Revue de sécurité du code, de l’authentification et de la configuration de l’infrastructure",
+        "Un rapport priorisé avec des corrections claires et concrètes",
+        "Une aide à la mise en œuvre des corrections et un nouveau test ensuite",
+      ],
+      goodFor: [
+        "Les produits sur le point d’être lancés ou qui traitent des données sensibles",
+        "Les équipes qui préparent un questionnaire ou un audit de sécurité client",
+        "Les entreprises qui veulent faire le point après un incident",
+      ],
+      faq: [
+        {
+          question: "Que comprend un audit de sécurité ?",
+          answer: "Des tests de l’authentification, du contrôle d’accès, de la gestion des entrées, des sessions et de la configuration selon les recommandations OWASP, ainsi qu’une revue de la gestion des secrets et des données.",
+        },
+        {
+          question: "Les tests vont-ils perturber mon site en production ?",
+          answer: "Les tests sont définis à l’avance et cadrés pour éviter toute interruption. Lorsque c’est possible, ils sont réalisés sur un environnement de préproduction.",
+        },
+        {
+          question: "Signalez-vous seulement les problèmes ou les corrigez-vous aussi ?",
+          answer: "Les deux. Vous recevez un rapport priorisé, et nous pouvons appliquer les corrections ou travailler avec votre équipe.",
+        },
+      ],
+    },
+    tools: {
+      intro: "Des outils sur mesure et de l’automatisation qui suppriment le travail répétitif, relient vos systèmes et redonnent du temps à votre équipe.",
+      deliverables: [
+        "Des outils internes et tableaux de bord adaptés à la façon dont travaille votre équipe",
+        "Des scripts et intégrations qui relient vos services existants",
+        "Des flux automatisés pour les rapports, le traitement de données et les déploiements",
+        "Une documentation pour que votre équipe puisse utiliser et faire évoluer les outils",
+      ],
+      goodFor: [
+        "Les équipes qui perdent des heures chaque semaine sur des tâches manuelles et répétitives",
+        "Les entreprises dont les outils ne communiquent pas entre eux",
+        "Les produits qui ont besoin d’une chaîne de build et de livraison fiable",
+      ],
+      faq: [
+        {
+          question: "Que peut-on automatiser ?",
+          answer: "La plupart des tâches répétitives aux règles claires : transfert de données entre systèmes, rapports, traitement de fichiers, notifications et déploiements.",
+        },
+        {
+          question: "Dois-je remplacer mes outils actuels ?",
+          answer: "Généralement non. L’automatisation fonctionne mieux par-dessus les outils que vous utilisez déjà, en les reliant via leurs API.",
+        },
+        {
+          question: "Qui maintient les outils ensuite ?",
+          answer: "Vous recevez un code documenté et lisible que vous pouvez maintenir vous-même, ou nous pouvons nous en charger dans le cadre d’un contrat de maintenance.",
+        },
+      ],
+    },
+    maintenance: {
+      intro: "Mises à jour, surveillance et corrections continues qui gardent votre site ou application stable, sécurisé et à jour, en repérant les problèmes avant vos utilisateurs.",
+      deliverables: [
+        "Mises à jour régulières des dépendances, frameworks et correctifs de sécurité",
+        "Surveillance de la disponibilité et des erreurs avec intervention rapide",
+        "Sauvegardes et plan de restauration testé",
+        "Petites améliorations et corrections au fil de vos besoins",
+      ],
+      goodFor: [
+        "Les entreprises qui dépendent chaque jour de leur site ou application",
+        "Les produits lancés par quelqu’un qui n’est plus disponible",
+        "Les équipes qui veulent se concentrer sur les nouveautés, pas sur la maintenance",
+      ],
+      faq: [
+        {
+          question: "Que comprend un contrat de maintenance ?",
+          answer: "Des mises à jour et correctifs de sécurité réguliers, la surveillance, les sauvegardes, le support technique et un temps défini pour de petites améliorations.",
+        },
+        {
+          question: "Pouvez-vous maintenir un projet que vous n’avez pas développé ?",
+          answer: "Oui. Nous commençons par une revue pour comprendre le projet et ses risques, puis nous prenons en charge les mises à jour et le support.",
+        },
+        {
+          question: "En combien de temps intervenez-vous en cas de problème ?",
+          answer: "Les délais sont définis dans le contrat. À titre indicatif, nous répondons sous 24 heures les jours ouvrés, plus vite pour les problèmes critiques.",
+        },
+      ],
+    },
+    performance: {
+      intro: "Des audits et des optimisations ciblées qui rendent votre site ou application plus rapide et plus fluide, pour un meilleur référencement et plus de conversions.",
+      deliverables: [
+        "Un audit de performance couvrant les Core Web Vitals et les données réelles des utilisateurs",
+        "Un chargement plus rapide grâce aux optimisations d’images, de code et de cache",
+        "L’optimisation du backend et des requêtes en base de données là où c’est utile",
+        "Des mesures avant/après pour constater l’impact",
+      ],
+      goodFor: [
+        "Les sites aux pages lentes ou aux mauvais scores Core Web Vitals",
+        "Les boutiques et pages d’atterrissage où la vitesse influe sur les ventes",
+        "Les applications qui ont ralenti en grandissant",
+      ],
+      faq: [
+        {
+          question: "Pourquoi la vitesse des pages est-elle importante ?",
+          answer: "Des pages rapides retiennent les visiteurs, convertissent mieux et se classent mieux : Google utilise les Core Web Vitals comme signal de classement.",
+        },
+        {
+          question: "Comment mesurez-vous l’amélioration ?",
+          answer: "Nous mesurons avant et après avec des outils de laboratoire et des données réelles d’utilisateurs, et partageons les résultats dans un court rapport.",
+        },
+        {
+          question: "Faut-il refaire mon site ?",
+          answer: "Rarement. La plupart des gains viennent de changements ciblés sur les images, le chargement du code, le cache et les requêtes lentes.",
+        },
+      ],
+    },
+    consulting: {
+      intro: "Des conseils clairs et indépendants sur l’architecture, la technologie et la sécurité, pour prendre les décisions importantes tôt, quand les changer coûte encore peu.",
+      deliverables: [
+        "Les choix d’architecture et de technologie pour un nouveau produit",
+        "L’audit d’un système existant avec un plan priorisé",
+        "Des recommandations de sécurité et de scalabilité avant le lancement",
+        "Un second avis sur des propositions, devis et prestataires",
+      ],
+      goodFor: [
+        "Les fondateurs non techniques qui ont besoin d’un partenaire technique de confiance",
+        "Les équipes face à une décision importante : réécrire, migrer ou passer à l’échelle",
+        "Les entreprises qui évaluent la proposition ou le devis d’une agence",
+      ],
+      faq: [
+        {
+          question: "Comment se déroule une mission de conseil ?",
+          answer: "Elle commence généralement par un appel et une analyse de votre situation, suivis d’une recommandation écrite et, si utile, de séances de suivi.",
+        },
+        {
+          question: "Pouvez-vous m’aider à choisir une stack technique ?",
+          answer: "Oui. Nous recommandons une stack selon vos objectifs, votre équipe, votre budget et vos délais, pas selon les tendances.",
+        },
+        {
+          question: "Le conseil peut-il se poursuivre par du développement ?",
+          answer: "Oui. Beaucoup de projets commencent par du conseil puis passent au développement, mais vous êtes libre de confier le plan à l’équipe de votre choix.",
+        },
+      ],
+      seeAlso: "Vous voulez former votre équipe à une nouvelle technologie ou au développement sécurisé ?",
+    },
+    mentorship: {
+      intro: "Un mentorat personnalisé, individuel ou en petits groupes, pour celles et ceux qui débutent en informatique, en programmation ou en cybersécurité, et pour les professionnels qui veulent maîtriser une technologie précise.",
+      deliverables: [
+        "Des séances individuelles ou en groupe de 60 à 90 minutes, en ligne ou en présentiel",
+        "Un plan d’apprentissage personnel, à court ou long terme, construit autour de vos objectifs",
+        "Des exercices pratiques et de vrais projets, pas seulement de la théorie",
+        "Un retour honnête sur votre code, vos projets et vos prochaines étapes professionnelles",
+      ],
+      goodFor: [
+        "Les débutants qui font leurs premiers pas en informatique et en programmation",
+        "Les personnes en reconversion vers le développement logiciel ou la cybersécurité",
+        "Les professionnels qui veulent approfondir une technologie précise",
+        "Les passionnés de technologie qui cherchent un accompagnement structuré et personnel",
+      ],
+      topics: [
+        {
+          title: "Bases de l’informatique",
+          text: "Comment fonctionnent les ordinateurs, les réseaux, internet et les systèmes d’exploitation, et les outils de tout professionnel de l’IT.",
+        },
+        {
+          title: "Bases de la programmation et du génie logiciel",
+          text: "Résolution de problèmes, code propre, gestion de versions avec Git, tests et fabrication de vrais logiciels.",
+        },
+        {
+          title: "Langages de programmation",
+          text: "Apprendre un nouveau langage ou approfondir celui que vous utilisez, des premiers pas à un code propre et professionnel.",
+        },
+        {
+          title: "Frameworks web et mobiles",
+          text: "Des frameworks modernes comme React, React Native et Django, appris en construisant de vrais projets.",
+        },
+        {
+          title: "Cybersécurité",
+          text: "Les bases de la sécurité, les vulnérabilités courantes, le développement sécurisé et une introduction aux tests d’intrusion.",
+        },
+      ],
+      process: [
+        {
+          title: "Appel découverte gratuit",
+          text: "Un appel de 30 minutes sur votre parcours, vos objectifs et le format qui vous convient.",
+        },
+        {
+          title: "Votre plan d’apprentissage",
+          text: "Un plan à court ou long terme, construit à partir de là où vous en êtes et de là où vous voulez aller.",
+        },
+        {
+          title: "Séances",
+          text: "Des séances régulières de 60 à 90 minutes, en individuel ou en groupe, en ligne ou en présentiel.",
+        },
+        {
+          title: "Pratique et retours",
+          text: "Des exercices et projets entre les séances, avec des retours et des ajustements au fil de votre progression.",
+        },
+      ],
+      faq: [
+        {
+          question: "Faut-il une expérience préalable ?",
+          answer: "Non. Le mentorat est construit à partir de votre point de départ, du grand débutant au professionnel expérimenté.",
+        },
+        {
+          question: "Les séances ont-elles lieu en ligne ou en présentiel ?",
+          answer: "Les deux sont possibles. Les séances ont généralement lieu en ligne ; le présentiel se convient au cas par cas.",
+        },
+        {
+          question: "Dans quelles langues se déroulent les séances ?",
+          answer: "En anglais ou en grec. Le serbe est possible sur demande.",
+        },
+        {
+          question: "Combien de temps dure le mentorat ?",
+          answer: "Cela dépend de vos objectifs. Certains ont besoin de quelques séances ciblées, d’autres suivent un plan à long terme sur plusieurs mois. La fréquence, la durée et les conditions sont convenues après l’appel découverte.",
+        },
+      ],
+      closingTitle: "Prêt à commencer ?",
+      closingText: "Réservez un appel découverte gratuit de 30 minutes. Nous parlerons de là où vous en êtes, de là où vous voulez aller et de la meilleure façon d’y arriver.",
     },
   }
 };

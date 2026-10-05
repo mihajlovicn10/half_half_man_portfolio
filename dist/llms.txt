@@ -7,12 +7,13 @@ Half Half Man is a web development and cybersecurity studio working with founder
 To start a project, book a free 30-minute call or send a message: https://half-half-man.com/contact
 
 ## Services
-- Web & Mobile Development: Fast, secure web and mobile apps built around your goals — from a marketing site to a full cross-platform product.
-- Cybersecurity: Penetration testing and hardening that find the gaps before attackers do — keeping your data and users safe.
-- Tooling & Automation: Custom tools that remove the repetitive work, so your team ships faster and wastes less time.
-- Maintenance: Ongoing updates and monitoring that keep your platform stable, current, and online.
-- Performance Optimization: Audits and fixes that speed up your app — faster load times, a smoother experience, better conversions.
-- Technical Consulting: Clear guidance on architecture, stack, and security — the right calls made while they're still cheap to make.
+- [Web & Mobile Development](https://half-half-man.com/services/web-mobile-development): Websites, web apps and mobile apps built to be fast, secure and easy to grow, from a focused marketing site to a full cross-platform product.
+- [Cybersecurity](https://half-half-man.com/services/cybersecurity): Penetration testing, security reviews and hardening that find the gaps before attackers do, with clear fixes your team can act on.
+- [Tooling & Automation](https://half-half-man.com/services/tooling-automation): Custom tools and automation that remove repetitive work, connect your systems and give your team time back.
+- [Maintenance](https://half-half-man.com/services/maintenance-support): Ongoing updates, monitoring and fixes that keep your website or app stable, secure and up to date, so problems are caught before your users notice.
+- [Performance Optimization](https://half-half-man.com/services/performance-optimization): Audits and targeted fixes that make your site or app load faster and feel smoother, for better search rankings and more conversions.
+- [Technical Consulting](https://half-half-man.com/services/technical-consulting): Clear, independent advice on architecture, technology and security, so the important decisions are made early, while they are still cheap to change.
+- [Mentorship & Coaching](https://half-half-man.com/services/mentorship-coaching): Personal mentoring, one-on-one or in small groups, for people starting out in IT, programming or cybersecurity, and for professionals who want to master a specific technology.
 
 ## Case studies
 - [Streaming, End to End](https://half-half-man.com/projects/minivod): A multilingual OTT web app for premium short-form series — React, Django REST, Stripe checkout, and a subscription-ready viewer experience.

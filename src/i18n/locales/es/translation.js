@@ -353,7 +353,11 @@ Aprecio sinceramente su dedicación, capacidad de respuesta y experiencia técni
       "Ofrezco soluciones digitales completas, adaptadas a tus necesidades.",
       "Cada servicio refleja mi experiencia práctica y enfoque profesional.",
       "Mi prioridad es crear soluciones seguras, escalables y fáciles de mantener."
-    ]
+    ],
+    mentorship: {
+      title: "Mentoría y coaching",
+      description: "Mentoría individual y en grupo para quienes quieren entrar en el mundo de la informática, la programación o la ciberseguridad, y para profesionales que quieren profundizar en una tecnología concreta.",
+    }
   }, 
   
   projects: {
@@ -845,6 +849,11 @@ Aprecio sinceramente su dedicación, capacidad de respuesta y experiencia técni
       subtitle: "Cuéntale a Half Half Man qué estás construyendo. Una llamada gratuita de 30 minutos basta para definirlo, detectar los riesgos y acordar los siguientes pasos.",
       secondaryCta: "Enviar un mensaje",
     },
+    mentorship: {
+      title: "¿Quieres entrar en el mundo IT o subir de nivel?",
+      text: "Mentoría individual y en grupo en programación, desarrollo web y móvil y ciberseguridad, para principiantes, personas que cambian de carrera y profesionales.",
+      cta: "Descubre la mentoría y el coaching",
+    },
   },
   cookies: {
     title: "Cookies y privacidad",
@@ -922,6 +931,280 @@ Aprecio sinceramente su dedicación, capacidad de respuesta y experiencia técni
     notFound: {
       title: "Página no encontrada",
       description: "La página que buscas no existe o se ha movido.",
+    },
+  },
+  servicePages: {
+    common: {
+      allServices: "← Todos los servicios",
+      learnMore: "Más información",
+      whatYouGet: "Qué obtienes",
+      goodFitFor: "Ideal para",
+      howItWorks: "Cómo funciona",
+      relatedWork: "Trabajos relacionados",
+      faqTitle: "Preguntas",
+      process: [
+        {
+          title: "Llamada inicial gratuita",
+          text: "Una llamada de 30 minutos para entender tus objetivos, limitaciones y plazos.",
+        },
+        {
+          title: "Alcance y plan",
+          text: "Un alcance por escrito, claro, con hitos, riesgos y una estimación, antes de empezar a trabajar.",
+        },
+        {
+          title: "Desarrollo y revisión",
+          text: "Trabajo en iteraciones cortas con actualizaciones frecuentes, para que veas el avance y puedas reorientar a tiempo.",
+        },
+        {
+          title: "Lanzamiento y soporte",
+          text: "Un lanzamiento cuidadoso, una entrega fácil de seguir y soporte después del lanzamiento.",
+        },
+      ],
+      topics: "Temas",
+    },
+    webDev: {
+      intro: "Sitios web, aplicaciones web y móviles rápidas, seguras y fáciles de escalar: desde una web corporativa enfocada hasta un producto multiplataforma completo.",
+      deliverables: [
+        "Un sitio o aplicación web responsive con React y backend en Django o Node",
+        "Apps para iOS y Android desde una sola base de código React Native, listas para las tiendas",
+        "Autenticación, pagos y suscripciones implementados de forma segura (Stripe, compras in-app)",
+        "SEO, accesibilidad y rendimiento integrados desde la primera versión",
+      ],
+      goodFor: [
+        "Fundadores que quieren convertir una idea o prototipo en un producto real",
+        "Pequeñas empresas que necesitan una web profesional y rápida",
+        "Equipos que necesitan más capacidad de desarrollo para una nueva función o app",
+      ],
+      faq: [
+        {
+          question: "¿Cuánto dura un proyecto típico?",
+          answer: "Un sitio web enfocado suele llevar unas semanas. Una aplicación web típica lleva 2–3 meses desde la idea hasta el lanzamiento, según el alcance.",
+        },
+        {
+          question: "¿Podéis trabajar con un código existente?",
+          answer: "Sí. Empezamos con una breve revisión del código y la arquitectura actuales y luego acordamos qué mantener, mejorar o reconstruir.",
+        },
+        {
+          question: "¿Desarrolláis tanto web como móvil?",
+          answer: "Sí. Las aplicaciones web se hacen con React y las móviles con React Native, compartiendo el mismo backend y a menudo gran parte de la lógica.",
+        },
+      ],
+    },
+    security: {
+      intro: "Pruebas de penetración, revisiones de seguridad y bastionado que encuentran los fallos antes que los atacantes, con soluciones claras que tu equipo puede aplicar.",
+      deliverables: [
+        "Pruebas de penetración de aplicaciones web basadas en el OWASP Top 10",
+        "Revisión de seguridad del código, la autenticación y la configuración de la infraestructura",
+        "Un informe priorizado con soluciones claras y prácticas",
+        "Ayuda para aplicar las correcciones y nueva prueba posterior",
+      ],
+      goodFor: [
+        "Productos a punto de lanzarse o que manejan datos sensibles",
+        "Equipos que preparan un cuestionario o auditoría de seguridad de un cliente",
+        "Empresas que quieren saber dónde están tras un incidente",
+      ],
+      faq: [
+        {
+          question: "¿Qué incluye una revisión de seguridad?",
+          answer: "Pruebas de autenticación, control de acceso, gestión de entradas, sesiones y configuración según las guías de OWASP, además de revisar cómo se gestionan los secretos y los datos.",
+        },
+        {
+          question: "¿Las pruebas afectarán a mi web en producción?",
+          answer: "Las pruebas se acuerdan de antemano y se acotan para evitar interrupciones. Siempre que es posible se hacen en un entorno de staging.",
+        },
+        {
+          question: "¿Solo informáis de los problemas o también los corregís?",
+          answer: "Ambas cosas. Recibes un informe priorizado y podemos aplicar las correcciones o trabajar junto a tu equipo.",
+        },
+      ],
+    },
+    tools: {
+      intro: "Herramientas a medida y automatizaciones que eliminan el trabajo repetitivo, conectan tus sistemas y devuelven tiempo a tu equipo.",
+      deliverables: [
+        "Herramientas internas y paneles adaptados a cómo trabaja tu equipo",
+        "Scripts e integraciones que conectan los servicios que ya usas",
+        "Flujos automatizados para informes, procesamiento de datos y despliegues",
+        "Documentación para que tu equipo pueda usar y ajustar las herramientas",
+      ],
+      goodFor: [
+        "Equipos que pierden horas cada semana en tareas manuales y repetitivas",
+        "Empresas cuyas herramientas no se comunican entre sí",
+        "Productos que necesitan un proceso de compilación y publicación fiable",
+      ],
+      faq: [
+        {
+          question: "¿Qué se puede automatizar?",
+          answer: "La mayor parte del trabajo repetitivo con reglas claras: mover datos entre sistemas, generar informes, procesar archivos, notificaciones y despliegues.",
+        },
+        {
+          question: "¿Tengo que sustituir mis herramientas actuales?",
+          answer: "Normalmente no. La automatización funciona mejor sobre las herramientas que ya usas, conectándolas mediante sus API.",
+        },
+        {
+          question: "¿Quién mantiene las herramientas después?",
+          answer: "Recibes código documentado y legible que puedes mantener tú mismo, o podemos encargarnos dentro de un plan de mantenimiento.",
+        },
+      ],
+    },
+    maintenance: {
+      intro: "Actualizaciones, monitorización y correcciones continuas que mantienen tu web o app estable, segura y al día, detectando problemas antes de que los noten tus usuarios.",
+      deliverables: [
+        "Actualizaciones periódicas de dependencias, frameworks y seguridad",
+        "Monitorización de disponibilidad y errores con respuesta rápida",
+        "Copias de seguridad y un plan de recuperación probado",
+        "Pequeñas mejoras y correcciones a medida que cambian tus necesidades",
+      ],
+      goodFor: [
+        "Empresas que dependen de su web o app cada día",
+        "Productos lanzados por alguien que ya no está disponible",
+        "Equipos que quieren centrarse en nuevas funciones, no en el mantenimiento",
+      ],
+      faq: [
+        {
+          question: "¿Qué incluye un plan de mantenimiento?",
+          answer: "Actualizaciones y parches de seguridad periódicos, monitorización, copias de seguridad, soporte técnico y un tiempo fijo para pequeñas mejoras.",
+        },
+        {
+          question: "¿Podéis mantener un proyecto que no habéis desarrollado?",
+          answer: "Sí. Empezamos con una revisión para entender el proyecto y sus riesgos y luego nos encargamos de las actualizaciones y el soporte.",
+        },
+        {
+          question: "¿Con qué rapidez respondéis a los problemas?",
+          answer: "Los tiempos de respuesta se acuerdan en el plan. Como referencia, solemos responder en menos de 24 horas en días laborables, y antes en incidencias críticas.",
+        },
+      ],
+    },
+    performance: {
+      intro: "Auditorías y correcciones específicas que hacen que tu web o app cargue más rápido y se sienta más fluida, para mejorar el posicionamiento y las conversiones.",
+      deliverables: [
+        "Una auditoría de rendimiento con Core Web Vitals y datos reales de usuarios",
+        "Carga más rápida gracias a mejoras en imágenes, código y caché",
+        "Optimización del backend y de las consultas a la base de datos donde importa",
+        "Mediciones de antes y después para ver el impacto",
+      ],
+      goodFor: [
+        "Webs con páginas lentas o malas puntuaciones en Core Web Vitals",
+        "Tiendas y landing pages donde la velocidad influye en las ventas",
+        "Aplicaciones que se han vuelto lentas al crecer",
+      ],
+      faq: [
+        {
+          question: "¿Por qué importa la velocidad de la página?",
+          answer: "Las páginas rápidas retienen visitantes, convierten mejor y posicionan mejor: Google usa los Core Web Vitals como señal de posicionamiento.",
+        },
+        {
+          question: "¿Cómo medís la mejora?",
+          answer: "Medimos antes y después con herramientas de laboratorio y datos reales de usuarios, y compartimos los resultados en un breve informe.",
+        },
+        {
+          question: "¿Hay que rehacer mi web?",
+          answer: "Rara vez. La mayoría de las mejoras vienen de cambios concretos en imágenes, carga de código, caché y consultas lentas.",
+        },
+      ],
+    },
+    consulting: {
+      intro: "Asesoramiento claro e independiente sobre arquitectura, tecnología y seguridad, para tomar las decisiones importantes pronto, cuando cambiarlas aún es barato.",
+      deliverables: [
+        "Elección de arquitectura y tecnología para un nuevo producto",
+        "Revisión de un sistema existente con un plan priorizado",
+        "Orientación sobre seguridad y escalabilidad antes del lanzamiento",
+        "Una segunda opinión sobre propuestas, presupuestos y proveedores",
+      ],
+      goodFor: [
+        "Fundadores no técnicos que necesitan un socio técnico de confianza",
+        "Equipos ante una gran decisión: reescribir, migrar o escalar",
+        "Empresas que evalúan la propuesta o el presupuesto de una agencia",
+      ],
+      faq: [
+        {
+          question: "¿Cómo funciona una consultoría?",
+          answer: "Suele empezar con una llamada y una revisión de tu situación, seguida de una recomendación por escrito y, si es útil, sesiones de seguimiento.",
+        },
+        {
+          question: "¿Podéis ayudarme a elegir el stack tecnológico?",
+          answer: "Sí. Recomendamos un stack según tus objetivos, equipo, presupuesto y plazos, no según las modas.",
+        },
+        {
+          question: "¿La consultoría puede continuar con el desarrollo?",
+          answer: "Sí. Muchos proyectos empiezan con consultoría y siguen con el desarrollo, pero eres libre de llevar el plan a cualquier equipo.",
+        },
+      ],
+      seeAlso: "¿Quieres formar a tu equipo en una nueva tecnología o en programación segura?",
+    },
+    mentorship: {
+      intro: "Mentoría personal, individual o en grupos pequeños, para quienes empiezan en la informática, la programación o la ciberseguridad, y para profesionales que quieren dominar una tecnología concreta.",
+      deliverables: [
+        "Sesiones individuales o en grupo de 60–90 minutos, online o presenciales",
+        "Un plan de aprendizaje personal, a corto o largo plazo, basado en tus objetivos",
+        "Ejercicios prácticos y proyectos reales, no solo teoría",
+        "Feedback sincero sobre tu código, tus proyectos y tus próximos pasos profesionales",
+      ],
+      goodFor: [
+        "Principiantes que dan sus primeros pasos en la informática y la programación",
+        "Personas que cambian de carrera hacia el desarrollo de software o la ciberseguridad",
+        "Profesionales que quieren profundizar en una tecnología concreta",
+        "Entusiastas de la tecnología que buscan una guía estructurada y personal",
+      ],
+      topics: [
+        {
+          title: "Fundamentos de informática",
+          text: "Cómo funcionan los ordenadores, las redes, internet y los sistemas operativos, y las herramientas que usa todo profesional IT.",
+        },
+        {
+          title: "Fundamentos de programación e ingeniería de software",
+          text: "Resolución de problemas, código limpio, control de versiones con Git, pruebas y cómo se construye software real.",
+        },
+        {
+          title: "Lenguajes de programación",
+          text: "Aprende un lenguaje nuevo o profundiza en el que usas, desde los primeros pasos hasta un código limpio y profesional.",
+        },
+        {
+          title: "Frameworks web y móviles",
+          text: "Frameworks modernos como React, React Native y Django, aprendidos construyendo proyectos reales.",
+        },
+        {
+          title: "Ciberseguridad",
+          text: "Fundamentos de seguridad, vulnerabilidades comunes, programación segura e introducción a las pruebas de penetración.",
+        },
+      ],
+      process: [
+        {
+          title: "Llamada inicial gratuita",
+          text: "Una llamada de 30 minutos sobre tu experiencia, tus objetivos y el formato que mejor te encaja.",
+        },
+        {
+          title: "Tu plan de aprendizaje",
+          text: "Un plan a corto o largo plazo basado en dónde estás ahora y adónde quieres llegar.",
+        },
+        {
+          title: "Sesiones",
+          text: "Sesiones periódicas de 60–90 minutos, individuales o en grupo, online o presenciales.",
+        },
+        {
+          title: "Práctica y feedback",
+          text: "Ejercicios y proyectos entre sesiones, con feedback y ajustes a medida que avanzas.",
+        },
+      ],
+      faq: [
+        {
+          question: "¿Necesito experiencia previa?",
+          answer: "No. La mentoría se planifica según tu punto de partida, desde principiante absoluto hasta profesional con experiencia.",
+        },
+        {
+          question: "¿Las sesiones son online o presenciales?",
+          answer: "Ambas opciones son posibles. Normalmente las sesiones son online; las presenciales se acuerdan en cada caso.",
+        },
+        {
+          question: "¿En qué idiomas son las sesiones?",
+          answer: "En inglés o en griego. El serbio es posible bajo petición.",
+        },
+        {
+          question: "¿Cuánto dura la mentoría?",
+          answer: "Depende de tus objetivos. Algunas personas necesitan unas pocas sesiones concretas y otras siguen un plan a largo plazo durante varios meses. La frecuencia, la duración y las condiciones se acuerdan tras la llamada inicial.",
+        },
+      ],
+      closingTitle: "¿Listo para empezar a aprender?",
+      closingText: "Reserva una llamada inicial gratuita de 30 minutos. Hablaremos de dónde estás ahora, adónde quieres llegar y la mejor forma de conseguirlo.",
     },
   }
 };

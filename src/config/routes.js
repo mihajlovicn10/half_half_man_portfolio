@@ -19,9 +19,22 @@ export const TECH_STACK_SLUGS = [
   'optimization-maintenance',
 ];
 
+// One page per service at /services/<slug>; `key` is the translation key under
+// `services` and `servicePages`.
+export const SERVICES = [
+  { key: 'webDev', slug: 'web-mobile-development' },
+  { key: 'security', slug: 'cybersecurity' },
+  { key: 'tools', slug: 'tooling-automation' },
+  { key: 'maintenance', slug: 'maintenance-support' },
+  { key: 'performance', slug: 'performance-optimization' },
+  { key: 'consulting', slug: 'technical-consulting' },
+  { key: 'mentorship', slug: 'mentorship-coaching' },
+];
+
 // Indexable pages (also listed in the sitemap).
 export const INDEXABLE_ROUTES = [
   '/',
+  ...SERVICES.map(({ slug }) => `/services/${slug}`),
   '/projects',
   ...PROJECT_SLUGS.map((slug) => `/projects/${slug}`),
   '/tech-stack',

@@ -101,6 +101,16 @@ export const buildProfessionalService = ({ description, services = [] } = {}) =>
     : {}),
 });
 
+export const buildService = ({ name, description, url } = {}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  ...(name ? { name, serviceType: name } : {}),
+  ...(description ? { description } : {}),
+  ...(url ? { url: toAbsoluteUrl(url) } : {}),
+  provider: organizationRef,
+  areaServed: 'Worldwide',
+});
+
 export const buildFaqPage = (items = []) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

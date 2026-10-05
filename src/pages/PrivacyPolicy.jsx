@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
       <PageShell>
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
-            className="text-4xl font-['Poppins'] font-bold text-center text-primary mb-20"
+            className="text-4xl font-bold text-center text-primary mb-20"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -105,7 +105,7 @@ const PrivacyPolicy = () => {
                 >
                   <div className="px-8 pb-6">
                     <div className="p-6">
-                      <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">{section.content}</p>
+                      <p className="text-[17px] text-primary/80 leading-relaxed">{section.content}</p>
                     </div>
                   </div>
                 </Collapsible>

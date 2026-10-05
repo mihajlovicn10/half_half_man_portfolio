@@ -7,6 +7,7 @@ export const NotFound = lazyPage(() => import('./pages/NotFound'));
 
 export const routes = [
   { path: '/', Page: lazyPage(() => import('./pages/Home')) },
+  { path: '/services/:slug', Page: lazyPage(() => import('./pages/ServiceDetail')) },
   { path: '/tech-stack', Page: lazyPage(() => import('./pages/TechStack')) },
   { path: '/tech-stack/:category', Page: lazyPage(() => import('./pages/TechStackDetail')) },
   { path: '/projects', Page: lazyPage(() => import('./pages/Projects')) },

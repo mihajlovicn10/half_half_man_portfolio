@@ -18,6 +18,7 @@ import { useSectionView } from '../hooks/useSectionView';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { track } from '../utils/events';
 import PageShell from '../components/layout/PageShell';
+import { getServiceByKey, services } from '../data/services';
 
 // Testimonial text wraps some lines mid-sentence; a line break only starts a
 // new paragraph when the previous line ends a sentence.
@@ -87,6 +88,8 @@ const Home = () => {
     }
   ];
 
+  const mentorship = getServiceByKey('mentorship');
+
   const featuredProjects = [
     { slug: 'minivod', key: 'minivod', thumbnail: minivodThumb },
     { slug: 'minivod-mobile', key: 'minivodMobile', thumbnail: minivodMobileThumb },
@@ -108,7 +111,7 @@ const Home = () => {
           buildWebSite({ description: t('seo.home.description') }),
           buildProfessionalService({
             description: t('seo.home.description'),
-            services: ['webDev', 'security', 'tools', 'maintenance', 'performance', 'consulting'].map((key) => ({
+            services: services.map(({ key }) => ({
               name: t(`services.${key}.title`),
               description: t(`services.${key}.description`),
             })),
@@ -368,34 +371,9 @@ const Home = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                key: 'webDev',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              },
-              {
-                key: 'security',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              },
-              {
-                key: 'tools',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
-              },
-              {
-                key: 'maintenance',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-              },
-              {
-                key: 'performance',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              },
-              {
-                key: 'consulting',
-                icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
-              }
-            ].map((service, index) => (
+            {services.filter((service) => !service.standalone).map((service, index) => (
               <motion.div
-                key={index}
+                key={service.key}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -404,22 +382,48 @@ const Home = () => {
                   delay: 0.2 + index * 0.1,
                   ease: "easeOut"
                 }}
-                className="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 hover:scale-[1.02] transition-all duration-300 ease-in-out border border-white/10 text-center mx-auto"
               >
-                <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center mb-4 mx-auto">
-                  <svg className="w-6 h-6 text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {service.icon}
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2">
-                  {t(`services.${service.key}.title`)}
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  {t(`services.${service.key}.description`)}
-                </p>
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="group flex h-full flex-col bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 hover:scale-[1.02] hover:bg-white/15 transition-all duration-300 ease-in-out border border-white/10 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+                >
+                  <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center mb-4 mx-auto">
+                    <svg className="w-6 h-6 text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={service.icon} />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    {t(`services.${service.key}.title`)}
+                  </h3>
+                  <p className="flex-1 text-sm text-gray-300 leading-relaxed">
+                    {t(`services.${service.key}.description`)}
+                  </p>
+                  <span className="mt-4 text-sm font-semibold text-teal-200 group-hover:text-white">
+                    {t('servicePages.common.learnMore')} →
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>
+
+          {/* Mentorship is for individuals, not businesses: its own band, not a card. */}
+          <Link
+            to={`/services/${mentorship.slug}`}
+            className="group mt-8 flex flex-col md:flex-row md:items-center gap-5 rounded-2xl border border-teal-300/30 bg-white/10 p-6 sm:p-8 backdrop-blur-md transition-colors duration-300 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+          >
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/10">
+              <svg className="h-6 w-6 text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mentorship.icon} />
+              </svg>
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <h3 className="text-lg font-semibold text-white">{t('home.mentorship.title')}</h3>
+              <p className="mt-1 text-sm text-gray-300 leading-relaxed">{t('home.mentorship.text')}</p>
+            </div>
+            <span className="text-center text-sm font-semibold text-teal-200 group-hover:text-white whitespace-nowrap">
+              {t('home.mentorship.cta')} →
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -484,7 +488,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="testimonials" className="w-full py-16 bg-gradient-to-b from-white to-[#e2f0fa] font-['Poppins']">
+      <section id="testimonials" className="w-full py-16 bg-gradient-to-b from-white to-[#e2f0fa]">
         <div className="max-w-6xl mx-auto px-4">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
