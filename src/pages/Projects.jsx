@@ -2,13 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import portfolioThumb from '../assets/images/Projects/List/portfolio_screenshot.png';
-import welearngreekThumb from '../assets/images/Projects/List/wlg_home.png';
-import secureAccessThumb from '../assets/images/Projects/List/saf_login.png';
-import bughuntersThumb from '../assets/images/Projects/List/bht_home.png';
-import webflowThumb from '../assets/images/Projects/List/webflow_home.png';
-import minivodThumb from '../assets/images/Projects/List/minivod_home.png';
-import minivodMobileThumb from '../assets/images/Projects/List/minivod_mobile_home.png';
+import portfolioThumb from '../assets/images/Projects/List/portfolio_screenshot.webp';
+import welearngreekThumb from '../assets/images/Projects/List/wlg_home.webp';
+import secureAccessThumb from '../assets/images/Projects/List/saf_login.webp';
+import bughuntersThumb from '../assets/images/Projects/List/bht_home.webp';
+import webflowThumb from '../assets/images/Projects/List/webflow_home.webp';
+import minivodThumb from '../assets/images/Projects/List/minivod_home.webp';
+import minivodMobileThumb from '../assets/images/Projects/List/minivod_mobile_home.webp';
 import Seo from '../components/common/Seo';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import PageShell from '../components/layout/PageShell';
@@ -355,7 +355,9 @@ const Projects = () => {
                       className="w-24 h-24 rounded-xl overflow-hidden shadow-md ring-2 ring-primary/20 mb-4"
                     >
                       <img 
-                        src={project.thumbnail} 
+                        src={project.thumbnail}
+                        loading="lazy"
+                        decoding="async" 
                         alt={t('projects.items.ecommerce.thumbnail.alt')}
                         className="w-full h-full object-cover"
                       />

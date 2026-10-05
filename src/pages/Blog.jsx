@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { client, postsQuery } from '../utils/sanityClient';
+import { client, postsQuery, sanityImageUrl } from '../utils/sanityClient';
 import Seo from '../components/common/Seo';
 import { buildBreadcrumbList } from '../utils/structuredData';
 import PageShell from '../components/layout/PageShell';
@@ -164,7 +164,9 @@ const Blog = () => {
                               className="sm:ml-6 flex-shrink-0 w-full sm:w-auto"
                             >
                               <img 
-                                src={post.mainImage}
+                                src={sanityImageUrl(post.mainImage, { width: 640, height: 384, fit: 'crop' })}
+                                loading="lazy"
+                                decoding="async"
                                 alt={`${t('blog.featuredImageAlt')} ${post.title}`}
                                 className="w-full sm:w-32 h-48 sm:h-32 object-cover rounded-xl shadow-md"
                               />

@@ -1,4 +1,3 @@
-import ReactGA from 'react-ga4';
 import { hasAnalyticsConsent } from './consent';
 
 const ensureGtag = () => {
@@ -43,34 +42,39 @@ export const revokeAnalyticsConsent = () => {
   window.gtag('consent', 'update', { analytics_storage: 'denied' });
 };
 
+// react-ga4 is only downloaded once a visitor consents to analytics.
+let reactGAPromise = null;
+export const loadReactGA = () =>
+  (reactGAPromise ??= import('react-ga4').then(({ default: ReactGA }) => {
+    ReactGA.initialize('G-1DX2KEDDFY');
+    return ReactGA;
+  }));
+
 // Initialize GA4 with your measurement ID
 export const initGA = () => {
   if (!hasAnalyticsConsent()) return;
   initGtagConsentDefaults();
   grantAnalyticsStorage();
-  if (initGA._initialized) return;
-  ReactGA.initialize('G-1DX2KEDDFY');
-  initGA._initialized = true;
+  loadReactGA();
 };
 
 // Track page views
 export const trackPageView = (path) => {
   if (!hasAnalyticsConsent()) return;
   initGA();
-  ReactGA.send({ hitType: "pageview", page: path });
+  loadReactGA().then((ReactGA) => ReactGA.send({ hitType: "pageview", page: path }));
 };
 
 // Track custom events
 export const trackEvent = (category, action, label, value) => {
   if (!hasAnalyticsConsent()) return;
   initGA();
-  ReactGA.event({
-    category,
-    action,
-    label,
-    ...(typeof value !== 'undefined' ? { value } : {}),
-  });
-}; 
-
-// Internal flag
-initGA._initialized = false;
+  loadReactGA().then((ReactGA) =>
+    ReactGA.event({
+      category,
+      action,
+      label,
+      ...(typeof value !== 'undefined' ? { value } : {}),
+    })
+  );
+};

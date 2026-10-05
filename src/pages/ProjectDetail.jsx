@@ -9,33 +9,33 @@ import NotFound from './NotFound';
 import { buildCreativeWork, buildBreadcrumbList } from '../utils/structuredData';
 import { track } from '../utils/events';
 import PageShell from '../components/layout/PageShell';
-import portfolioImage1 from '../assets/images/Projects/List/portfolio_screenshot.png';
-import portfolioAbout from '../assets/images/Projects/Detail/portfolio_about.png';
-import portfolioStack from '../assets/images/Projects/Detail/portfolio_stack.png';
-import portfolioVirtualAssistant from '../assets/images/Projects/Detail/portfolio_virtual_assistant.png';
-import welearngreekImage1 from '../assets/images/Projects/Detail/wlg_conjugator.png';
-import welearngreekLessons from '../assets/images/Projects/Detail/wlg_declinator.png';
-import welearngreekProgress from '../assets/images/Projects/Detail/wlg_dictionary.png';
-import welearngreekDashboard from '../assets/images/Projects/Detail/wlg_transparent.png';
-import secureAccessImage1 from '../assets/images/Projects/Detail/saf_home.png';
-import bughuntersImage1 from '../assets/images/Projects/Detail/bht_home.png';
-import bughuntersImage2 from '../assets/images/Projects/Detail/bht_nmap.png';
-import bughuntersImage3 from '../assets/images/Projects/Detail/bht_http.png';
-import bughuntersImage4 from '../assets/images/Projects/Detail/bht_bruteforce.png';
-import webflowImage1 from '../assets/images/Projects/List/webflow_home.png';
-import webflowImage2 from '../assets/images/Projects/Detail/webflow_about.png';
-import webflowImage3 from '../assets/images/Projects/Detail/webflow_services.png';
-import webflowImage4 from '../assets/images/Projects/Detail/webflow_internship.png';
-import minivodImage1 from '../assets/images/Projects/Detail/minivod_showcase 1 .png';
-import minivodImage2 from '../assets/images/Projects/Detail/minivod_showcase_2.png';
-import minivodImage3 from '../assets/images/Projects/Detail/minivod_showcase_3.png';
-import minivodImage4 from '../assets/images/Projects/Detail/minivod_showcase_4 .png';
-import minivodImage5 from '../assets/images/Projects/Detail/minivod_showcase_5.png';
-import minivodMobileImage1 from '../assets/images/Projects/Detail/minivod_mobile_showcase_1 .png';
-import minivodMobileImage2 from '../assets/images/Projects/Detail/minivod_mobile_showcase_2.png';
-import minivodMobileImage3 from '../assets/images/Projects/Detail/minivod_mobile_showcase_3.png';
-import minivodMobileImage4 from '../assets/images/Projects/Detail/minivod_mobile_showcase_4.png';
-import minivodMobileImage5 from '../assets/images/Projects/Detail/minivod_mobile_showcase_5.png';
+import portfolioImage1 from '../assets/images/Projects/Detail/portfolio_screenshot.webp';
+import portfolioAbout from '../assets/images/Projects/Detail/portfolio_about.webp';
+import portfolioStack from '../assets/images/Projects/Detail/portfolio_stack.webp';
+import portfolioVirtualAssistant from '../assets/images/Projects/Detail/portfolio_virtual_assistant.webp';
+import welearngreekImage1 from '../assets/images/Projects/Detail/wlg_conjugator.webp';
+import welearngreekLessons from '../assets/images/Projects/Detail/wlg_declinator.webp';
+import welearngreekProgress from '../assets/images/Projects/Detail/wlg_dictionary.webp';
+import welearngreekDashboard from '../assets/images/Projects/Detail/wlg_transparent.webp';
+import secureAccessImage1 from '../assets/images/Projects/Detail/saf_home.webp';
+import bughuntersImage1 from '../assets/images/Projects/Detail/bht_home.webp';
+import bughuntersImage2 from '../assets/images/Projects/Detail/bht_nmap.webp';
+import bughuntersImage3 from '../assets/images/Projects/Detail/bht_http.webp';
+import bughuntersImage4 from '../assets/images/Projects/Detail/bht_bruteforce.webp';
+import webflowImage1 from '../assets/images/Projects/Detail/webflow_home.webp';
+import webflowImage2 from '../assets/images/Projects/Detail/webflow_about.webp';
+import webflowImage3 from '../assets/images/Projects/Detail/webflow_services.webp';
+import webflowImage4 from '../assets/images/Projects/Detail/webflow_internship.webp';
+import minivodImage1 from '../assets/images/Projects/Detail/minivod_showcase_1.webp';
+import minivodImage2 from '../assets/images/Projects/Detail/minivod_showcase_2.webp';
+import minivodImage3 from '../assets/images/Projects/Detail/minivod_showcase_3.webp';
+import minivodImage4 from '../assets/images/Projects/Detail/minivod_showcase_4.webp';
+import minivodImage5 from '../assets/images/Projects/Detail/minivod_showcase_5.webp';
+import minivodMobileImage1 from '../assets/images/Projects/Detail/minivod_mobile_showcase_1.webp';
+import minivodMobileImage2 from '../assets/images/Projects/Detail/minivod_mobile_showcase_2.webp';
+import minivodMobileImage3 from '../assets/images/Projects/Detail/minivod_mobile_showcase_3.webp';
+import minivodMobileImage4 from '../assets/images/Projects/Detail/minivod_mobile_showcase_4.webp';
+import minivodMobileImage5 from '../assets/images/Projects/Detail/minivod_mobile_showcase_5.webp';
 import { getProjectSortOrder } from '../data/projectSortOrder';
 
 const ProjectDetail = () => {
@@ -550,7 +550,9 @@ const ProjectDetail = () => {
                 aria-label={t('projects.detail.viewImage')}
               >
                 <img 
-                  src={image} 
+                  src={image}
+                  loading="lazy"
+                  decoding="async"
                   alt={`${project.title} - ${index + 1}`}
                   className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
                 />
