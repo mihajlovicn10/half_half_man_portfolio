@@ -1,9 +1,46 @@
 import ReactGA from 'react-ga4';
 import { hasAnalyticsConsent } from './consent';
 
+const ensureGtag = () => {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+};
+
+/** EU/EEA: GA4 will not send hits until Consent Mode grants analytics_storage. */
+export const initGtagConsentDefaults = () => {
+  ensureGtag();
+  if (initGtagConsentDefaults._done) return;
+  initGtagConsentDefaults._done = true;
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500,
+  });
+};
+initGtagConsentDefaults._done = false;
+
+const grantAnalyticsStorage = () => {
+  ensureGtag();
+  window.gtag('consent', 'update', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+};
+
 // Initialize GA4 with your measurement ID
 export const initGA = () => {
   if (!hasAnalyticsConsent()) return;
+  initGtagConsentDefaults();
+  grantAnalyticsStorage();
   if (initGA._initialized) return;
   ReactGA.initialize('G-1DX2KEDDFY');
   initGA._initialized = true;

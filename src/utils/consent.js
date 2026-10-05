@@ -57,6 +57,7 @@ export const ensureGtmLoaded = (containerId) => {
   if (typeof window === 'undefined') return;
   if (!containerId) return;
   if (gtmLoaded) return;
+  if (!hasAnalyticsConsent()) return;
 
   // Basic GTM bootstrap. (Noscript iframe is optional for SPAs.)
   window.dataLayer = window.dataLayer || [];
