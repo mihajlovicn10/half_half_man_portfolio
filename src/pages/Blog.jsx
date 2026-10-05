@@ -62,15 +62,23 @@ const Blog = () => {
     return (
       <PageShell>
         {seo}
-        <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48">
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center"
-          >
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-            <p className="mt-4 text-primary">{t('blog.loading')}</p>
-          </motion.div>
+        <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-16" role="status" aria-live="polite">
+          <span className="sr-only">{t('blog.loading')}</span>
+          {/* Skeleton matching the post cards, so the layout doesn't jump when posts arrive. */}
+          <div className="mx-auto mb-12 h-10 w-64 max-w-full animate-pulse rounded-lg bg-primary/10" />
+          <div className="space-y-6" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc]/80 p-8 shadow-xl">
+                <div className="flex-1 space-y-3">
+                  <div className="h-6 w-3/4 animate-pulse rounded bg-primary/10" />
+                  <div className="h-4 w-full animate-pulse rounded bg-primary/10" />
+                  <div className="h-4 w-5/6 animate-pulse rounded bg-primary/10" />
+                  <div className="h-3 w-32 animate-pulse rounded bg-primary/10" />
+                </div>
+                <div className="h-48 w-full sm:h-32 sm:w-32 animate-pulse rounded-xl bg-primary/10" />
+              </div>
+            ))}
+          </div>
         </div>
       </PageShell>
     );

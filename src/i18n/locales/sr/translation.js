@@ -289,7 +289,8 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
         close: 'Zatvori',
         scrollToExplore: 'Skrolujte za istraživanje',
         logoAlt: 'Half Half Man logo',
-        skipToContent: "Pređi na sadržaj"
+        skipToContent: "Pređi na sadržaj",
+        loading: "Učitavanje…"
     },
     slider: {
         ideas: {
@@ -674,7 +675,12 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
         },
         contact: [
             'Half Half Man je uvek spreman za razgovor. Ako želite da stupite u kontakt, možete poslati poruku ili zakazati poziv sa Half Half Man-om!'
-        ]
+        ],
+        info: {
+          title: "Više volite email?",
+          location: "Sedište u Grčkoj, sarađujemo sa klijentima širom sveta.",
+          replyTime: "Odgovaramo u roku od 24 sata radnim danima.",
+        }
     },
     faq: {
         meta: {
@@ -723,40 +729,60 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
         title: 'Politika privatnosti',
         lastUpdated: 'Poslednje ažuriranje: {{date}}',
         sections: [
-            {
-                id: 'data-collection',
-                title: '1. Prikupljanje podataka',
-                content: 'Prikupljamo minimalne lične podatke neophodne za pružanje naših usluga. To uključuje kontakt podatke kada nas kontaktirate, tehničke podatke za funkcionisanje sajta i sve informacije koje dobrovoljno dostavite putem naših formi.'
-            },
-            {
-                id: 'data-usage',
-                title: '2. Korišćenje podataka',
-                content: 'Vaši podaci se koriste isključivo u svrhu komunikacije, pružanja usluga i poboljšanja vašeg iskustva. Nikada ne prodajemo niti delimo vaše lične podatke sa trećim stranama bez vaše izričite saglasnosti.'
-            },
-            {
-                id: 'data-protection',
-                title: '3. Zaštita podataka',
-                content: 'Primenujemo industrijske standarde zaštite podataka. To uključuje enkripciju, sigurne servere i redovne bezbednosne provere kako bismo sprečili neovlašćen pristup.'
-            },
-            {
-                id: 'cookies',
-                title: '4. Kolačići i praćenje',
-                content: 'Naš sajt koristi osnovne kolačiće za obezbeđivanje osnovne funkcionalnosti. Alati za analitiku nam pomažu da razumemo kako posetioci koriste sajt, uvek poštujući vaše postavke privatnosti.'
-            },
-            {
-                id: 'your-rights',
-                title: '5. Vaša prava',
-                content: 'Imate pravo da pristupite, izmenite ili obrišete svoje lične podatke. Kontaktirajte nas u bilo kom trenutku da ostvarite ova prava ili postavite pitanja o privatnosti podataka.'
-            },
-            {
-                id: 'updates',
-                title: '6. Ažuriranja politike',
-                content: 'Ova politika privatnosti može biti povremeno ažurirana kako bi odražavala promene u našim praksama ili zakonskim zahtevima. O svim značajnim promenama bićete obavešteni.'
-            }
+          {
+            id: "who-we-are",
+            title: "1. Ko smo mi",
+            content: "Ovim sajtom (half-half-man.com) upravlja Half Half Man, studio za veb razvoj i sajber bezbednost sa sedištem u Grčkoj. Half Half Man je rukovalac podacima o ličnosti opisanim u ovoj politici. Za sva pitanja i zahteve u vezi sa privatnošću pišite na contact@half-half-man.com.",
+          },
+          {
+            id: "data-we-collect",
+            title: "2. Koje podatke prikupljamo",
+            content: "Prikupljamo samo ono što nam je potrebno. Kontakt forma: ime, email adresa, naslov, vrsta projekta, okvirni budžet, rok i poruka, kao i tehnički podaci koji se šalju sa formom (vreme slanja, vrsta pregledača i stranica sa koje ste došli). Zakazivanje poziva: podaci koje unosite u Calendly kalendar, kao što su ime, email i odgovori na pitanja pri zakazivanju. Analitika, samo ako prihvatite analitičke kolačiće: posećene stranice, približna lokacija, vrsta uređaja i pregledača i način na koji ste pronašli sajt, povezani sa nasumičnim identifikatorom. Tehnički podaci: kao i kod svakog sajta, naš hosting provajder obrađuje vašu IP adresu i podatke o zahtevu kako bi prikazao stranice i zaštitio sajt od zloupotrebe.",
+          },
+          {
+            id: "purposes",
+            title: "3. Zašto ih koristimo (pravni osnov)",
+            content: "Da bismo odgovorili na vaš upit i pripremili ili pružili naše usluge (čl. 6(1)(b) GDPR: radnje pre zaključenja ugovora na vaš zahtev i izvršenje ugovora). Da bismo razumeli kako se sajt koristi i unapredili ga, isključivo uz vašu saglasnost (čl. 6(1)(a) GDPR), koju možete povući u svakom trenutku. Da bismo bezbedno vodili sajt i sprečili zloupotrebe (čl. 6(1)(f) GDPR: naš legitimni interes). Ne prodajemo vaše podatke, ne koristimo ih za oglašavanje i ne donosimo automatizovane odluke o vama.",
+          },
+          {
+            id: "providers",
+            title: "4. Pružaoci usluga",
+            content: "Koristimo pouzdane pružaoce usluga koji obrađuju podatke u naše ime: Cloudflare (hosting, isporuka sadržaja i bezbednost), Formspree (prosleđuje poruke sa kontakt forme), Calendly (zakazivanje poziva), Google Analytics (statistika sajta, samo uz vašu saglasnost) i Sanity (sadržaj bloga). Svaki pružalac dobija samo podatke koji su mu potrebni za njegov zadatak.",
+          },
+          {
+            id: "transfers",
+            title: "5. Prenos podataka van EU",
+            content: "Neki od ovih pružalaca usluga imaju sedište ili servere u Sjedinjenim Američkim Državama. Kada se podaci o ličnosti prenose van Evropskog ekonomskog prostora, prenos se zasniva na Okviru za privatnost podataka EU–SAD ili na standardnim ugovornim klauzulama Evropske komisije.",
+          },
+          {
+            id: "retention",
+            title: "6. Koliko dugo čuvamo podatke",
+            content: "Upiti i povezani emailovi: onoliko koliko je potrebno da se obradi vaš zahtev, i do 2 godine nakon poslednjeg kontakta, osim ako ugovor ne zahteva duže (na primer zbog fakturisanja i knjigovodstva). Analitički podaci: automatski se brišu posle 14 meseci. Podaci o zakazivanju: čuvaju se u Calendly-ju samo dok su potrebni za sastanak i dalju komunikaciju.",
+          },
+          {
+            id: "cookies",
+            title: "7. Kolačići i slične tehnologije",
+            content: "Sajt u vašem pregledaču čuva dva mala podatka koja su mu potrebna za rad: vaš izbor u vezi sa kolačićima i željeni jezik. Kolačići Google Analytics-a (_ga, _ga_*) postavljaju se samo ako prihvatite analitiku. Calendly kalendar na stranici za kontakt obezbeđuje Calendly i on prilikom učitavanja može postaviti sopstvene kolačiće. Svoj izbor možete promeniti u svakom trenutku preko „Podešavanja kolačića“ na dnu svake stranice.",
+          },
+          {
+            id: "your-rights",
+            title: "8. Vaša prava",
+            content: "Prema GDPR-u imate pravo na pristup svojim podacima, njihovu ispravku ili brisanje, ograničenje obrade i prigovor na obradu, prenosivost podataka i pravo da u svakom trenutku povučete saglasnost, bez uticaja na raniju obradu. Da biste ostvarili ova prava, pišite na contact@half-half-man.com; odgovaramo u roku od mesec dana. Takođe možete podneti pritužbu Helenskom organu za zaštitu podataka (www.dpa.gr).",
+          },
+          {
+            id: "security",
+            title: "9. Bezbednost",
+            content: "Sajt se isporučuje isključivo preko HTTPS-a uz stroga bezbednosna zaglavlja, prikupljamo što manje podataka, a pristup upitima imaju samo osobe koje ih obrađuju.",
+          },
+          {
+            id: "updates",
+            title: "10. Izmene ove politike",
+            content: "Ovu politiku možemo ažurirati kada se promene naše usluge ili propisi. Datum na vrhu pokazuje važeću verziju, a značajne izmene biće istaknute na ovoj stranici.",
+          },
         ],
         footer: {
-            overview: 'Ova politika odražava našu posvećenost zaštiti vaše privatnosti i transparentnosti u vezi sa obradom podataka.',
-            contact: 'Za sva pitanja ili nedoumice u vezi sa privatnošću, kontaktirajte nas putem naše sigurne kontakt forme.'
+          overview: "Ova politika jednostavnim rečima objašnjava koje podatke o ličnosti ovaj sajt obrađuje i zašto.",
+          contact: "Pitanja o privatnosti? Pišite na contact@half-half-man.com.",
         }
     },
     comingSoon: COMING_SOON.sr,
@@ -901,6 +927,10 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
       notFound: {
         title: "Stranica nije pronađena",
         description: "Stranica koju tražite ne postoji ili je premeštena.",
+      },
+      thankYou: {
+        title: "Hvala",
+        description: "Vaša poruka je poslata. Half Half Man će odgovoriti u roku od 24 sata radnim danima.",
       },
     },
     servicePages: {
@@ -1176,6 +1206,10 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
         closingTitle: "Spremni da počnete da učite?",
         closingText: "Zakažite besplatan uvodni poziv od 30 minuta. Razgovaraćemo o tome gde ste sada, gde želite da stignete i kako da najbolje dođete do toga.",
       },
+    },
+    thankYou: {
+      title: "Hvala! Vaša poruka je poslata.",
+      text: "Odgovaramo u roku od 24 sata radnim danima, na email adresu koju ste naveli.",
     },
 };
 

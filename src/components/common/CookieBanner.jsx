@@ -87,16 +87,17 @@ const CookieBanner = () => {
                 >
                   {isExpanded ? t('cookies.hideOptions') : t('cookies.customize')}
                 </button>
+                {/* Reject and Accept get equal visual weight (EDPB guidance on consent banners). */}
                 <button
                   type="button"
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-white/90"
                   onClick={() => setConsent({ analytics: false })}
                 >
                   {t('cookies.rejectNonEssential')}
                 </button>
                 <button
                   type="button"
-                  className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-white/90"
                   onClick={() => setConsent({ analytics: true })}
                 >
                   {t('cookies.acceptAll')}

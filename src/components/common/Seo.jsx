@@ -10,6 +10,8 @@ import {
 } from '../../utils/seo';
 
 const MAX_DESCRIPTION_LENGTH = 160;
+// Google shows roughly 60 characters of a title; past that, skip the suffix.
+const MAX_TITLE_LENGTH = 60;
 
 const truncate = (text) => {
   if (!text || text.length <= MAX_DESCRIPTION_LENGTH) return text;
@@ -25,7 +27,7 @@ const Seo = ({
   description: rawDescription,
   path,
   image = DEFAULT_OG_IMAGE,
-  imageAlt,
+  imageAlt = SITE_NAME,
   type = 'website',
   noindex = false,
   publishedTime,
@@ -36,7 +38,12 @@ const Seo = ({
   const { i18n } = useTranslation();
 
   const description = truncate(rawDescription);
-  const fullTitle =!title || title.includes(SITE_NAME) ? title || SITE_NAME : `${title} | ${SITE_NAME}`;
+  const suffixed = `${title} | ${SITE_NAME}`;
+  const fullTitle = !title
+    ? SITE_NAME
+    : title.includes(SITE_NAME) || suffixed.length > MAX_TITLE_LENGTH
+      ? title
+      : suffixed;
   const canonicalUrl = generateCanonicalUrl(path ?? pathname);
   const imageUrl = toAbsoluteUrl(image);
   const structuredData = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).filter(Boolean);

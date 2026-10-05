@@ -2,6 +2,8 @@
 // organization by a stable @id, so search and AI engines can connect the
 // site, its services, articles and FAQ into a single entity.
 
+import { COUNTRY_CODE, PRIMARY_EMAIL } from '../config/contact';
+
 const BASE_URL = 'https://half-half-man.com';
 export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 export const WEBSITE_ID = `${BASE_URL}/#website`;
@@ -76,9 +78,12 @@ export const buildProfessionalService = ({ description, services = [] } = {}) =>
     'Performance optimization',
   ],
   sameAs: SOCIAL_PROFILES,
+  email: PRIMARY_EMAIL,
+  address: { '@type': 'PostalAddress', addressCountry: COUNTRY_CODE },
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
+    email: PRIMARY_EMAIL,
     url: `${BASE_URL}/contact`,
     availableLanguage: ['English', 'Greek', 'Serbian'],
   },

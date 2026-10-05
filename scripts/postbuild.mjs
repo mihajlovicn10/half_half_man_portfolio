@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { INDEXABLE_ROUTES, NOINDEX_ROUTES, PROJECT_SLUGS, SERVICES } from '../src/config/routes.js';
 import enLocale from '../src/i18n/locales/en/translation.js';
+import { CONTACT_EMAILS } from '../src/config/contact.js';
 import { securityHeaders } from '../src/config/securityHeaders.js';
 import { SITE_URL } from '../src/utils/seo.js';
 
@@ -108,6 +109,7 @@ const writeLlmsTxt = async (posts) => {
     'Half Half Man is a web development and cybersecurity studio working with founders, small businesses and tech teams worldwide, remotely. It designs, builds and secures websites, web apps and mobile apps (React, React Native, Django), and runs security reviews and penetration tests.',
     '',
     `To start a project, book a free 30-minute call or send a message: ${SITE_URL}/contact`,
+    `Email: ${CONTACT_EMAILS.join(', ')}. Based in Greece, working with clients worldwide.`,
     '',
     '## Services',
     ...services,
