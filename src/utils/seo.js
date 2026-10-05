@@ -90,8 +90,6 @@ export const ensureConsistentCanonical = () => {
     // Fix it
     canonicalTags[0].href = 'https://half-half-man.com/';
   }
-  
-  console.log('Canonical URL validated:', canonicalTags[0].href);
 };
 
 // Language-specific URL patterns (if you have different URL structures per language)

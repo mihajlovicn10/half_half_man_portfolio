@@ -4,7 +4,6 @@ const defaultConsent = {
   decided: false,
   necessary: true,
   analytics: false,
-  ads: false,
   updatedAt: null,
 };
 
@@ -52,7 +51,6 @@ export const onConsentChange = (handler) => {
 };
 
 export const hasAnalyticsConsent = () => getConsent().analytics === true;
-export const hasAdsConsent = () => getConsent().ads === true;
 
 let gtmLoaded = false;
 export const ensureGtmLoaded = (containerId) => {
@@ -70,23 +68,5 @@ export const ensureGtmLoaded = (containerId) => {
   document.head.appendChild(script);
 
   gtmLoaded = true;
-};
-
-let adsenseLoaded = false;
-export const ensureAdSenseLoaded = (clientId) => {
-  if (typeof window === 'undefined') return;
-  if (!clientId) return;
-  if (adsenseLoaded) return;
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
-  script.crossOrigin = 'anonymous';
-  document.head.appendChild(script);
-
-  // AdSense expects this array to exist.
-  window.adsbygoogle = window.adsbygoogle || [];
-
-  adsenseLoaded = true;
 };
 

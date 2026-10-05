@@ -43,7 +43,6 @@ i18n
 
 // Handle language change
 i18n.on('languageChanged', (lng) => {
-  console.log('Language changed to:', lng);
   document.documentElement.lang = lng;
   document.documentElement.dir = i18n.dir(lng);
 });
