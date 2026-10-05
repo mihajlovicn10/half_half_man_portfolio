@@ -37,41 +37,29 @@ const Navbar = () => {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // The logo links home; section links are handled by ScrollToTop in App.jsx.
   const navItems = [
-    { name: t('nav.home'), path: '/' },
-    { name: t('nav.about'), path: '/', scroll: 'about' },
-    { name: t('nav.services'), path: '/', scroll: 'services' },
-    { name: t('nav.techStack'), path: '/tech-stack' },
+    { name: t('nav.services'), path: '/#services' },
     { name: t('nav.projects'), path: '/projects' },
+    { name: t('nav.about'), path: '/#about' },
     { name: t('nav.blog'), path: '/blog' },
     { name: t('nav.contact'), path: '/contact' },
   ];
 
   const dropdownItems = [
+    { name: t('nav.techStack'), path: '/tech-stack' },
     { name: t('nav.dropdown.faq'), path: '/faq' },
     { name: t('nav.dropdown.privacy'), path: '/privacy-policy' },
   ];
 
-  const handleNavClick = (item, e) => {
-    // Close mobile menu
+  const handleNavClick = (item) => {
     setIsMenuOpen(false);
-    
-    if (item.scroll) {
-      e.preventDefault();
-      
-      // Check if we're already on the homepage
-      const isHomePage = window.location.pathname === '/' || window.location.pathname === '';
-      
-      if (isHomePage) {
-        // If already on homepage, just scroll
-        const element = document.getElementById(item.scroll);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      } else {
-        // If not on homepage, navigate to homepage with section in hash
-        window.location.href = `/#${item.scroll}`;
-      }
+    setIsDropdownOpen(false);
+    // Re-clicking the section you're already on doesn't change the URL, so
+    // ScrollToTop won't fire; scroll manually.
+    const [itemPath, hash] = item.path.split('#');
+    if (hash && pathname === itemPath && window.location.hash === `#${hash}`) {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -106,9 +94,9 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                onClick={(e) => handleNavClick(item, e)}
+                onClick={() => handleNavClick(item)}
                 className="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group"
-                aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
+                aria-current={pathname === item.path ? 'page' : undefined}
               >
                 {item.name}
                 <span 
@@ -159,9 +147,9 @@ const Navbar = () => {
                       key={item.name}
                       to={item.path}
                       className="block px-4 py-2 text-muted hover:text-tertiary transition-all duration-200 hover:bg-secondary/10 relative group"
-                      onClick={() => setIsDropdownOpen(false)}
+                      onClick={() => handleNavClick(item)}
                       role="menuitem"
-                      aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
+                      aria-current={pathname === item.path ? 'page' : undefined}
                     >
                       {item.name}
                       <span 
@@ -173,6 +161,15 @@ const Navbar = () => {
                 </div>
               )}
             </div>
+
+            {/* Primary call to action */}
+            <Link
+              to="/contact#schedule"
+              onClick={() => handleNavClick({ path: '/contact#schedule' })}
+              className="ml-2 inline-flex items-center rounded-full bg-tertiary px-4 py-2 text-sm font-semibold text-primary shadow-sm transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+            >
+              {t('nav.bookCall', { defaultValue: 'Book a call' })}
+            </Link>
 
             {/* Language Switcher */}
             <div className="ml-2 pl-2 border-l border-tertiary/20">
@@ -242,10 +239,10 @@ const Navbar = () => {
             <Link
               key={item.name}
               to={item.path}
-              onClick={(e) => handleNavClick(item, e)}
+              onClick={() => handleNavClick(item)}
               className="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200"
               role="menuitem"
-              aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
+              aria-current={pathname === item.path ? 'page' : undefined}
             >
               {item.name}
             </Link>
@@ -256,13 +253,23 @@ const Navbar = () => {
               key={item.name}
               to={item.path}
               className="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200"
-              onClick={() => setIsMenuOpen(false)}
+              onClick={() => handleNavClick(item)}
               role="menuitem"
-              aria-current={!item.scroll && pathname === item.path ? 'page' : undefined}
+              aria-current={pathname === item.path ? 'page' : undefined}
             >
               {item.name}
             </Link>
           ))}
+          {/* Mobile call to action */}
+          <div className="px-4 pt-3">
+            <Link
+              to="/contact#schedule"
+              onClick={() => handleNavClick({ path: '/contact#schedule' })}
+              className="block w-full rounded-full bg-tertiary px-4 py-3 text-center text-base font-semibold text-primary"
+            >
+              {t('nav.bookCall', { defaultValue: 'Book a call' })}
+            </Link>
+          </div>
           {/* Mobile Language Switcher - visually separated and centered */}
           <div className="w-full flex justify-center items-center border-t border-tertiary/20 mt-2 pt-4 pb-4 bg-primary">
             <LanguageSwitcher />

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   getConsent,
   onConsentChange,
@@ -10,6 +11,7 @@ import { initGA, revokeAnalyticsConsent } from '../../utils/analytics';
 import { isPrerendering } from '../../utils/prerender';
 
 const CookieBanner = () => {
+  const { t } = useTranslation();
   const [consent, setConsentState] = useState(() => getConsent());
   const [isExpanded, setIsExpanded] = useState(false);
   const [isReopened, setIsReopened] = useState(false);
@@ -67,13 +69,13 @@ const CookieBanner = () => {
           <div className="p-5 sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-2xl">
-                <h2 className="text-base font-semibold">Cookies & privacy</h2>
+                <h2 className="text-base font-semibold">{t('cookies.title')}</h2>
                 <p className="mt-1 text-sm text-white/80">
-                  We use necessary cookies for site functionality. With your consent, we also use analytics
-                  cookies (Google Analytics) to understand how the site is used.
+                  {t('cookies.intro')}
                 </p>
                 <p className="mt-2 text-xs text-white/70">
-                  Read more in the <Link to="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>.
+                  {t('cookies.readMore')}{' '}
+                  <Link to="/privacy-policy" className="underline hover:text-white">{t('cookies.privacyPolicy')}</Link>.
                 </p>
               </div>
 
@@ -83,21 +85,21 @@ const CookieBanner = () => {
                   className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
                   onClick={() => setIsExpanded((v) => !v)}
                 >
-                  {isExpanded ? 'Hide options' : 'Customize'}
+                  {isExpanded ? t('cookies.hideOptions') : t('cookies.customize')}
                 </button>
                 <button
                   type="button"
                   className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10"
                   onClick={() => setConsent({ analytics: false })}
                 >
-                  Reject non‑essential
+                  {t('cookies.rejectNonEssential')}
                 </button>
                 <button
                   type="button"
                   className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
                   onClick={() => setConsent({ analytics: true })}
                 >
-                  Accept all
+                  {t('cookies.acceptAll')}
                 </button>
               </div>
             </div>
@@ -106,21 +108,21 @@ const CookieBanner = () => {
               <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="sm:col-span-1">
-                    <p className="text-sm font-semibold">Necessary</p>
-                    <p className="text-xs text-white/70">Always on. Required for core functionality.</p>
+                    <p className="text-sm font-semibold">{t('cookies.necessary')}</p>
+                    <p className="text-xs text-white/70">{t('cookies.necessaryDescription')}</p>
                   </div>
                   <div className="sm:col-span-2 flex flex-col gap-3">
                     <label className="flex items-start justify-between gap-3 rounded-lg border border-white/10 bg-black/20 p-3">
                       <div>
-                        <div className="text-sm font-semibold">Analytics</div>
-                        <div className="text-xs text-white/70">Helps us understand usage and improve the site.</div>
+                        <div className="text-sm font-semibold">{t('cookies.analytics')}</div>
+                        <div className="text-xs text-white/70">{t('cookies.analyticsDescription')}</div>
                       </div>
                       <input
                         type="checkbox"
                         checked={draft.analytics}
                         onChange={(e) => setDraft((d) => ({ ...d, analytics: e.target.checked }))}
                         className="mt-1 h-4 w-4 accent-primary"
-                        aria-label="Enable analytics cookies"
+                        aria-label={t('cookies.enableAnalytics')}
                       />
                     </label>
 
@@ -130,7 +132,7 @@ const CookieBanner = () => {
                         className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-white/90"
                         onClick={() => setConsent({ analytics: draft.analytics })}
                       >
-                        Save preferences
+                        {t('cookies.savePreferences')}
                       </button>
                     </div>
                   </div>
