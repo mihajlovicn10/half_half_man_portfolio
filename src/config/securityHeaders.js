@@ -10,7 +10,7 @@ const csp = {
     'https://www.googletagmanager.com',
     'https://assets.calendly.com',
   ],
-  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://assets.calendly.com'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://assets.calendly.com'],
   'img-src': [
     "'self'",
     'data:',
@@ -20,7 +20,7 @@ const csp = {
     'https://www.googletagmanager.com',
   ],
   'media-src': ["'self'"],
-  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+  'font-src': ["'self'", 'data:'],
   'connect-src': [
     "'self'",
     'https://formspree.io',

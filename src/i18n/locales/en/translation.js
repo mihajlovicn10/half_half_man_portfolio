@@ -308,7 +308,11 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       "We deliver comprehensive digital solutions tailored to your needs.",
       "Each service is backed by years of experience and proven expertise.",
       "Our focus is on creating secure, scalable, and maintainable solutions."
-    ]
+    ],
+    mentorship: {
+      title: "Mentorship & Coaching",
+      description: "One-on-one and group mentoring for anyone entering IT, programming or cybersecurity, and for professionals going deeper into a specific technology.",
+    }
   },
   projects: {
     meta: {
@@ -867,6 +871,11 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       subtitle: "Tell Half Half Man what you are building. A free 30-minute call is enough to scope it, spot the risks and agree on next steps.",
       secondaryCta: "Send a message",
     },
+    mentorship: {
+      title: "Want to break into IT or level up your skills?",
+      text: "One-on-one and group mentoring in programming, web and mobile development and cybersecurity, for beginners, career switchers and professionals.",
+      cta: "Explore mentorship & coaching",
+    },
   },
   cookies: {
     title: "Cookies & privacy",
@@ -904,6 +913,280 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       timeout: "The post is taking longer than expected to load. Please try again.",
       generic: "Something went wrong while loading this post. Please try again.",
       unavailable: "This content is not available or improperly formatted.",
+    },
+  },
+  servicePages: {
+    common: {
+      allServices: "← All services",
+      learnMore: "Learn more",
+      whatYouGet: "What you get",
+      goodFitFor: "A good fit for",
+      howItWorks: "How it works",
+      relatedWork: "Related work",
+      faqTitle: "Questions",
+      process: [
+        {
+          title: "Free intro call",
+          text: "A 30-minute call to understand your goals, constraints and timeline.",
+        },
+        {
+          title: "Scope & plan",
+          text: "A clear written scope with milestones, risks and an estimate, before any work starts.",
+        },
+        {
+          title: "Build & review",
+          text: "Work in short iterations with regular updates, so you see progress and steer early.",
+        },
+        {
+          title: "Launch & support",
+          text: "A careful release, a handover you can follow, and support after launch.",
+        },
+      ],
+      topics: "Topics",
+    },
+    webDev: {
+      intro: "Websites, web apps and mobile apps built to be fast, secure and easy to grow, from a focused marketing site to a full cross-platform product.",
+      deliverables: [
+        "A responsive website or web app built with React and a Django or Node backend",
+        "iOS and Android apps from one React Native codebase, ready for the stores",
+        "Authentication, payments and subscriptions done securely (Stripe, in-app purchases)",
+        "SEO, accessibility and performance built in from the first release",
+      ],
+      goodFor: [
+        "Founders turning an idea or prototype into a real product",
+        "Small businesses that need a professional, fast website",
+        "Teams that need extra engineering capacity for a new feature or app",
+      ],
+      faq: [
+        {
+          question: "How long does a typical project take?",
+          answer: "A focused website usually takes a few weeks. A typical web application takes 2–3 months from concept to launch, depending on scope.",
+        },
+        {
+          question: "Can you work with an existing codebase?",
+          answer: "Yes. We start with a short review of the current code and architecture, then agree on what to keep, improve or rebuild.",
+        },
+        {
+          question: "Do you build both web and mobile?",
+          answer: "Yes. Web apps are built with React; mobile apps with React Native, sharing the same backend and often much of the logic.",
+        },
+      ],
+    },
+    security: {
+      intro: "Penetration testing, security reviews and hardening that find the gaps before attackers do, with clear fixes your team can act on.",
+      deliverables: [
+        "Web application penetration testing based on the OWASP Top 10",
+        "Security review of code, authentication and infrastructure configuration",
+        "A prioritised report with clear, practical fixes",
+        "Help implementing the fixes and re-testing afterwards",
+      ],
+      goodFor: [
+        "Products about to launch or handle sensitive data",
+        "Teams preparing for a client security questionnaire or audit",
+        "Businesses that want to know where they stand after an incident",
+      ],
+      faq: [
+        {
+          question: "What does a security review include?",
+          answer: "Testing of authentication, access control, input handling, session management and configuration, following the OWASP guidelines, plus a review of how secrets and data are handled.",
+        },
+        {
+          question: "Will testing affect my live site?",
+          answer: "Testing is agreed in advance and scoped to avoid disruption. Where possible it runs against a staging environment.",
+        },
+        {
+          question: "Do you only report problems or also fix them?",
+          answer: "Both. You get a prioritised report, and we can implement the fixes or work alongside your team.",
+        },
+      ],
+    },
+    tools: {
+      intro: "Custom tools and automation that remove repetitive work, connect your systems and give your team time back.",
+      deliverables: [
+        "Internal tools and dashboards tailored to how your team works",
+        "Scripts and integrations that connect your existing services",
+        "Automated workflows for reporting, data processing and deployments",
+        "Documentation so your team can run and adjust the tools",
+      ],
+      goodFor: [
+        "Teams losing hours every week to manual, repetitive tasks",
+        "Businesses whose tools don’t talk to each other",
+        "Products that need a reliable build and release pipeline",
+      ],
+      faq: [
+        {
+          question: "What can be automated?",
+          answer: "Most repetitive work with clear rules: moving data between systems, generating reports, processing files, notifications and deployments.",
+        },
+        {
+          question: "Do I need to replace my current tools?",
+          answer: "Usually not. Automation works best on top of the tools you already use, connecting them through their APIs.",
+        },
+        {
+          question: "Who maintains the tools afterwards?",
+          answer: "You get documented, readable code you can maintain yourself, or we can look after it as part of a maintenance plan.",
+        },
+      ],
+    },
+    maintenance: {
+      intro: "Ongoing updates, monitoring and fixes that keep your website or app stable, secure and up to date, so problems are caught before your users notice.",
+      deliverables: [
+        "Regular dependency, framework and security updates",
+        "Uptime and error monitoring with quick response",
+        "Backups and a tested recovery plan",
+        "Small improvements and fixes as your needs change",
+      ],
+      goodFor: [
+        "Businesses that rely on their site or app every day",
+        "Products launched by someone who is no longer available",
+        "Teams that want to focus on new features, not upkeep",
+      ],
+      faq: [
+        {
+          question: "What does a maintenance plan include?",
+          answer: "Regular updates and security patches, monitoring, backups, technical support and a set amount of time for small improvements.",
+        },
+        {
+          question: "Can you maintain a project you didn’t build?",
+          answer: "Yes. We start with a review to understand the project and its risks, then take over updates and support.",
+        },
+        {
+          question: "How quickly do you respond to problems?",
+          answer: "Response times are agreed in the plan. As a guide, we typically reply within 24 hours on business days, faster for critical issues.",
+        },
+      ],
+    },
+    performance: {
+      intro: "Audits and targeted fixes that make your site or app load faster and feel smoother, for better search rankings and more conversions.",
+      deliverables: [
+        "A performance audit covering Core Web Vitals and real user data",
+        "Faster loading through image, code and caching improvements",
+        "Backend and database query tuning where it matters",
+        "Before-and-after measurements so you can see the impact",
+      ],
+      goodFor: [
+        "Sites with slow pages or poor Core Web Vitals scores",
+        "Shops and landing pages where speed affects sales",
+        "Apps that slowed down as they grew",
+      ],
+      faq: [
+        {
+          question: "Why does page speed matter?",
+          answer: "Faster pages keep visitors, convert better and rank better: Google uses Core Web Vitals as a ranking signal.",
+        },
+        {
+          question: "How do you measure the improvement?",
+          answer: "We measure before and after with lab tools and real user data, and share the results in a short report.",
+        },
+        {
+          question: "Do you need to rebuild my site?",
+          answer: "Rarely. Most gains come from targeted changes to images, code loading, caching and slow queries.",
+        },
+      ],
+    },
+    consulting: {
+      intro: "Clear, independent advice on architecture, technology and security, so the important decisions are made early, while they are still cheap to change.",
+      deliverables: [
+        "Architecture and technology choices for a new product",
+        "A review of an existing system with a prioritised plan",
+        "Security and scalability guidance before launch",
+        "A second opinion on proposals, estimates and vendors",
+      ],
+      goodFor: [
+        "Non-technical founders who need a trusted technical partner",
+        "Teams facing a big decision: rewrite, migrate or scale",
+        "Businesses evaluating an agency proposal or quote",
+      ],
+      faq: [
+        {
+          question: "How does a consulting engagement work?",
+          answer: "It usually starts with a call and a review of your situation, followed by a written recommendation and, if useful, follow-up sessions.",
+        },
+        {
+          question: "Can you help me choose a technology stack?",
+          answer: "Yes. We recommend a stack based on your goals, team, budget and timeline, not on trends.",
+        },
+        {
+          question: "Can consulting continue into development?",
+          answer: "Yes. Many projects start with consulting and continue into development, but you are free to take the plan to any team.",
+        },
+      ],
+      seeAlso: "Want your team trained in a new technology or in secure coding?",
+    },
+    mentorship: {
+      intro: "Personal mentoring, one-on-one or in small groups, for people starting out in IT, programming or cybersecurity, and for professionals who want to master a specific technology.",
+      deliverables: [
+        "Individual or group sessions of 60–90 minutes, online or on-site",
+        "A personal learning plan, short-term or long-term, built around your goals",
+        "Hands-on exercises and real projects, not just theory",
+        "Honest feedback on your code, your projects and your next career steps",
+      ],
+      goodFor: [
+        "Beginners taking their first steps in IT and programming",
+        "Career switchers moving into software development or cybersecurity",
+        "Professionals who want to go deep into a specific technology",
+        "Tech enthusiasts who want structured, personal guidance",
+      ],
+      topics: [
+        {
+          title: "Information technology basics",
+          text: "How computers, networks, the internet and operating systems work, and the tools every IT professional uses.",
+        },
+        {
+          title: "Programming & software engineering basics",
+          text: "Problem solving, clean code, version control with Git, testing and how real software is built.",
+        },
+        {
+          title: "Programming languages",
+          text: "Learn a new language or go deeper in one you use, from first steps to clean, professional code.",
+        },
+        {
+          title: "Web & mobile frameworks",
+          text: "Modern frameworks such as React, React Native and Django, learned by building real projects.",
+        },
+        {
+          title: "Cybersecurity",
+          text: "Security fundamentals, common vulnerabilities, secure coding and an introduction to penetration testing.",
+        },
+      ],
+      process: [
+        {
+          title: "Free intro call",
+          text: "A 30-minute call about your background, your goals and the format that suits you.",
+        },
+        {
+          title: "Your learning plan",
+          text: "A short-term or long-term plan built around where you are now and where you want to be.",
+        },
+        {
+          title: "Sessions",
+          text: "Regular 60–90 minute sessions, one-on-one or in a group, online or on-site.",
+        },
+        {
+          title: "Practice & feedback",
+          text: "Exercises and projects between sessions, with feedback and adjustments as you progress.",
+        },
+      ],
+      faq: [
+        {
+          question: "Do I need any prior experience?",
+          answer: "No. Mentoring is planned around your starting point, from complete beginner to experienced professional.",
+        },
+        {
+          question: "Are sessions online or in person?",
+          answer: "Both are possible. Sessions are usually online; on-site sessions can be arranged by agreement.",
+        },
+        {
+          question: "Which languages are sessions held in?",
+          answer: "English or Greek. Serbian is possible on request.",
+        },
+        {
+          question: "How long does mentoring last?",
+          answer: "It depends on your goals. Some people need a few focused sessions, others follow a long-term plan over several months. Frequency, duration and terms are agreed after the intro call.",
+        },
+      ],
+      closingTitle: "Ready to start learning?",
+      closingText: "Book a free 30-minute intro call. We’ll talk about where you are now, where you want to be and the best way to get there.",
     },
   }
 };

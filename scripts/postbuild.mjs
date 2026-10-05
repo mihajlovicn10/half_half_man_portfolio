@@ -15,7 +15,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
-import { INDEXABLE_ROUTES, NOINDEX_ROUTES, PROJECT_SLUGS } from '../src/config/routes.js';
+import { INDEXABLE_ROUTES, NOINDEX_ROUTES, PROJECT_SLUGS, SERVICES } from '../src/config/routes.js';
 import enLocale from '../src/i18n/locales/en/translation.js';
 import { securityHeaders } from '../src/config/securityHeaders.js';
 import { SITE_URL } from '../src/utils/seo.js';
@@ -86,10 +86,11 @@ const PROJECT_KEYS = { 'minivod-mobile': 'minivodMobile' };
 const writeLlmsTxt = async (posts) => {
   const en = enLocale.translation;
   const oneLine = (text = '') => text.replace(/\s+/g, ' ').trim();
-  const services = ['webDev', 'security', 'tools', 'maintenance', 'performance', 'consulting']
-    .map((key) => en.services?.[key])
-    .filter(Boolean)
-    .map(({ title, description }) => `- ${title}: ${oneLine(description)}`);
+  const services = SERVICES.map(({ key, slug }) => {
+    const title = en.services?.[key]?.title;
+    const intro = en.servicePages?.[key]?.intro;
+    return title && `- [${title}](${SITE_URL}/services/${slug}): ${oneLine(intro)}`;
+  }).filter(Boolean);
   const projects = PROJECT_SLUGS.map((slug) => {
     const item = en.projects?.items?.[PROJECT_KEYS[slug] || slug];
     return item && `- [${item.title}](${SITE_URL}/projects/${slug}): ${oneLine(item.summary)}`;

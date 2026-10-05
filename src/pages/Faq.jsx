@@ -33,7 +33,7 @@ const Faq = () => {
       <PageShell>
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
-            className="text-4xl font-['Poppins'] font-bold text-center text-primary mb-20"
+            className="text-4xl font-bold text-center text-primary mb-20"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -71,7 +71,7 @@ const Faq = () => {
                   id={`faq-question-${item.id || index}`}
                   aria-label={item.question}
                 >
-                  <span className="text-lg font-['Poppins'] font-semibold text-primary">{item.question}</span>
+                  <span className="text-lg font-semibold text-primary">{item.question}</span>
                   <motion.div
                     initial={false}
                     animate={{ rotate: openIndex === index ? 180 : 0 }}
@@ -102,7 +102,7 @@ const Faq = () => {
                 >
                   <div className="px-8 pb-6">
                     <div className="p-6">
-                      <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">
+                      <p className="text-[17px] text-primary/80 leading-relaxed">
                         {item.answer}
                       </p>
                     </div>
