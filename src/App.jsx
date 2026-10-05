@@ -14,6 +14,7 @@ import Contact from './pages/Contact';
 import Faq from './pages/Faq';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { initGA, trackPageView } from './utils/analytics';
+import { onConsentChange } from './utils/consent';
 import TechStackDetail from './pages/TechStackDetail';
 import NotFound from './pages/NotFound';
 import ComingSoon from './pages/ComingSoon';
@@ -35,12 +36,22 @@ const ScrollToTop = () => {
 
 const AnalyticsTracker = () => {
   const location = useLocation();
+  const pagePath = location.pathname + location.search;
 
   useEffect(() => {
     // Only actually sends if user consented (see utils/analytics + consent).
     initGA();
-    trackPageView(location.pathname + location.search);
-  }, [location.pathname, location.search]);
+    trackPageView(pagePath);
+  }, [pagePath]);
+
+  // First visit: consent happens after mount — send pageview once analytics is granted.
+  useEffect(() => {
+    return onConsentChange((consent) => {
+      if (!consent?.analytics) return;
+      initGA();
+      trackPageView(pagePath);
+    });
+  }, [pagePath]);
 
   return null;
 };
