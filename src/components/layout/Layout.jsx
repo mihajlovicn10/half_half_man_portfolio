@@ -1,6 +1,7 @@
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CookieBanner from '../common/CookieBanner';
+import MobileStickyCta from '../common/MobileStickyCta';
 import { useTranslation } from 'react-i18next';
 
 // Security headers (CSP, HSTS, X-Frame-Options, ...) are sent as real HTTP
@@ -21,6 +22,7 @@ const Layout = ({ children }) => {
         {children}
       </main>
       <Footer />
+      <MobileStickyCta />
       <CookieBanner />
     </div>
   );

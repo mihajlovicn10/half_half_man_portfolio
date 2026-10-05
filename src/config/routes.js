@@ -46,7 +46,7 @@ export const INDEXABLE_ROUTES = [
 ];
 
 // Valid but noindex pages: prerendered, never in the sitemap.
-export const NOINDEX_ROUTES = ['/coming-soon/app-store', '/coming-soon/google-play'];
+export const NOINDEX_ROUTES = ['/coming-soon/app-store', '/coming-soon/google-play', '/thank-you'];
 
 // Blog posts come from Sanity, so new posts may appear before the next build.
 // Any /blog/<slug> is therefore served by the SPA, which shows a noindex

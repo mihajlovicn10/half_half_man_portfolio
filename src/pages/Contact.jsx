@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
-import { InlineWidget } from 'react-calendly';
+import { InlineWidget, useCalendlyEventListener } from 'react-calendly';
 import { trackEvent } from '../utils/analytics';
 import { track } from '../utils/events';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import DOMPurify from 'dompurify';
 import Seo from '../components/common/Seo';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import PageShell from '../components/layout/PageShell';
+import { CONTACT_EMAILS } from '../config/contact';
 // Temporarily commenting out reCAPTCHA for Formspree free plan
 // import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 
@@ -40,10 +41,17 @@ const ContactForm = () => {
   const [calendlyError, setCalendlyError] = useState(false);
   const [step, setStep] = useState(1);
   const lastSubmitTime = useRef(0);
-  const nameInputRef = useRef(null);
   const { t } = useTranslation();
+  const navigate = useNavigate();
   // Temporarily commenting out reCAPTCHA for Formspree free plan
   // const { executeRecaptcha } = useGoogleReCaptcha();
+
+  useCalendlyEventListener({
+    onEventScheduled: () => {
+      track('book_call', { method: 'calendly' });
+      track('generate_lead', { method: 'calendly' });
+    },
+  });
 
   // Enhanced rate limiting configuration
   const RATE_LIMIT_CONFIG = {
@@ -246,6 +254,10 @@ const ContactForm = () => {
     });
 
     setValidationErrors(errors);
+    const firstInvalid = [...step1Fields, ...step2Fields, ...step3Fields].find((field) => errors[field]);
+    if (firstInvalid) {
+      requestAnimationFrame(() => document.querySelector(`[name="${firstInvalid}"]`)?.focus());
+    }
     return Object.keys(errors).length === 0;
   };
 
@@ -319,22 +331,6 @@ const ContactForm = () => {
   const handlePrevStep = () => {
     setSubmitStatus(null);
     setStep((prev) => Math.max(1, prev - 1));
-  };
-
-  const handleSendAnother = () => {
-    setSubmitStatus(null);
-    setValidationErrors({});
-    setStep(1);
-    setTouched({
-      name: false,
-      email: false,
-      subject: false,
-      message: false,
-      projectType: false,
-      budgetRange: false,
-      timeline: false,
-    });
-    requestAnimationFrame(() => nameInputRef.current?.focus?.());
   };
 
   // Generate a unique submission ID
@@ -438,8 +434,8 @@ const ContactForm = () => {
 
       // Verify response
       if (data.ok) {
-        setSubmitStatus('success');
         trackEvent('Contact Form', 'Submit', 'Success');
+        track('generate_lead', { method: 'contact_form', project_type: formData.projectType, budget_range: formData.budgetRange });
         setFormData({ 
           name: '', 
           email: '', 
@@ -455,6 +451,7 @@ const ContactForm = () => {
           lastAttempt: 0,
           nextAllowedTime: 0
         });
+        navigate('/thank-you', { state: { from: 'contact-form' } });
       } else {
         throw new Error('Form submission failed');
       }
@@ -505,7 +502,7 @@ const ContactForm = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="bg-white shadow-xl rounded-2xl p-6 pb-8 h-auto"
               role="complementary"
-              aria-label="Schedule a meeting"
+              aria-label={t('contact.calendly.title')}
               id="schedule"
             >
               <motion.h2 
@@ -602,7 +599,7 @@ const ContactForm = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="bg-white shadow-xl rounded-2xl p-8"
               role="form"
-              aria-label="Contact form"
+              aria-label={t('contact.form.title')}
               ref={formRef}
             >
               <motion.h2 
@@ -613,60 +610,6 @@ const ContactForm = () => {
               >
                 {t('contact.form.title')}
               </motion.h2>
-              {submitStatus === 'success' ? (
-                <div className="rounded-2xl border border-green-200 bg-green-50 p-6">
-                  <h3 className="text-lg font-semibold text-green-900">
-                    {t('contact.form.success')}
-                  </h3>
-                  <p className="mt-2 text-green-900/80">
-                    {t('contact.form.nextSteps', { defaultValue: 'Next steps:' })}
-                  </p>
-                  <ul className="mt-3 space-y-2 text-green-900/80">
-                    <li>
-                      <span className="font-medium text-green-900">
-                        {t('contact.form.nextStepsScheduleLabel', { defaultValue: 'Schedule:' })}
-                      </span>{' '}
-                      {t('contact.form.nextStepsSchedule', { defaultValue: 'book a 30‑min call if you want to move faster.' })}
-                    </li>
-                    <li>
-                      <span className="font-medium text-green-900">
-                        {t('contact.form.nextStepsEmailLabel', { defaultValue: 'Email:' })}
-                      </span>{' '}
-                      {t('contact.form.nextStepsEmail', { defaultValue: 'I’ll reply to the address you provided.' })}
-                    </li>
-                    <li>
-                      <span className="font-medium text-green-900">
-                        {t('contact.form.nextStepsFaqLabel', { defaultValue: 'FAQ:' })}
-                      </span>{' '}
-                      {t('contact.form.nextStepsFaq', { defaultValue: 'check common questions while you wait.' })}
-                    </li>
-                  </ul>
-
-                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                    <a
-                      href="#schedule"
-                      className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark transition-colors"
-                      onClick={() => trackEvent('Contact Form', 'Next Steps', 'Schedule')}
-                    >
-                      {t('contact.form.scheduleButton', { defaultValue: 'Schedule a Call' })}
-                    </a>
-                    <Link
-                      to="/faq"
-                      className="inline-flex items-center justify-center rounded-full border border-primary/20 bg-white px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5 transition-colors"
-                      onClick={() => trackEvent('Contact Form', 'Next Steps', 'FAQ')}
-                    >
-                      {t('contact.form.faqButton', { defaultValue: 'Read FAQ' })}
-                    </Link>
-                    <button
-                      type="button"
-                      className="inline-flex items-center justify-center rounded-full border border-green-300 bg-white px-5 py-2.5 text-sm font-semibold text-green-900 hover:bg-green-100/40 transition-colors"
-                      onClick={handleSendAnother}
-                    >
-                      {t('contact.form.sendAnother', { defaultValue: 'Send Another Message' })}
-                    </button>
-                  </div>
-                </div>
-              ) : (
               <motion.form 
                 onSubmit={handleSubmit} 
                 className="space-y-6"
@@ -706,7 +649,6 @@ const ContactForm = () => {
                         {t('contact.form.name.label')}
                       </label>
                       <input
-                        ref={nameInputRef}
                         type="text"
                         id="name"
                         name="name"
@@ -972,7 +914,7 @@ const ContactForm = () => {
                 )}
 
                 <AnimatePresence mode="wait">
-                  {submitStatus && submitStatus !== 'success' && (
+                  {submitStatus && (
                     <motion.div 
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -1043,9 +985,30 @@ const ContactForm = () => {
                   )}
                 </div>
               </motion.form>
-              )}
             </motion.div>
           </div>
+
+          {/* Direct contact details */}
+          <section className="mt-8 rounded-2xl bg-white shadow-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <h2 className="text-xl font-semibold text-primary">{t('contact.info.title')}</h2>
+              <p className="mt-1 text-primary/75">{t('contact.info.location')}</p>
+              <p className="text-primary/75">{t('contact.info.replyTime')}</p>
+            </div>
+            <ul className="flex flex-col gap-2 text-left md:text-right">
+              {CONTACT_EMAILS.map((email) => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    onClick={() => track('click_email', { email })}
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </PageShell>
     </>

@@ -644,7 +644,12 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
     },
     contact: [
       "Half Half Man est très désireux de discuter. Si vous souhaitez entrer en contact, vous pouvez envoyer un message ou planifier un appel avec Half Half Man !"
-    ]
+    ],
+    info: {
+      title: "Vous préférez l’e-mail ?",
+      location: "Basés en Grèce, nous travaillons avec des clients du monde entier.",
+      replyTime: "Nous répondons sous 24 heures les jours ouvrés.",
+    }
   },
   common: {
     loading: 'Chargement...',
@@ -708,39 +713,59 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
     lastUpdated: "Dernière mise à jour : {{date}}",
     sections: [
       {
-        id: "data-collection",
-        title: "1. Collecte de Données",
-        content: "Nous collectons un minimum d'informations personnelles nécessaires pour fournir nos services. Cela inclut les coordonnées lorsque vous nous contactez, les données techniques pour la fonctionnalité du site web et toute information que vous fournissez volontairement via nos formulaires."
+        id: "who-we-are",
+        title: "1. Qui sommes-nous",
+        content: "Ce site (half-half-man.com) est édité par Half Half Man, un studio de développement web et de cybersécurité basé en Grèce. Half Half Man est responsable du traitement des données personnelles décrites dans cette politique. Pour toute question ou demande liée à la confidentialité, écrivez à contact@half-half-man.com.",
       },
       {
-        id: "data-usage",
-        title: "2. Utilisation des Données",
-        content: "Vos données sont utilisées uniquement à des fins de communication, de prestation de services et d'amélioration de votre expérience. Nous ne vendons ni ne partageons jamais vos informations personnelles avec des tiers sans votre consentement explicite."
+        id: "data-we-collect",
+        title: "2. Les données que nous collectons",
+        content: "Nous ne collectons que le nécessaire. Formulaire de contact : votre nom, adresse e-mail, objet, type de projet, fourchette de budget, délai et message, ainsi que des informations techniques envoyées avec le formulaire (heure d’envoi, type de navigateur et page de provenance). Réservation d’appels : les informations saisies dans l’agenda Calendly, comme votre nom, votre e-mail et vos réponses aux questions de réservation. Statistiques, uniquement si vous acceptez les cookies d’analyse : pages consultées, localisation approximative, type d’appareil et de navigateur et façon dont vous avez trouvé le site, associés à un identifiant aléatoire. Données techniques : comme pour tout site, notre hébergeur traite votre adresse IP et les données de requête pour afficher les pages et protéger le site contre les abus.",
       },
       {
-        id: "data-protection",
-        title: "3. Protection des Données",
-        content: "Nous mettons en œuvre des mesures de sécurité conformes aux normes de l'industrie pour protéger vos données. Cela inclut le chiffrement, des serveurs sécurisés et des audits de sécurité réguliers pour prévenir les accès non autorisés."
+        id: "purposes",
+        title: "3. Pourquoi nous les utilisons (base légale)",
+        content: "Pour répondre à votre demande et préparer ou fournir nos services (art. 6.1.b RGPD : mesures précontractuelles prises à votre demande et exécution d’un contrat). Pour comprendre l’utilisation du site et l’améliorer, uniquement avec votre consentement (art. 6.1.a RGPD), que vous pouvez retirer à tout moment. Pour faire fonctionner le site en sécurité et prévenir les abus (art. 6.1.f RGPD : notre intérêt légitime). Nous ne vendons pas vos données, ne les utilisons pas à des fins publicitaires et ne prenons aucune décision automatisée vous concernant.",
+      },
+      {
+        id: "providers",
+        title: "4. Prestataires",
+        content: "Nous faisons appel à des prestataires de confiance qui traitent des données pour notre compte : Cloudflare (hébergement, diffusion de contenu et sécurité), Formspree (achemine les messages du formulaire de contact), Calendly (prise de rendez-vous), Google Analytics (statistiques du site, uniquement avec votre consentement) et Sanity (contenu du blog). Chaque prestataire ne reçoit que les données nécessaires à sa mission.",
+      },
+      {
+        id: "transfers",
+        title: "5. Transferts internationaux",
+        content: "Certains de ces prestataires sont établis ou disposent de serveurs aux États-Unis. Lorsque des données personnelles quittent l’Espace économique européen, le transfert repose sur le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou sur les clauses contractuelles types de la Commission européenne.",
+      },
+      {
+        id: "retention",
+        title: "6. Durée de conservation",
+        content: "Demandes et e-mails associés : le temps nécessaire pour traiter votre demande, et jusqu’à 2 ans après notre dernier échange, sauf si un contrat impose une durée plus longue (par exemple pour la facturation et la comptabilité). Données statistiques : supprimées automatiquement après 14 mois. Données de réservation : conservées dans Calendly uniquement le temps nécessaire au rendez-vous et à son suivi.",
       },
       {
         id: "cookies",
-        title: "4. Cookies & Suivi",
-        content: "Notre site web utilise des cookies essentiels pour assurer les fonctionnalités de base. Les outils d'analyse nous aident à comprendre comment les visiteurs utilisent notre site, en respectant toujours vos préférences de confidentialité."
+        title: "7. Cookies et technologies similaires",
+        content: "Le site enregistre dans votre navigateur deux petites informations nécessaires à son fonctionnement : votre choix concernant les cookies et votre langue préférée. Les cookies Google Analytics (_ga, _ga_*) ne sont déposés que si vous acceptez les statistiques. L’agenda Calendly de la page contact est fourni par Calendly et peut déposer ses propres cookies lors de son chargement. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de chaque page.",
       },
       {
         id: "your-rights",
-        title: "5. Vos Droits",
-        content: "Vous avez le droit d'accéder, de modifier ou de supprimer vos données personnelles. Contactez-nous à tout moment pour exercer ces droits ou poser des questions sur la confidentialité de vos données."
+        title: "8. Vos droits",
+        content: "Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et d’effacement de vos données, d’un droit à la limitation du traitement et d’opposition, d’un droit à la portabilité et du droit de retirer votre consentement à tout moment, sans remettre en cause les traitements antérieurs. Pour exercer ces droits, écrivez à contact@half-half-man.com ; nous répondons dans un délai d’un mois. Vous pouvez également introduire une réclamation auprès de l’Autorité hellénique de protection des données (www.dpa.gr).",
+      },
+      {
+        id: "security",
+        title: "9. Sécurité",
+        content: "Le site est servi uniquement en HTTPS avec des en-têtes de sécurité stricts, nous collectons le moins de données possible et l’accès aux demandes est limité aux personnes qui les traitent.",
       },
       {
         id: "updates",
-        title: "6. Mises à Jour de la Politique",
-        content: "Cette politique de confidentialité peut être mise à jour périodiquement pour refléter les changements dans nos pratiques ou les exigences légales. Nous vous informerons des changements importants."
-      }
+        title: "10. Modifications de cette politique",
+        content: "Nous pouvons mettre à jour cette politique lorsque nos services ou la loi évoluent. La date en haut indique la version en vigueur, et les changements importants seront signalés sur cette page.",
+      },
     ],
     footer: {
-      overview: "Cette politique reflète notre engagement à protéger votre vie privée et à maintenir la transparence sur les pratiques de traitement des données.",
-      contact: "Pour toute question ou préoccupation relative à la confidentialité, veuillez nous contacter via notre formulaire de contact sécurisé."
+      overview: "Cette politique explique simplement quelles données personnelles ce site traite et pourquoi.",
+      contact: "Des questions sur vos données ? Écrivez à contact@half-half-man.com.",
     }
   },
   footer: {
@@ -904,6 +929,10 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
     notFound: {
       title: "Page introuvable",
       description: "La page que vous cherchez n’existe pas ou a été déplacée.",
+    },
+    thankYou: {
+      title: "Merci",
+      description: "Votre message a été envoyé. Half Half Man vous répondra sous 24 heures les jours ouvrés.",
     },
   },
   servicePages: {
@@ -1179,6 +1208,10 @@ J'apprécie sincèrement son dévouement, sa réactivité et son expertise techn
       closingTitle: "Prêt à commencer ?",
       closingText: "Réservez un appel découverte gratuit de 30 minutes. Nous parlerons de là où vous en êtes, de là où vous voulez aller et de la meilleure façon d’y arriver.",
     },
+  },
+  thankYou: {
+    title: "Merci ! Votre message est bien parti.",
+    text: "Nous répondons sous 24 heures les jours ouvrés, à l’adresse e-mail que vous avez indiquée.",
   }
 };
 

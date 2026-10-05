@@ -218,7 +218,8 @@ const translation = {
     close: 'Schließen',
     scrollToExplore: 'Zum Erkunden scrollen',
     logoAlt: 'Half Half Man Logo',
-    skipToContent: "Zum Inhalt springen"
+    skipToContent: "Zum Inhalt springen",
+    loading: "Wird geladen…"
   },
   slider: {
     ideas: {
@@ -691,7 +692,12 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
     },
     contact: [
       'Ich freue mich auf dein Feedback. Schreib mir oder buche direkt ein Gespräch – ich melde mich persönlich bei dir.'
-    ]
+    ],
+    info: {
+      title: "Lieber per E-Mail?",
+      location: "Mit Sitz in Griechenland, für Kunden weltweit.",
+      replyTime: "Wir antworten an Werktagen innerhalb von 24 Stunden.",
+    }
   }, 
 
   faq: {
@@ -742,39 +748,59 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
     lastUpdated: "Zuletzt aktualisiert: {{date}}",
     sections: [
       {
-        id: "data-collection",
-        title: "1. Datenerhebung",
-        content: "Wir erheben nur die minimal notwendigen personenbezogenen Daten für die Erbringung unserer Dienstleistungen. Dies umfasst Kontaktdaten, wenn Sie sich an uns wenden, technische Daten für die Website-Funktionalität und alle Informationen, die Sie freiwillig über unsere Formulare bereitstellen."
+        id: "who-we-are",
+        title: "1. Wer wir sind",
+        content: "Diese Website (half-half-man.com) wird von Half Half Man betrieben, einem Studio für Webentwicklung und Cybersicherheit mit Sitz in Griechenland. Half Half Man ist Verantwortlicher für die in dieser Erklärung beschriebenen personenbezogenen Daten. Bei Fragen oder Anliegen zum Datenschutz schreiben Sie an contact@half-half-man.com.",
       },
       {
-        id: "data-usage",
-        title: "2. Datennutzung",
-        content: "Ihre Daten werden ausschließlich für Kommunikationszwecke, Dienstleistungserbringung und Verbesserung Ihrer Erfahrung verwendet. Wir verkaufen oder teilen Ihre persönlichen Daten niemals mit Dritten ohne Ihre ausdrückliche Zustimmung."
+        id: "data-we-collect",
+        title: "2. Welche Daten wir erheben",
+        content: "Wir erheben nur, was wir brauchen. Kontaktformular: Name, E-Mail-Adresse, Betreff, Projektart, Budgetrahmen, Zeitrahmen und Nachricht sowie technische Angaben, die mit dem Formular übermittelt werden (Zeitpunkt, Browsertyp und die Seite, von der Sie kamen). Terminbuchungen: die Angaben, die Sie im Calendly-Kalender machen, etwa Name, E-Mail und Antworten auf Buchungsfragen. Statistik, nur wenn Sie Analyse-Cookies zustimmen: besuchte Seiten, ungefährer Standort, Geräte- und Browsertyp und wie Sie die Website gefunden haben, verknüpft mit einer zufälligen Kennung. Technische Daten: Wie bei jeder Website verarbeitet unser Hosting-Anbieter Ihre IP-Adresse und Anfragedaten, um Seiten auszuliefern und die Website vor Missbrauch zu schützen.",
       },
       {
-        id: "data-protection",
-        title: "3. Datenschutz",
-        content: "Wir implementieren branchenübliche Sicherheitsmaßnahmen zum Schutz Ihrer Daten. Dies umfasst Verschlüsselung, sichere Server und regelmäßige Sicherheitsaudits zur Verhinderung unbefugter Zugriffe."
+        id: "purposes",
+        title: "3. Wofür wir sie nutzen (Rechtsgrundlage)",
+        content: "Um Ihre Anfrage zu beantworten und unsere Leistungen vorzubereiten oder zu erbringen (Art. 6 Abs. 1 lit. b DSGVO: vorvertragliche Maßnahmen auf Ihre Anfrage und Vertragserfüllung). Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit widerrufen können. Um die Website sicher zu betreiben und Missbrauch zu verhindern (Art. 6 Abs. 1 lit. f DSGVO: unser berechtigtes Interesse). Wir verkaufen Ihre Daten nicht, nutzen sie nicht für Werbung und treffen keine automatisierten Entscheidungen über Sie.",
+      },
+      {
+        id: "providers",
+        title: "4. Dienstleister",
+        content: "Wir setzen vertrauenswürdige Dienstleister ein, die Daten in unserem Auftrag verarbeiten: Cloudflare (Hosting, Auslieferung und Sicherheit), Formspree (stellt Nachrichten aus dem Kontaktformular zu), Calendly (Terminbuchung), Google Analytics (Website-Statistik, nur mit Ihrer Einwilligung) und Sanity (Blog-Inhalte). Jeder Dienstleister erhält nur die Daten, die er für seine Aufgabe braucht.",
+      },
+      {
+        id: "transfers",
+        title: "5. Übermittlung in Drittländer",
+        content: "Einige dieser Dienstleister haben ihren Sitz oder Server in den USA. Werden personenbezogene Daten außerhalb des Europäischen Wirtschaftsraums übermittelt, erfolgt dies auf Grundlage des EU-US Data Privacy Framework oder der Standardvertragsklauseln der Europäischen Kommission.",
+      },
+      {
+        id: "retention",
+        title: "6. Wie lange wir Daten speichern",
+        content: "Anfragen und zugehörige E-Mails: so lange, wie es zur Bearbeitung nötig ist, und bis zu 2 Jahre nach dem letzten Kontakt, sofern ein Vertrag keine längere Aufbewahrung verlangt (zum Beispiel für Rechnungsstellung und Buchhaltung). Statistikdaten: werden nach 14 Monaten automatisch gelöscht. Buchungsdaten: werden in Calendly nur so lange gespeichert, wie es für den Termin und die Nachbereitung nötig ist.",
       },
       {
         id: "cookies",
-        title: "4. Cookies & Tracking",
-        content: "Unsere Website verwendet essentielle Cookies zur Gewährleistung der Grundfunktionalität. Analyse-Tools helfen uns zu verstehen, wie Besucher unsere Website nutzen, wobei wir stets Ihre Datenschutzeinstellungen respektieren."
+        title: "7. Cookies und ähnliche Technologien",
+        content: "Die Website speichert zwei kleine Angaben in Ihrem Browser, die sie zum Funktionieren braucht: Ihre Cookie-Auswahl und Ihre bevorzugte Sprache. Google-Analytics-Cookies (_ga, _ga_*) werden nur gesetzt, wenn Sie der Statistik zustimmen. Der Calendly-Kalender auf der Kontaktseite wird von Calendly bereitgestellt und kann beim Laden eigene Cookies setzen. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern.",
       },
       {
         id: "your-rights",
-        title: "5. Ihre Rechte",
-        content: "Sie haben das Recht, auf Ihre persönlichen Daten zuzugreifen, sie zu ändern oder zu löschen. Kontaktieren Sie uns jederzeit, um diese Rechte auszuüben oder Fragen zum Datenschutz zu stellen."
+        title: "8. Ihre Rechte",
+        content: "Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit sowie das Recht, eine Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen. Um diese Rechte auszuüben, schreiben Sie an contact@half-half-man.com; wir antworten innerhalb eines Monats. Außerdem können Sie sich bei der griechischen Datenschutzbehörde (www.dpa.gr) beschweren.",
+      },
+      {
+        id: "security",
+        title: "9. Sicherheit",
+        content: "Die Website wird ausschließlich über HTTPS mit strengen Sicherheits-Headern ausgeliefert, wir erheben so wenige Daten wie möglich, und Zugriff auf Anfragen haben nur die Personen, die sie bearbeiten.",
       },
       {
         id: "updates",
-        title: "6. Richtlinienaktualisierungen",
-        content: "Diese Datenschutzrichtlinie kann regelmäßig aktualisiert werden, um Änderungen in unseren Praktiken oder rechtlichen Anforderungen widerzuspiegeln. Wir informieren Sie über wesentliche Änderungen."
-      }
+        title: "10. Änderungen dieser Erklärung",
+        content: "Wir können diese Erklärung aktualisieren, wenn sich unsere Leistungen oder die Rechtslage ändern. Das Datum oben zeigt die aktuelle Fassung; wesentliche Änderungen werden auf dieser Seite hervorgehoben.",
+      },
     ],
     footer: {
-      overview: "Diese Richtlinie spiegelt unser Engagement für den Schutz Ihrer Privatsphäre und Transparenz bei der Datenverarbeitung wider.",
-      contact: "Bei Fragen oder Bedenken zum Datenschutz kontaktieren Sie uns bitte über unser sicheres Kontaktformular."
+      overview: "Diese Erklärung beschreibt in klaren Worten, welche personenbezogenen Daten diese Website verarbeitet und warum.",
+      contact: "Fragen zum Datenschutz? Schreiben Sie an contact@half-half-man.com.",
     }
   },
   footer: {
@@ -938,6 +964,10 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
     notFound: {
       title: "Seite nicht gefunden",
       description: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    },
+    thankYou: {
+      title: "Vielen Dank",
+      description: "Ihre Nachricht wurde gesendet. Half Half Man antwortet an Werktagen innerhalb von 24 Stunden.",
     },
   },
   servicePages: {
@@ -1213,6 +1243,10 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
       closingTitle: "Bereit, loszulegen?",
       closingText: "Buchen Sie ein kostenloses 30-minütiges Erstgespräch. Wir sprechen darüber, wo Sie stehen, wohin Sie wollen und wie Sie am besten dorthin kommen.",
     },
+  },
+  thankYou: {
+    title: "Vielen Dank! Ihre Nachricht ist unterwegs.",
+    text: "Wir antworten an Werktagen innerhalb von 24 Stunden an die angegebene E-Mail-Adresse.",
   }
 };
 
