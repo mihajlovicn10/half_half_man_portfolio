@@ -12,10 +12,10 @@ const NotFound = () => {
       <div className="max-w-3xl mx-auto px-6 pt-40 pb-16 text-center">
         <p className="text-primary/80 font-medium">404</p>
         <h1 className="mt-3 text-4xl sm:text-5xl font-bold text-primary">
-          Page not found
+          {t('notFound.title')}
         </h1>
         <p className="mt-4 text-primary/80">
-          The page you’re looking for doesn’t exist (or it was moved).
+          {t('notFound.description')}
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -23,19 +23,19 @@ const NotFound = () => {
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary text-tertiary px-5 py-2.5 text-sm font-medium hover:bg-primary/90"
           >
-            Go to Home
+            {t('notFound.goHome')}
           </Link>
           <Link
             to="/projects"
             className="inline-flex items-center justify-center rounded-md border border-primary/20 bg-white/60 text-primary px-5 py-2.5 text-sm font-medium hover:bg-white"
           >
-            View Projects
+            {t('notFound.viewProjects')}
           </Link>
           <Link
             to="/contact"
             className="inline-flex items-center justify-center rounded-md border border-primary/20 bg-white/60 text-primary px-5 py-2.5 text-sm font-medium hover:bg-white"
           >
-            Contact
+            {t('nav.contact')}
           </Link>
         </div>
       </div>

@@ -2,6 +2,19 @@ import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLoc
 
 const translation = {
     home: {
+      hero: {
+        primaryCta: "Zakaži besplatan poziv od 30 min",
+        secondaryCta: "Pogledaj radove",
+      },
+      featured: {
+        readCaseStudy: "Pročitaj studiju slučaja",
+      },
+      closing: {
+        title: "Imate projekat na umu?",
+        subtitle: "Recite Half Half Man-u šta gradite. Besplatan poziv od 30 minuta je dovoljan da definišemo obim, uočimo rizike i dogovorimo sledeće korake.",
+        secondaryCta: "Pošalji poruku",
+      },
+    
         
     },
     nav: {
@@ -17,7 +30,8 @@ const translation = {
         dropdown: {
             faq: 'Često postavljana pitanja',
             privacy: 'Politika privatnosti'
-        }
+        },
+        bookCall: "Zakaži poziv"
     },
     hero: {
         title: 'Povezivanje tehnologije i inovacija',
@@ -261,14 +275,16 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
                 title: 'Dve polovine, jedan sistem',
                 description: 'Inženjerska dubina i sportska disciplina, kao jedno — ravnoteža koja dobre namere pretvara u isporučen, pouzdan softver.'
             }
-        }
+        },
+        profileAlt: "Profilna fotografija Half Half Man-a"
     },
     common: {
         next: 'Sledeće',
         prev: 'Prethodno',
         close: 'Zatvori',
         scrollToExplore: 'Skrolujte za istraživanje',
-        logoAlt: 'Half Half Man logo'
+        logoAlt: 'Half Half Man logo',
+        skipToContent: "Pređi na sadržaj"
     },
     slider: {
         ideas: {
@@ -402,7 +418,8 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             },
             pagination: {
                 pageOf: 'Strana {{page}} od {{total}}'
-            }
+            },
+            noResults: "Nijedan projekat ne odgovara ovim filterima."
         },
         detail: {
             technologiesUsed: 'Korišćene tehnologije',
@@ -414,6 +431,9 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             visitGithub: 'Pogledaj Github repozitorijum',
             visitDemo: 'Pogledaj demo',
             ...PROJECT_DETAIL_EXTRAS.sr,
+            closeImage: "Zatvori sliku",
+            previousImage: "Prethodna slika",
+            nextImage: "Sledeća slika",
         },
         items: {
             ...MINIVOD_ITEMS.sr,
@@ -590,7 +610,58 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             submit: 'Pošalji poruku',
             sending: 'Slanje...',
             success: 'Poruka je uspešno poslata!',
-            error: 'Nešto nije u redu. Pokušajte ponovo.'
+            error: 'Nešto nije u redu. Pokušajte ponovo.',
+            back: "Nazad",
+            next: "Dalje",
+            budget: {
+              label: "Okvirni budžet",
+            },
+            projectType: {
+              label: "Za šta vam je potrebna pomoć?",
+              options: {
+                new_website: "Novi sajt",
+                redesign: "Redizajn sajta",
+                security_review: "Bezbednosna provera",
+                course_mentoring: "Kurs / mentorstvo",
+                other: "Nešto drugo",
+              },
+            },
+            timeline: {
+              label: "Kada biste želeli da počnete?",
+              options: {
+                asap: "Što pre (1–4 nedelje)",
+                quarter: "Ovog kvartala (1–3 meseca)",
+                flexible: "Fleksibilno (3+ meseca)",
+              },
+            },
+            step2Hint: "Okvirni iznosi su sasvim u redu – samo pomažu da uskladimo očekivanja.",
+            step3Hint: "Podelite malo konteksta: trenutno stanje, ciljeve i šta bi ovaj projekat činilo uspešnim.",
+            nextSteps: "Sledeći koraci:",
+            nextStepsScheduleLabel: "Termin:",
+            nextStepsSchedule: "zakažite poziv od 30 minuta ako želite da krenemo brže.",
+            nextStepsEmailLabel: "Email:",
+            nextStepsEmail: "odgovoriću na adresu koju ste naveli.",
+            nextStepsFaqLabel: "Česta pitanja:",
+            nextStepsFaq: "u međuvremenu pogledajte česta pitanja.",
+            scheduleButton: "Zakaži poziv",
+            faqButton: "Pročitaj česta pitanja",
+            sendAnother: "Pošalji još jednu poruku",
+            errors: {
+              nameRequired: "Ime je obavezno",
+              nameInvalid: "Unesite ispravno ime",
+              emailRequired: "Email je obavezan",
+              emailInvalid: "Unesite ispravnu email adresu",
+              subjectRequired: "Naslov je obavezan",
+              subjectInvalid: "Unesite ispravan naslov",
+              messageRequired: "Poruka je obavezna",
+              messageTooShort: "Poruka mora imati najmanje 10 karaktera",
+              projectTypeRequired: "Izaberite vrstu projekta",
+              budgetRangeRequired: "Izaberite okvirni budžet",
+              timelineRequired: "Izaberite vremenski okvir",
+            },
+            validationError: "Ispravite označena polja.",
+            rateLimit: "Sačekajte malo pre nego što pokušate ponovo.",
+            blocked: "Slanje je blokirano. Sačekajte trenutak i pokušajte ponovo."
         },
         contact: [
             'Half Half Man je uvek spreman za razgovor. Ako želite da stupite u kontakt, možete poslati poruku ili zakazati poziv sa Half Half Man-om!'
@@ -742,7 +813,86 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             contact: "Kontakt",
             faq: "Često Postavljana Pitanja",
             privacypolicy: "Politika Privatnosti"
-        }
+        },
+        cookieSettings: "Podešavanja kolačića"
+    },
+    cookies: {
+      title: "Kolačići i privatnost",
+      intro: "Koristimo neophodne kolačiće za rad sajta. Uz vašu saglasnost koristimo i analitičke kolačiće (Google Analytics) da bismo razumeli kako se sajt koristi.",
+      readMore: "Više informacija u",
+      privacyPolicy: "Politici privatnosti",
+      customize: "Prilagodi",
+      hideOptions: "Sakrij opcije",
+      rejectNonEssential: "Odbij neobavezne",
+      acceptAll: "Prihvati sve",
+      necessary: "Neophodni",
+      necessaryDescription: "Uvek uključeni. Potrebni za osnovne funkcije.",
+      analytics: "Analitika",
+      analyticsDescription: "Pomažu nam da razumemo korišćenje i unapredimo sajt.",
+      enableAnalytics: "Uključi analitičke kolačiće",
+      savePreferences: "Sačuvaj podešavanja",
+    },
+    notFound: {
+      title: "Stranica nije pronađena",
+      description: "Stranica koju tražite ne postoji (ili je premeštena).",
+      goHome: "Na početnu",
+      viewProjects: "Pogledaj projekte",
+    },
+    blogPost: {
+      loading: "Učitavanje članka...",
+      errorTitle: "Greška pri učitavanju članka",
+      tryAgain: "Pokušaj ponovo",
+      backToBlog: "Nazad na blog",
+      byAuthor: "Autor: {{name}}",
+      share: "Podeli:",
+      shareOn: "Podeli na {{network}}",
+      copyLink: "Kopiraj link",
+      linkCopied: "Link je kopiran",
+      errors: {
+        timeout: "Članak se učitava duže nego što je očekivano. Pokušajte ponovo.",
+        generic: "Došlo je do greške pri učitavanju članka. Pokušajte ponovo.",
+        unavailable: "Ovaj sadržaj nije dostupan ili nije ispravno formatiran.",
+      },
+    },
+    seo: {
+      home: {
+        title: "Half Half Man | Studio za veb razvoj i bezbednost",
+        description: "Half Half Man pravi brze i bezbedne sajtove, veb i mobilne aplikacije za osnivače i timove: React, Django i bezbednost urađeni kako treba. Zakažite besplatan poziv.",
+      },
+      techStack: {
+        title: "Tehnološki stek: alati sa kojima radimo",
+        description: "Frejmvorci, platforme i bezbednosne prakse koje Half Half Man koristi za brze veb i mobilne proizvode koje je lako održavati.",
+      },
+      techStackDetail: {
+        title: "{{category}}: tehnološki stek",
+      },
+      projects: {
+        title: "Projekti i studije slučaja",
+        description: "Studije slučaja veb aplikacija, mobilnih aplikacija i bezbednosnih alata koje je izradio Half Half Man, od striming platformi do alata za učenje jezika.",
+      },
+      projectDetail: {
+        title: "{{title}}: studija slučaja",
+      },
+      blog: {
+        title: "Blog: razvoj, bezbednost i proizvodi",
+        description: "Praktični tekstovi o razvoju softvera, bezbednosti i isporuci pravih proizvoda. Jasno razmišljanje, bez prenaduvavanja.",
+      },
+      contact: {
+        title: "Kontakt: zakažite besplatan poziv od 30 min",
+        description: "Recite Half Half Man-u o svom projektu ili zakažite besplatan poziv od 30 minuta. Sajtovi, veb i mobilne aplikacije, bezbednosne provere.",
+      },
+      faq: {
+        title: "Česta pitanja",
+        description: "Odgovori na česta pitanja o saradnji sa Half Half Man-om: proces, rokovi, tehnologije i podrška.",
+      },
+      privacy: {
+        title: "Politika privatnosti",
+        description: "Kako Half Half Man prikuplja, koristi i štiti vaše lične podatke, uključujući analitiku i poruke sa kontakt forme.",
+      },
+      notFound: {
+        title: "Stranica nije pronađena",
+        description: "Stranica koju tražite ne postoji ili je premeštena.",
+      },
     },
 };
 

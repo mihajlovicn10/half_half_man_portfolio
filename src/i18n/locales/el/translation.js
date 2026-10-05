@@ -1,7 +1,20 @@
 import { MINIVOD_ITEMS, PROJECT_DETAIL_EXTRAS, COMING_SOON } from '../minivodLocales.js';
 
 const translation = {
-    home: { 
+    home: {
+      hero: {
+        primaryCta: "Κλείστε δωρεάν κλήση 30 λεπτών",
+        secondaryCta: "Δείτε τα έργα",
+      },
+      featured: {
+        readCaseStudy: "Διαβάστε τη μελέτη περίπτωσης",
+      },
+      closing: {
+        title: "Έχετε ένα έργο στο μυαλό σας;",
+        subtitle: "Πείτε στον Half Half Man τι χτίζετε. Μια δωρεάν κλήση 30 λεπτών αρκεί για να οριστεί το έργο, να εντοπιστούν οι κίνδυνοι και να συμφωνηθούν τα επόμενα βήματα.",
+        secondaryCta: "Στείλτε μήνυμα",
+      },
+     
         
     },
     nav: {
@@ -17,7 +30,8 @@ const translation = {
         dropdown: {
             faq: 'Συχνές Ερωτήσεις',
             privacy: 'Πολιτική Απορρήτου'
-        }
+        },
+        bookCall: "Κλείστε κλήση"
     },
     hero: {
         title: 'Γεφυρώνοντας την Τεχνολογία και την Καινοτομία',
@@ -201,7 +215,8 @@ const translation = {
         meta: {
           title: 'Σχετικά - Half Half Man',
           description: 'Δες πώς προσεγγίζω την ανάπτυξη, την ασφάλεια και την καινοτομία – μέσα από τον δικό μου τρόπο δουλειάς.'
-        }
+        },
+        profileAlt: "Φωτογραφία προφίλ του Half Half Man"
       }, 
       
     projects: {
@@ -225,7 +240,8 @@ const translation = {
             },
             pagination: {
                 pageOf: 'Σελίδα {{page}} από {{total}}'
-            }
+            },
+            noResults: "Κανένα έργο δεν ταιριάζει με αυτά τα φίλτρα."
         },
         detail: {
             technologiesUsed: 'Τεχνολογίες',
@@ -237,6 +253,9 @@ const translation = {
             visitGithub: 'Δείτε το Αποθετήριο στο Github',
             visitDemo: 'Δείτε το Demo',
             ...PROJECT_DETAIL_EXTRAS.el,
+            closeImage: "Κλείσιμο εικόνας",
+            previousImage: "Προηγούμενη εικόνα",
+            nextImage: "Επόμενη εικόνα",
         },
         items: {
             ...MINIVOD_ITEMS.el,
@@ -376,7 +395,8 @@ const translation = {
         prev: 'Προηγούμενο',
         close: 'Κλείσιμο',
         scrollToExplore: 'Κάντε κύλιση για εξερεύνηση',
-        logoAlt: 'Λογότυπο Half Half Man'
+        logoAlt: 'Λογότυπο Half Half Man',
+        skipToContent: "Μετάβαση στο περιεχόμενο"
     },
     slider: {
         projects: {
@@ -519,7 +539,58 @@ const translation = {
             submit: "Αποστολή μηνύματος",
             sending: "Αποστολή...",
             success: "Το μήνυμα στάλθηκε επιτυχώς!",
-            error: "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά."
+            error: "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.",
+            back: "Πίσω",
+            next: "Επόμενο",
+            budget: {
+              label: "Εύρος προϋπολογισμού (κατά προσέγγιση)",
+            },
+            projectType: {
+              label: "Σε τι χρειάζεστε βοήθεια;",
+              options: {
+                new_website: "Νέος ιστότοπος",
+                redesign: "Ανασχεδιασμός ιστότοπου",
+                security_review: "Έλεγχος ασφαλείας",
+                course_mentoring: "Μάθημα / καθοδήγηση",
+                other: "Κάτι άλλο",
+              },
+            },
+            timeline: {
+              label: "Πότε θα θέλατε να ξεκινήσετε;",
+              options: {
+                asap: "Το συντομότερο (1–4 εβδομάδες)",
+                quarter: "Αυτό το τρίμηνο (1–3 μήνες)",
+                flexible: "Ευέλικτα (3+ μήνες)",
+              },
+            },
+            step2Hint: "Αρκούν κατά προσέγγιση ποσά· απλώς βοηθούν να οριστούν οι προσδοκίες.",
+            step3Hint: "Δώστε λίγο πλαίσιο: τρέχουσα κατάσταση, στόχοι και τι θα έκανε αυτό το έργο επιτυχία.",
+            nextSteps: "Επόμενα βήματα:",
+            nextStepsScheduleLabel: "Ραντεβού:",
+            nextStepsSchedule: "κλείστε μια κλήση 30 λεπτών αν θέλετε να προχωρήσουμε πιο γρήγορα.",
+            nextStepsEmailLabel: "Email:",
+            nextStepsEmail: "θα απαντήσω στη διεύθυνση που δώσατε.",
+            nextStepsFaqLabel: "Συχνές ερωτήσεις:",
+            nextStepsFaq: "δείτε τις συχνές ερωτήσεις στο μεταξύ.",
+            scheduleButton: "Κλείστε κλήση",
+            faqButton: "Διαβάστε τις συχνές ερωτήσεις",
+            sendAnother: "Στείλτε άλλο μήνυμα",
+            errors: {
+              nameRequired: "Το όνομα είναι υποχρεωτικό",
+              nameInvalid: "Εισαγάγετε ένα έγκυρο όνομα",
+              emailRequired: "Το email είναι υποχρεωτικό",
+              emailInvalid: "Εισαγάγετε μια έγκυρη διεύθυνση email",
+              subjectRequired: "Το θέμα είναι υποχρεωτικό",
+              subjectInvalid: "Εισαγάγετε ένα έγκυρο θέμα",
+              messageRequired: "Το μήνυμα είναι υποχρεωτικό",
+              messageTooShort: "Το μήνυμα πρέπει να έχει τουλάχιστον 10 χαρακτήρες",
+              projectTypeRequired: "Επιλέξτε τύπο έργου",
+              budgetRangeRequired: "Επιλέξτε εύρος προϋπολογισμού",
+              timelineRequired: "Επιλέξτε χρονοδιάγραμμα",
+            },
+            validationError: "Διορθώστε τα επισημασμένα πεδία.",
+            rateLimit: "Περιμένετε λίγο πριν δοκιμάσετε ξανά.",
+            blocked: "Η αποστολή μπλοκαρίστηκε. Περιμένετε λίγο και δοκιμάστε ξανά."
         },
         contact: [
             "Ο Half Half Man είναι πολύ πρόθυμος να μιλήσει. Αν θέλετε να επικοινωνήσετε, μπορείτε να στείλετε ένα μήνυμα ή να προγραμματίσετε μια κλήση με τον Half Half Man!"
@@ -621,7 +692,8 @@ const translation = {
             contact: "Επικοινωνία",
             faq: "Συχνές Ερωτήσεις",
             privacypolicy: "Πολιτική Απορρήτου"
-        }
+        },
+        cookieSettings: "Ρυθμίσεις cookies"
     },
     comingSoon: COMING_SOON.el,
     chatbot: {
@@ -705,6 +777,84 @@ const translation = {
             "Κάθε υπηρεσία υποστηρίζεται από χρόνια εμπειρίας και αποδεδειγμένη εμπειρογνωμοσύνη.",
             "Η εστίασή μας είναι στη δημιουργία ασφαλών, επεκτάσιμων και συντηρήσιμων λύσεων."
         ]
+    },
+    cookies: {
+      title: "Cookies και απόρρητο",
+      intro: "Χρησιμοποιούμε απαραίτητα cookies για τη λειτουργία του ιστότοπου. Με τη συγκατάθεσή σας, χρησιμοποιούμε επίσης cookies ανάλυσης (Google Analytics) για να καταλάβουμε πώς χρησιμοποιείται ο ιστότοπος.",
+      readMore: "Περισσότερα στην",
+      privacyPolicy: "Πολιτική Απορρήτου",
+      customize: "Προσαρμογή",
+      hideOptions: "Απόκρυψη επιλογών",
+      rejectNonEssential: "Απόρριψη μη απαραίτητων",
+      acceptAll: "Αποδοχή όλων",
+      necessary: "Απαραίτητα",
+      necessaryDescription: "Πάντα ενεργά. Απαιτούνται για τις βασικές λειτουργίες.",
+      analytics: "Ανάλυση",
+      analyticsDescription: "Μας βοηθούν να κατανοήσουμε τη χρήση και να βελτιώσουμε τον ιστότοπο.",
+      enableAnalytics: "Ενεργοποίηση cookies ανάλυσης",
+      savePreferences: "Αποθήκευση προτιμήσεων",
+    },
+    notFound: {
+      title: "Η σελίδα δεν βρέθηκε",
+      description: "Η σελίδα που αναζητάτε δεν υπάρχει (ή έχει μετακινηθεί).",
+      goHome: "Αρχική σελίδα",
+      viewProjects: "Δείτε τα έργα",
+    },
+    blogPost: {
+      loading: "Φόρτωση άρθρου...",
+      errorTitle: "Σφάλμα φόρτωσης άρθρου",
+      tryAgain: "Δοκιμάστε ξανά",
+      backToBlog: "Πίσω στο blog",
+      byAuthor: "Από {{name}}",
+      share: "Κοινοποίηση:",
+      shareOn: "Κοινοποίηση στο {{network}}",
+      copyLink: "Αντιγραφή συνδέσμου",
+      linkCopied: "Ο σύνδεσμος αντιγράφηκε",
+      errors: {
+        timeout: "Το άρθρο αργεί περισσότερο από το αναμενόμενο να φορτώσει. Δοκιμάστε ξανά.",
+        generic: "Κάτι πήγε στραβά κατά τη φόρτωση του άρθρου. Δοκιμάστε ξανά.",
+        unavailable: "Αυτό το περιεχόμενο δεν είναι διαθέσιμο ή δεν έχει σωστή μορφή.",
+      },
+    },
+    seo: {
+      home: {
+        title: "Half Half Man | Στούντιο ανάπτυξης web και ασφάλειας",
+        description: "Ο Half Half Man φτιάχνει γρήγορους, ασφαλείς ιστότοπους, web και mobile εφαρμογές για ιδρυτές και ομάδες: React, Django και ασφάλεια όπως πρέπει. Κλείστε δωρεάν κλήση.",
+      },
+      techStack: {
+        title: "Tech stack: τα εργαλεία μας",
+        description: "Τα frameworks, οι πλατφόρμες και οι πρακτικές ασφαλείας που χρησιμοποιεί ο Half Half Man για γρήγορα, συντηρήσιμα προϊόντα web και mobile.",
+      },
+      techStackDetail: {
+        title: "{{category}}: tech stack",
+      },
+      projects: {
+        title: "Έργα και μελέτες περίπτωσης",
+        description: "Μελέτες περίπτωσης για web εφαρμογές, mobile εφαρμογές και εργαλεία ασφαλείας του Half Half Man, από πλατφόρμες streaming μέχρι εργαλεία εκμάθησης γλωσσών.",
+      },
+      projectDetail: {
+        title: "{{title}}: μελέτη περίπτωσης",
+      },
+      blog: {
+        title: "Blog: ανάπτυξη, ασφάλεια και προϊόντα",
+        description: "Πρακτικά κείμενα για ανάπτυξη λογισμικού, ασφάλεια και παράδοση πραγματικών προϊόντων. Καθαρή σκέψη, χωρίς υπερβολές.",
+      },
+      contact: {
+        title: "Επικοινωνία: κλείστε δωρεάν κλήση 30 λεπτών",
+        description: "Πείτε στον Half Half Man για το έργο σας ή κλείστε δωρεάν κλήση 30 λεπτών. Ιστότοποι, web και mobile εφαρμογές, έλεγχοι ασφαλείας.",
+      },
+      faq: {
+        title: "Συχνές ερωτήσεις",
+        description: "Απαντήσεις σε συχνές ερωτήσεις για τη συνεργασία με τον Half Half Man: διαδικασία, χρονοδιαγράμματα, τεχνολογίες και υποστήριξη.",
+      },
+      privacy: {
+        title: "Πολιτική απορρήτου",
+        description: "Πώς ο Half Half Man συλλέγει, χρησιμοποιεί και προστατεύει τα προσωπικά σας δεδομένα, μαζί με τα analytics και τη φόρμα επικοινωνίας.",
+      },
+      notFound: {
+        title: "Η σελίδα δεν βρέθηκε",
+        description: "Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.",
+      },
     }
 };
 

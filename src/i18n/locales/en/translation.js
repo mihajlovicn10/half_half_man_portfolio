@@ -54,7 +54,8 @@ const translation = {
     dropdown: {
       faq: 'FAQ',
       privacy: 'Privacy Policy'
-    }
+    },
+    bookCall: "Book a call"
   },
   hero: {
     title: 'Bridging Technology and Innovation',
@@ -273,7 +274,8 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
     meta: {
       title: 'About - Half Half Man',
       description: 'Learn about Half Half Man\'s approach to development, security, and innovation.'
-    }
+    },
+    profileAlt: "Half Half Man profile photo"
   },
   services: {
     title: 'Services',
@@ -329,7 +331,8 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       },
       pagination: {
         pageOf: "Page {{page}} of {{total}}"
-      }
+      },
+      noResults: "No projects match these filters."
     },
     detail: {
       technologiesUsed: "Technologies Used",
@@ -342,7 +345,10 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       visitDemo: "View Live Demo",
       visitLiveSite: "Visit site",
       downloadAppStore: "Download on the App Store",
-      downloadGooglePlay: "Get it on Google Play"
+      downloadGooglePlay: "Get it on Google Play",
+      closeImage: "Close image",
+      previousImage: "Previous image",
+      nextImage: "Next image"
     },
     items: {
       minivod: {
@@ -621,7 +627,58 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       submit: "Send Message",
       sending: "Sending...",
       success: "Message sent successfully!",
-      error: "Something went wrong. Please try again."
+      error: "Something went wrong. Please try again.",
+      back: "Back",
+      next: "Next",
+      budget: {
+        label: "Budget range (roughly)",
+      },
+      projectType: {
+        label: "What do you need help with?",
+        options: {
+          new_website: "New website",
+          redesign: "Website redesign",
+          security_review: "Security review",
+          course_mentoring: "Course / mentoring",
+          other: "Something else",
+        },
+      },
+      timeline: {
+        label: "When would you like to start?",
+        options: {
+          asap: "ASAP (1–4 weeks)",
+          quarter: "This quarter (1–3 months)",
+          flexible: "Flexible (3+ months)",
+        },
+      },
+      step2Hint: "Rough numbers are fine – this just helps set expectations.",
+      step3Hint: "Share a bit of context: current state, goals, and what would make this a win.",
+      nextSteps: "Next steps:",
+      nextStepsScheduleLabel: "Schedule:",
+      nextStepsSchedule: "book a 30‑min call if you want to move faster.",
+      nextStepsEmailLabel: "Email:",
+      nextStepsEmail: "I’ll reply to the address you provided.",
+      nextStepsFaqLabel: "FAQ:",
+      nextStepsFaq: "check common questions while you wait.",
+      scheduleButton: "Schedule a Call",
+      faqButton: "Read FAQ",
+      sendAnother: "Send Another Message",
+      errors: {
+        nameRequired: "Name is required",
+        nameInvalid: "Please enter a valid name",
+        emailRequired: "Email is required",
+        emailInvalid: "Please enter a valid email address",
+        subjectRequired: "Subject is required",
+        subjectInvalid: "Please enter a valid subject",
+        messageRequired: "Message is required",
+        messageTooShort: "Message must be at least 10 characters long",
+        projectTypeRequired: "Please select a project type",
+        budgetRangeRequired: "Please select a budget range",
+        timelineRequired: "Please select a timeline",
+      },
+      validationError: "Please fix the highlighted fields.",
+      rateLimit: "Please wait a bit before trying again.",
+      blocked: "Submission blocked. Please take a moment and try again."
     },
     contact: [
       "Half Half Man is quite eager to talk. If you want to get in touch, you can send a message or schedule a call with Half Half Man!"
@@ -745,7 +802,8 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
       contact: "Contact",
       faq: "FAQ",
       privacypolicy: "Privacy Policy"
-    }
+    },
+    cookieSettings: "Cookie settings"
   },
   chatbot: {
     title: 'Theo',
@@ -795,6 +853,58 @@ is rare. He's not just a developer — he's an engineer with a designer's eye an
         0: 'Half Half Man is quite eager to talk. If you want to get in touch, you can send a message or schedule a call with Half Half Man!'
       }
     }
+  },
+  home: {
+    hero: {
+      primaryCta: "Book a free 30-min call",
+      secondaryCta: "See the work",
+    },
+    featured: {
+      readCaseStudy: "Read the case study",
+    },
+    closing: {
+      title: "Have a project in mind?",
+      subtitle: "Tell Half Half Man what you are building. A free 30-minute call is enough to scope it, spot the risks and agree on next steps.",
+      secondaryCta: "Send a message",
+    },
+  },
+  cookies: {
+    title: "Cookies & privacy",
+    intro: "We use necessary cookies for site functionality. With your consent, we also use analytics cookies (Google Analytics) to understand how the site is used.",
+    readMore: "Read more in the",
+    privacyPolicy: "Privacy Policy",
+    customize: "Customize",
+    hideOptions: "Hide options",
+    rejectNonEssential: "Reject non‑essential",
+    acceptAll: "Accept all",
+    necessary: "Necessary",
+    necessaryDescription: "Always on. Required for core functionality.",
+    analytics: "Analytics",
+    analyticsDescription: "Helps us understand usage and improve the site.",
+    enableAnalytics: "Enable analytics cookies",
+    savePreferences: "Save preferences",
+  },
+  notFound: {
+    title: "Page not found",
+    description: "The page you’re looking for doesn’t exist (or it was moved).",
+    goHome: "Go to Home",
+    viewProjects: "View Projects",
+  },
+  blogPost: {
+    loading: "Loading blog post...",
+    errorTitle: "Error loading blog post",
+    tryAgain: "Try again",
+    backToBlog: "Back to Blog",
+    byAuthor: "By {{name}}",
+    share: "Share:",
+    shareOn: "Share on {{network}}",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
+    errors: {
+      timeout: "The post is taking longer than expected to load. Please try again.",
+      generic: "Something went wrong while loading this post. Please try again.",
+      unavailable: "This content is not available or improperly formatted.",
+    },
   }
 };
 

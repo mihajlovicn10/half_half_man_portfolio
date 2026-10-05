@@ -7,23 +7,35 @@ import heroPoster from '../assets/images/hero_poster.svg';
 import giotaPhoto from '../assets/images/testimonials/giota_gatsi.webp';
 import rastkoPhoto from '../assets/images/testimonials/rastko_vicic.webp';
 import servicesBackground from '../assets/images/services_background.webp';
-import Button from '../components/common/Button';
-import Card from '../components/common/Card';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import profileImg from '../assets/images/about/profile_img.webp';
 import Seo from '../components/common/Seo';
-import { buildOrganization, buildService } from '../utils/structuredData';
+import { buildProfessionalService, buildWebSite } from '../utils/structuredData';
+import minivodThumb from '../assets/images/Projects/List/minivod_home.webp';
+import minivodMobileThumb from '../assets/images/Projects/List/minivod_mobile_home.webp';
+import welearngreekThumb from '../assets/images/Projects/List/wlg_home.webp';
 import { useSectionView } from '../hooks/useSectionView';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { track } from '../utils/events';
 import PageShell from '../components/layout/PageShell';
 
+// Testimonial text wraps some lines mid-sentence; a line break only starts a
+// new paragraph when the previous line ends a sentence.
+const toParagraphs = (text) =>
+  text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .reduce((paragraphs, line) => {
+      const last = paragraphs[paragraphs.length - 1];
+      if (last && !/[.!?…"”]$/.test(last)) paragraphs[paragraphs.length - 1] = `${last} ${line}`;
+      else paragraphs.push(line);
+      return paragraphs;
+    }, []);
+
 const Home = () => {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [expanded, setExpanded] = useState(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const heroRef = useRef(null); 
   const { scrollYProgress } = useScroll({
@@ -33,25 +45,6 @@ const Home = () => {
 
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-  const heroTexts = [
-    t('hero.title'),
-    t('hero.subtitle')
-  ];
-
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    const interval = setInterval(() => {
-      setCurrentSlideIndex((prevIndex) => 
-        prevIndex === sliderData.length - 1 ? 0 : prevIndex + 1
-      );
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
 
   // Lazy-load hero video when hero section enters viewport. It's decorative
   // (under a dark overlay), so skip it on small screens, data-saver
@@ -82,42 +75,6 @@ const Home = () => {
     };
   }, [shouldLoadVideo, prefersReducedMotion]);
 
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    const interval = setInterval(() => {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentTextIndex((prevIndex) => 
-          prevIndex === heroTexts.length - 1 ? 0 : prevIndex + 1
-        );
-        setIsTransitioning(false);
-      }, 600);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
-
-  // Handle hash in URL for scrolling to sections
-  useEffect(() => {
-    // Check if there's a hash in the URL (e.g., /#about or /#services)
-    if (window.location.hash) {
-      const id = window.location.hash.substring(1); // Remove the # character
-      const element = document.getElementById(id);
-      
-      if (element) {
-        // Add a small delay to ensure the page is fully loaded
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        }, 100);
-      }
-    }
-  }, [prefersReducedMotion]);
-
-  const toggle = (index) => {
-    setExpanded(expanded === index ? null : index);
-  };
-
   const testimonials = [
 
     {
@@ -130,45 +87,11 @@ const Home = () => {
     }
   ];
 
-  const sliderData = [
-    {
-      title: t('slider.ideas.title'),
-      subtitle: t('slider.ideas.subtitle'),
-      buttonText: t('slider.ideas.button'),
-      link: "/contact"
-    },
-    {
-      title: t('slider.blog.title'),
-      subtitle: t('slider.blog.subtitle'),
-      buttonText: t('slider.blog.button'),
-      link: "/blog"
-    },
-    {
-      title: t('slider.projects.title'),
-      subtitle: t('slider.projects.subtitle'),
-      buttonText: t('slider.projects.button'),
-      link: "/projects"
-    },
-    {
-      title: t('slider.stack.title'),
-      subtitle: t('slider.stack.subtitle'),
-      buttonText: t('slider.stack.button'),
-      link: "/tech-stack"
-    },
-    {
-      title: t('slider.services.title'),
-      subtitle: t('slider.services.subtitle'),
-      buttonText: t('slider.services.button'),
-      link: "#services"
-    }
+  const featuredProjects = [
+    { slug: 'minivod', key: 'minivod', thumbnail: minivodThumb },
+    { slug: 'minivod-mobile', key: 'minivodMobile', thumbnail: minivodMobileThumb },
+    { slug: 'welearngreek', key: 'welearngreek', thumbnail: welearngreekThumb },
   ];
-
-  const heroContent = {
-    title: "Who's the Half Half Man?",
-    subtitle: "A swimmer. A developer. A creator who lives what he builds.",
-    buttonText: "Read My Story →",
-    link: "#about"
-  };
 
   // Analytics: section views (once per session)
   useSectionView('about');
@@ -182,29 +105,18 @@ const Home = () => {
         description={t('seo.home.description')}
         path="/"
         jsonLd={[
-            buildOrganization({
-              name: 'Half Half Man',
-              url: 'https://half-half-man.com/',
-              logoUrl: 'https://half-half-man.com/images/og-image.jpg',
-              sameAs: [
-                'https://github.com/mihajlovicn10',
-                'https://www.facebook.com/profile.php?id=61591582768040',
-                'https://www.instagram.com/half_half_man/',
-                'https://www.linkedin.com/company/half-half-man/',
-              ],
-            }),
-            buildService({
-              name: 'Web Development',
-              description: 'Full-stack web development with modern frameworks and best practices.',
-              url: 'https://half-half-man.com/#services',
-            }),
-            buildService({
-              name: 'Cybersecurity',
-              description: 'Security audits, consulting, and secure-by-default implementation.',
-              url: 'https://half-half-man.com/#services',
-            }),
+          buildWebSite({ description: t('seo.home.description') }),
+          buildProfessionalService({
+            description: t('seo.home.description'),
+            services: ['webDev', 'security', 'tools', 'maintenance', 'performance', 'consulting'].map((key) => ({
+              name: t(`services.${key}.title`),
+              description: t(`services.${key}.description`),
+            })),
+          }),
         ]}
       />
+      {/* Dark, clipped backdrop: the parallax hero fades into dark, not white. */}
+      <div className="bg-slate-950 overflow-hidden">
       <motion.div 
         ref={heroRef}
         style={{ 
@@ -266,68 +178,31 @@ const Home = () => {
         
         <div className="relative z-10 h-full flex items-center justify-center">
           <div className="text-center text-white px-4 pt-16 max-w-4xl mx-auto">
-            <AnimatePresence mode="wait">
-              {sliderData.map((slide, index) => (
-                index === currentSlideIndex && (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative"
-                  >
-                    <motion.h1 
-                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-mono mb-4 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]"
-                      layout
-                    >
-                      {slide.title}
-                    </motion.h1>
-                    <motion.p
-                      className="text-base sm:text-lg md:text-xl mb-6"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.2 }}
-                    >
-                      {slide.subtitle}
-                    </motion.p>
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.4 }}
-                    >
-                      <Button 
-                        variant="primary" 
-                        size="large"
-                        onClick={() => {
-                          track('click_cta', { label: slide.buttonText, destination: slide.link });
-                          window.location.href = slide.link;
-                        }}
-                        className="group relative overflow-hidden"
-                      >
-                        <span className="relative z-10 flex items-center gap-2">
-                          {slide.buttonText}
-                          <svg 
-                            className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" 
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                          >
-                            <path 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round" 
-                              strokeWidth={2} 
-                              d="M14 5l7 7m0 0l-7 7m7-7H3" 
-                            />
-                          </svg>
-                        </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark to-primary transform translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300" />
-                      </Button>
-                    </motion.div>
-                  </motion.div>
-                )
-              ))}
-            </AnimatePresence>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-mono mb-4 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+              {t('slider.ideas.title')}
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl mb-8 text-white/90">
+              {t('slider.ideas.subtitle')}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                to="/contact#schedule"
+                onClick={() => track('click_cta', { label: 'hero_book_call', destination: '/contact#schedule' })}
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-colors duration-300 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {t('home.hero.primaryCta', { defaultValue: 'Book a free 30-min call' })}
+                <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </Link>
+              <Link
+                to="/projects"
+                onClick={() => track('click_cta', { label: 'hero_see_work', destination: '/projects' })}
+                className="inline-flex items-center rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {t('home.hero.secondaryCta', { defaultValue: 'See the work' })}
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -356,8 +231,9 @@ const Home = () => {
           </div>
         </motion.div>
       </motion.div>
+      </div>
 
-     
+
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -548,6 +424,66 @@ const Home = () => {
       </section>
 
   
+
+      {/* Featured work */}
+      <section id="featured-work" className="w-full bg-tertiary py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-primary mb-4">
+              {t('slider.projects.title')}
+            </h2>
+            <p className="text-lg text-primary/80 max-w-2xl mx-auto">
+              {t('slider.projects.subtitle')}
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredProjects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  onClick={() => track('click_featured_project', { slug: project.slug })}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <div className="aspect-video overflow-hidden bg-primary/5">
+                    <img
+                      src={project.thumbnail}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width="640"
+                      height="360"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-semibold text-primary mb-2">
+                      {t(`projects.items.${project.key}.title`)}
+                    </h3>
+                    <p className="text-primary/80 text-[15px] leading-relaxed flex-1">
+                      {t(`projects.items.${project.key}.summary`)}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                      {t('home.featured.readCaseStudy', { defaultValue: 'Read the case study' })}
+                      <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 text-center">
+            <Link
+              to="/projects"
+              className="inline-flex items-center rounded-full border border-primary/20 bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors duration-300 hover:bg-primary/5"
+            >
+              {t('slider.projects.button')}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section id="testimonials" className="w-full py-16 bg-gradient-to-b from-white to-[#e2f0fa] font-['Poppins']">
         <div className="max-w-6xl mx-auto px-4">
           <motion.h2 
@@ -558,62 +494,71 @@ const Home = () => {
           >
             {t('testimonials.title')}
           </motion.h2>
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {testimonials.map((item, index) => (
-              <motion.div 
-                key={index}
+              <motion.figure
+                key={item.key}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-[#f8fafc]/80 backdrop-blur-sm shadow-xl rounded-2xl p-8 transition-all duration-300 hover:bg-[#f1f5f9]/90 border border-[#e2e8f0] cursor-pointer"
-                onClick={() => toggle(index)}
-                layout
+                className="relative bg-white shadow-xl rounded-2xl px-8 pb-8 pt-14 border border-[#e2e8f0]"
               >
-                <motion.div layout className="flex flex-col items-center text-center">
-                  <img 
+                <span className="absolute left-6 top-2 text-7xl leading-none text-primary/10 font-serif" aria-hidden="true">&ldquo;</span>
+                <blockquote className="relative space-y-4 text-[17px] text-primary/80 leading-relaxed">
+                  {toParagraphs(t(`testimonials.items.${item.key}.feedback`)).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-4 border-t border-primary/10 pt-6">
+                  <img
                     src={item.photo}
                     loading="lazy"
                     decoding="async"
                     width="64"
                     height="64"
-                    alt={t(`testimonials.items.${item.key}.name`)}
-                    className="w-16 h-16 rounded-full object-cover shadow-md ring-2 ring-primary/20 mb-4"
+                    alt=""
+                    className="w-16 h-16 rounded-full object-cover shadow-md ring-2 ring-primary/20 shrink-0"
                   />
-                  <h3 className="text-2xl font-semibold text-primary mb-2">
-                    {t(`testimonials.items.${item.key}.name`)}
-                  </h3>
-                  <p className="text-base text-primary/80 italic">
-                    {t(`testimonials.items.${item.key}.company`)}
-                  </p>
-                </motion.div>
-                <AnimatePresence>
-                  {expanded === index && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <motion.div 
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.3, delay: 0.1 }}
-                        className="mt-6 relative lg:max-w-3xl mx-auto bg-gradient-to-br from-[#f8fafc]/50 to-white/30 backdrop-blur-sm rounded-xl p-8"
-                      >
-                        <span className="absolute -left-4 -top-4 text-6xl text-primary/10 font-serif">"</span>
-                        <p className="text-[17px] text-primary/80 leading-relaxed relative z-10">
-                          {t(`testimonials.items.${item.key}.feedback`)}
-                        </p>
-                        <span className="absolute -bottom-8 right-0 text-6xl text-primary/10 font-serif">"</span>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                  <div>
+                    <p className="text-lg font-semibold text-primary">
+                      {t(`testimonials.items.${item.key}.name`)}
+                    </p>
+                    <p className="text-sm text-primary/70">
+                      {t(`testimonials.items.${item.key}.company`)}
+                    </p>
+                  </div>
+                </figcaption>
+              </motion.figure>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Closing call to action */}
+      <section className="w-full bg-gradient-to-br from-[#235d74] to-[#1e2c3a] py-20 text-center text-white">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            {t('home.closing.title', { defaultValue: 'Have a project in mind?' })}
+          </h2>
+          <p className="text-lg text-white/85 mb-8">
+            {t('home.closing.subtitle', { defaultValue: 'Tell Half Half Man what you are building. A free 30-minute call is enough to scope it, spot the risks and agree on next steps.' })}
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              to="/contact#schedule"
+              onClick={() => track('click_cta', { label: 'closing_book_call', destination: '/contact#schedule' })}
+              className="inline-flex items-center rounded-full bg-white px-7 py-3.5 text-base font-semibold text-primary shadow-lg transition-colors duration-300 hover:bg-tertiary"
+            >
+              {t('home.hero.primaryCta', { defaultValue: 'Book a free 30-min call' })}
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => track('click_cta', { label: 'closing_send_message', destination: '/contact' })}
+              className="inline-flex items-center rounded-full border border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-white/10"
+            >
+              {t('home.closing.secondaryCta', { defaultValue: 'Send a message' })}
+            </Link>
           </div>
         </div>
       </section>
