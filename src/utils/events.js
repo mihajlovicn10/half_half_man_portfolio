@@ -1,6 +1,5 @@
 import { hasAnalyticsConsent } from './consent';
-import { initGA } from './analytics';
-import ReactGA from 'react-ga4';
+import { initGA, loadReactGA } from './analytics';
 
 const SESSION_KEY_PREFIX = 'hhm_evt_';
 
@@ -37,16 +36,18 @@ export const track = (eventName, params = {}, options = {}) => {
 
   initGA(); // guarded internally
 
-  // Prefer GA4-style eventName + params
-  try {
-    ReactGA.event(eventName, payload);
-  } catch {
-    // fallback to legacy signature if needed
-    ReactGA.event({
-      category: 'event',
-      action: eventName,
-      label: safeStringify(payload) || String(page || ''),
-    });
-  }
+  loadReactGA().then((ReactGA) => {
+    // Prefer GA4-style eventName + params
+    try {
+      ReactGA.event(eventName, payload);
+    } catch {
+      // fallback to legacy signature if needed
+      ReactGA.event({
+        category: 'event',
+        action: eventName,
+        label: safeStringify(payload) || String(page || ''),
+      });
+    }
+  });
 };
 

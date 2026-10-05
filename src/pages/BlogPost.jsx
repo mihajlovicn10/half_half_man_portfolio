@@ -1,7 +1,7 @@
 import { PortableText } from '@portabletext/react';
 import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { client } from '../utils/sanityClient';
+import { client, sanityImageUrl } from '../utils/sanityClient';
 import { motion } from 'framer-motion';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { useTranslation } from 'react-i18next';
@@ -264,7 +264,9 @@ const BlogPost = () => {
                 >
                   {post.author?.image?.asset?.url && (
                     <img
-                      src={post.author.image.asset.url}
+                      src={sanityImageUrl(post.author.image.asset.url, { width: 48, height: 48, fit: 'crop' })}
+                      width="24"
+                      height="24"
                       alt={post.author.name}
                       className="w-6 h-6 rounded-full object-cover"
                     />
@@ -283,7 +285,8 @@ const BlogPost = () => {
                   transition={{ delay: 0.3 }}
                 >
                   <img
-                    src={post.mainImage.asset.url}
+                    src={sanityImageUrl(post.mainImage.asset.url, { width: 1600 })}
+                    fetchpriority="high"
                     alt={post.title}
                     className="w-full h-48 sm:h-64 md:h-[400px] object-cover rounded-2xl shadow-xl"
                   />
@@ -379,7 +382,9 @@ const BlogPost = () => {
                           transition={{ type: "spring", stiffness: 300 }}
                         >
                           <img
-                            src={value.asset?.url}
+                            src={sanityImageUrl(value.asset?.url, { width: 1200 })}
+                            loading="lazy"
+                            decoding="async"
                             alt={value.alt || ''}
                             className="w-full h-auto rounded-lg shadow-lg"
                           />
