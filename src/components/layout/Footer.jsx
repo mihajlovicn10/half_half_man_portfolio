@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import logo from '../../assets/logo/hhm_logo.png';
 import DOMPurify from 'dompurify';
+import { openConsentSettings } from '../../utils/consent';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -129,6 +130,14 @@ const Footer = () => {
         <div className="border-t border-secondary/20 mt-2 pt-2 px-8">
           <p className="text-muted text-sm text-center pb-2">
             © {currentYear} Half Half Man. {t('footer.copyright')}
+            <span aria-hidden="true"> · </span>
+            <button
+              type="button"
+              onClick={openConsentSettings}
+              className="underline hover:text-tertiary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded"
+            >
+              {t('footer.cookieSettings', { defaultValue: 'Cookie settings' })}
+            </button>
           </p>
         </div>
       </div>

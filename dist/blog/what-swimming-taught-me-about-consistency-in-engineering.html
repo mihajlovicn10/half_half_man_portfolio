@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en" data-rh="lang"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/assets/hhm_logo-DjLuYJux.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Preconnect to Sanity CDN -->
+    <link rel="preconnect" href="https://cdn.sanity.io">
+
+    <!--
+      Title, description, canonical, robots, Open Graph and Twitter tags are
+      set per page by src/components/common/Seo.jsx and baked into the HTML by
+      the prerender step (scripts/postbuild.mjs). Don't add them here, or every
+      page ends up with duplicates.
+    -->
+    <meta name="author" content="Half Half Man">
+    <meta name="theme-color" content="#235d74">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <title>What Swimming Taught Me About Consistency in Engineering | Half Half Man</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script type="module" crossorigin="" src="/assets/index-C5ZfhpqI.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-hr4fmVSr.css">
+  <style type="text/css">/*
+  code is extracted from Calendly's embed stylesheet: https://assets.calendly.com/assets/external/widget.css
+*/
+
+.calendly-inline-widget,
+.calendly-inline-widget *,
+.calendly-badge-widget,
+.calendly-badge-widget *,
+.calendly-overlay,
+.calendly-overlay * {
+    font-size:16px;
+    line-height:1.2em
+}
+
+.calendly-inline-widget iframe,
+.calendly-badge-widget iframe,
+.calendly-overlay iframe {
+    display:inline;
+    width:100%;
+    height:100%
+}
+
+.calendly-popup-content {
+    position:relative
+}
+
+.calendly-popup-content.calendly-mobile {
+    -webkit-overflow-scrolling:touch;
+    overflow-y:auto
+}
+
+.calendly-overlay {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    overflow:hidden;
+    z-index:9999;
+    background-color:#a5a5a5;
+    background-color:rgba(31,31,31,0.4)
+}
+
+.calendly-overlay .calendly-close-overlay {
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0
+}
+
+.calendly-overlay .calendly-popup {
+    box-sizing:border-box;
+    position:absolute;
+    top:50%;
+    left:50%;
+    -webkit-transform:translateY(-50%) translateX(-50%);
+    transform:translateY(-50%) translateX(-50%);
+    width:80%;
+    min-width:900px;
+    max-width:1000px;
+    height:90%;
+    max-height:680px
+}
+
+@media (max-width: 975px) {
+    .calendly-overlay .calendly-popup {
+        position:fixed;
+        top:50px;
+        left:0;
+        right:0;
+        bottom:0;
+        -webkit-transform:none;
+        transform:none;
+        width:100%;
+        height:auto;
+        min-width:0;
+        max-height:none
+    }
+}
+
+.calendly-overlay .calendly-popup .calendly-popup-content {
+    height:100%;
+}
+
+.calendly-overlay .calendly-popup-close {
+    position:absolute;
+    top:25px;
+    right:25px;
+    color:#fff;
+    width:19px;
+    height:19px;
+    cursor:pointer;
+    background:url(https://assets.calendly.com/assets/external/close-icon.svg) no-repeat;
+    background-size:contain
+}
+
+@media (max-width: 975px) {
+    .calendly-overlay .calendly-popup-close {
+        top:15px;
+        right:15px
+    }
+}
+
+.calendly-badge-widget {
+    position:fixed;
+    right:20px;
+    bottom:15px;
+    z-index:9998
+}
+
+.calendly-badge-widget .calendly-badge-content {
+    display:table-cell;
+    width:auto;
+    height:45px;
+    padding:0 30px;
+    border-radius:25px;
+    box-shadow:rgba(0,0,0,0.25) 0 2px 5px;
+    font-family:sans-serif;
+    text-align:center;
+    vertical-align:middle;
+    font-weight:bold;
+    font-size:14px;
+    color:#fff;
+    cursor:pointer
+}
+
+.calendly-badge-widget .calendly-badge-content.calendly-white {
+    color:#666a73
+}
+
+.calendly-badge-widget .calendly-badge-content span {
+    display:block;
+    font-size:12px
+}
+
+.calendly-spinner {
+    position:absolute;
+    top:50%;
+    left:0;
+    right:0;
+    -webkit-transform:translateY(-50%);
+    transform:translateY(-50%);
+    text-align:center;
+    z-index:-1
+}
+
+.calendly-spinner>div {
+    display:inline-block;
+    width:18px;
+    height:18px;
+    background-color:#e1e1e1;
+    border-radius:50%;
+    vertical-align:middle;
+    -webkit-animation:calendly-bouncedelay 1.4s infinite ease-in-out;
+    animation:calendly-bouncedelay 1.4s infinite ease-in-out;
+    -webkit-animation-fill-mode:both;
+    animation-fill-mode:both
+}
+
+.calendly-spinner .calendly-bounce1 {
+    -webkit-animation-delay:-0.32s;
+    animation-delay:-0.32s
+}
+
+.calendly-spinner .calendly-bounce2 {
+    -webkit-animation-delay:-0.16s;
+    animation-delay:-0.16s
+}
+
+@-webkit-keyframes calendly-bouncedelay {
+    0%,80%,100% {
+        -webkit-transform:scale(0);
+        transform:scale(0)
+    } 
+    
+    40%{
+        -webkit-transform:scale(1);
+        transform:scale(1)
+    }
+}
+
+@keyframes calendly-bouncedelay{ 
+    0%,80%,100% {
+        -webkit-transform:scale(0);
+        transform:scale(0)
+    }
+    
+    40% {
+        -webkit-transform:scale(1);
+        transform:scale(1)
+    }
+}</style><link rel="canonical" href="https://half-half-man.com/blog/what-swimming-taught-me-about-consistency-in-engineering" data-rh="true"><meta name="description" content="Read What Swimming Taught Me About Consistency in Engineering on the Half Half Man blog." data-rh="true"><meta name="robots" content="index, follow, max-image-preview:large" data-rh="true"><meta property="og:site_name" content="Half Half Man" data-rh="true"><meta property="og:type" content="article" data-rh="true"><meta property="og:title" content="What Swimming Taught Me About Consistency in Engineering | Half Half Man" data-rh="true"><meta property="og:description" content="Read What Swimming Taught Me About Consistency in Engineering on the Half Half Man blog." data-rh="true"><meta property="og:url" content="https://half-half-man.com/blog/what-swimming-taught-me-about-consistency-in-engineering" data-rh="true"><meta property="og:image" content="https://cdn.sanity.io/images/t3tjtxfl/production/11498424f6546365736410fe455434a8f9a4909d-1600x600.png?w=1200&amp;h=630&amp;fit=crop&amp;auto=format" data-rh="true"><meta property="og:image:alt" content="What Swimming Taught Me About Consistency in Engineering" data-rh="true"><meta property="article:modified_time" content="2026-06-25T07:10:59Z" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true"><meta name="twitter:title" content="What Swimming Taught Me About Consistency in Engineering | Half Half Man" data-rh="true"><meta name="twitter:description" content="Read What Swimming Taught Me About Consistency in Engineering on the Half Half Man blog." data-rh="true"><meta name="twitter:image" content="https://cdn.sanity.io/images/t3tjtxfl/production/11498424f6546365736410fe455434a8f9a4909d-1600x600.png?w=1200&amp;h=630&amp;fit=crop&amp;auto=format" data-rh="true"><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Swimming Taught Me About Consistency in Engineering","description":"Read What Swimming Taught Me About Consistency in Engineering on the Half Half Man blog.","image":"https://cdn.sanity.io/images/t3tjtxfl/production/11498424f6546365736410fe455434a8f9a4909d-1600x600.png?w=1200&h=630&fit=crop&auto=format","mainEntityOfPage":{"@type":"WebPage","@id":"https://half-half-man.com/blog/what-swimming-taught-me-about-consistency-in-engineering"},"author":{"@type":"Person","name":"Nikola Mihajlovic "},"publisher":{"@type":"Organization","name":"Half Half Man","logo":{"@type":"ImageObject","url":"https://half-half-man.com/images/og-image.jpg"}}}</script><script type="application/ld+json" data-rh="true">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://half-half-man.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://half-half-man.com/blog"},{"@type":"ListItem","position":3,"name":"What Swimming Taught Me About Consistency in Engineering","item":"https://half-half-man.com/blog/what-swimming-taught-me-about-consistency-in-engineering"}]}</script></head>
+  <body>
+    <div id="root"><div class="relative min-h-screen"><div class="flex flex-col min-h-screen w-full"><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-tertiary focus:px-4 focus:py-2 focus:text-primary focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary">Skip to content</a><nav class="bg-primary w-full fixed top-0 left-0 z-50 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.15)]" role="navigation" aria-label="Main navigation"><div class="flex justify-between items-center h-20"><a class="flex items-center pl-6 hover:opacity-80 transition-opacity duration-200" aria-label="Home" href="/" data-discover="true"><img class="h-16 md:h-20 w-auto" src="/assets/hhm_logo-DjLuYJux.png" alt="Half Half Man Logo" width="80" height="80" fetchpriority="high"></a><div class="hidden lg:flex items-center pr-4"><div class="flex items-center space-x-1"><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/" data-discover="true">Home<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/" data-discover="true">About<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/" data-discover="true">Services<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/tech-stack" data-discover="true">Tech Stack<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/projects" data-discover="true">Projects<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/blog" data-discover="true">Blog<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><a class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md relative group" href="/contact" data-discover="true">Contact<span class="absolute bottom-0 left-0 w-full h-0.5 bg-tertiary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200" aria-hidden="true"></span></a><div class="relative"><button class="text-muted hover:text-tertiary px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary/10 rounded-md inline-flex items-center" aria-expanded="false" aria-haspopup="true" aria-controls="more-menu">More<svg class="ml-1.5 h-4 w-4 transition-transform duration-200 " fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div><div class="ml-2 pl-2 border-l border-tertiary/20"><div class="relative"><button class="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-tertiary hover:bg-secondary/10 transition-colors duration-200" aria-expanded="false" aria-haspopup="listbox" aria-label="Select language"><span>English</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div></div></div></div><div class="lg:hidden pr-4"><button class="inline-flex items-center justify-center p-2 rounded-md text-muted hover:text-tertiary hover:bg-secondary/10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Toggle menu</span><svg class="h-6 w-6 transition-opacity duration-200 opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg><svg class="absolute h-6 w-6 transition-opacity duration-200 opacity-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div><div id="mobile-menu" class="lg:hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 overflow-hidden" role="menu" aria-labelledby="mobile-menu-button"><div class="bg-primary shadow-lg flex flex-col max-h-screen overflow-y-auto"><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/" data-discover="true">Home</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/" data-discover="true">About</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/" data-discover="true">Services</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/tech-stack" data-discover="true">Tech Stack</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/projects" data-discover="true">Projects</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/blog" data-discover="true">Blog</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/contact" data-discover="true">Contact</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/faq" data-discover="true">FAQ</a><a class="text-muted hover:text-tertiary hover:bg-secondary/10 block px-4 py-2 text-base font-medium transition-colors duration-200" role="menuitem" href="/privacy-policy" data-discover="true">Privacy Policy</a><div class="w-full flex justify-center items-center border-t border-tertiary/20 mt-2 pt-4 pb-4 bg-primary"><div class="relative"><button class="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-tertiary hover:bg-secondary/10 transition-colors duration-200" aria-expanded="false" aria-haspopup="listbox" aria-label="Select language"><span>English</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div></div></div></div></nav><main id="main-content" class="flex-1 w-full" tabindex="-1"><div class="min-h-screen w-screen -ml-[calc((100vw-100%)/2)] -mr-[calc((100vw-100%)/2)] -mt-20 bg-gradient-to-b from-white to-[#e2f0fa]"><article class="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-32 pb-24"><div style="opacity: 1; transform: none;"><div class="flex justify-center mt-6 mb-8"><a class="inline-flex items-center text-primary hover:text-primary-dark transition-colors duration-300" href="/blog" data-discover="true"><span class="mr-2">←</span>Back to Blog</a></div><header class="mb-12 text-center"><h1 class="text-4xl font-bold text-primary mb-4 text-center" style="opacity: 1; transform: none;">What Swimming Taught Me About Consistency in Engineering</h1><div class="flex items-center justify-center gap-2 mb-6" style="opacity: 1;"><img src="https://cdn.sanity.io/images/t3tjtxfl/production/73b49bacb219c66266a771b05d3783f37c6dd95a-800x533.jpg" alt="Nikola Mihajlovic " class="w-6 h-6 rounded-full object-cover"><span class="text-primary/80">By Nikola Mihajlovic </span></div><div class="mb-8 mt-12" style="opacity: 1; transform: none;"><img src="https://cdn.sanity.io/images/t3tjtxfl/production/11498424f6546365736410fe455434a8f9a4909d-1600x600.png" alt="What Swimming Taught Me About Consistency in Engineering" class="w-full h-48 sm:h-64 md:h-[400px] object-cover rounded-2xl shadow-xl"></div></header><div class="prose prose-lg max-w-none text-left leading-relaxed text-[17px]" style="opacity: 1;"><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">Two Worlds, One Process</h2><p class="mb-5 text-gray-700 text-left">The world treats sport and engineering as separate things — different people, different skills, nothing in common. One belongs to the pool, the gym, the stopwatch. The other belongs to the screen, the architecture diagram, the deadline.</p><p class="mb-5 text-gray-700 text-left">Most people have no idea how connected they actually are.</p><p class="mb-5 text-gray-700 text-left">Put the software development life cycle next to a championship preparation cycle and look at them honestly. Planning, coding, debugging, testing, deployment. Training, nutrition, focus, gym, sleep. Different vocabulary, same process: a structured sequence of work, executed in cycles, aimed at a result you cannot fake.</p><p class="mb-5 text-gray-700 text-left">This is not a metaphor I read somewhere. I have lived inside both systems for most of my life.</p><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">A Way of Life, Not a Hobby</h2><p class="mb-5 text-gray-700 text-left">In some way, swimming has defined my life — from the childhood days when I learned the basic techniques to national and international Masters competitions today.</p><p class="mb-5 text-gray-700 text-left">Some might notice a gap in that timeline, between the years of recreational swimming and the return to competition as a Masters athlete. The reason is simple: I had already chosen software development as my profession, and building that career took priority. But swimming never became just a hobby — not an hour-long escape from everyday life.</p><p class="mb-5 text-gray-700 text-left">It is a way of life. It stayed, even when competition didn't.</p><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">The Realization</h2><p class="mb-5 text-gray-700 text-left">The moment I understood what swimming really was for me came during the recovery period after Covid-19.</p><p class="mb-5 text-gray-700 text-left">This is not a story about numbers — records, times on the 50m or 100m, medals. Those matter on race day, and then they stop mattering. The real measure was something else: the ability to win against yourself. To rebuild what was lost, stroke by stroke, session by session, with no guarantee and no shortcut.</p><p class="mb-5 text-gray-700 text-left">As time passed and life brought its challenges — and it always does — swimming was the factor that kept me in line. Not motivation. Structure. The habit of showing up, doing the work, and trusting the process carried me through situations that had nothing to do with water, and let me come out of each one as a winner.</p><p class="mb-5 text-gray-700 text-left">That is when it stopped being sport and became a system.</p><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">The Same System, Different Water</h2><p class="mb-5 text-gray-700 text-left">So what does any of this have to do with software engineering?</p><p class="mb-5 text-gray-700 text-left">Look at the two side by side and the mapping is almost one-to-one. An everyday training session in the pool is a working day at the office: unglamorous, repetitive, and the only thing that actually builds capability. Showcasing a finished project to a client or stakeholder is a race — months of preparation compressed into a short window where everything either holds or it doesn't. And a job well done, a client who trusts you and comes back? That is worth exactly what a gold medal is worth at a tournament.</p><p class="mb-5 text-gray-700 text-left">In both systems, the result is public, but the work is private. Nobody sees the 6 a.m. sessions — they see the race. Nobody sees the refactoring, the testing, the architectural decisions — they see the product.</p><p class="mb-5 text-gray-700 text-left">The result is just the visible end of an invisible process.</p><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">What Actually Transfers</h2><p class="mb-5 text-gray-700 text-left">The comparison between the two systems is interesting. But there is something more important underneath it.</p><p class="mb-5 text-gray-700 text-left">What transfers from swimming to engineering is not technique or talent. It is the operating system underneath the work:</p><p class="mb-5 text-gray-700 text-left"><strong class="font-bold">Discipline.</strong> Getting up early in the morning and training when it is cold and raining outside — when nobody would blame you for skipping. The same discipline writes tests when the deadline is tight, and documents the code nobody will praise you for.</p><p class="mb-5 text-gray-700 text-left"><strong class="font-bold">Dedication.</strong> Staying consistent on the long road to better shape, knowing that one heroic week means nothing and twenty ordinary ones mean everything. Careers in engineering are built exactly the same way.</p><p class="mb-5 text-gray-700 text-left"><strong class="font-bold">Focus.</strong> A race lasts under a minute; the preparation lasts months. Learning to hold attention on a distant goal through unremarkable daily work is a skill — and it is the rarest one in both pools and engineering teams.</p><p class="mb-5 text-gray-700 text-left">None of this requires being an athlete. But it explains why the engineers who last are not the most gifted ones. They are the ones who, somewhere, learned to keep showing up.</p><h2 class="text-2xl font-bold text-primary mt-10 mb-4 text-left">Closing</h2><p class="mb-5 text-gray-700 text-left">Sport and engineering are not separate worlds. They are the same discipline wearing different clothes.</p><p class="mb-5 text-gray-700 text-left">The pool taught me that you cannot negotiate with the water — it gives back exactly what you put in, accumulated over years, never in a single day. Software is no different. The codebase, the career, the client's trust: all of it compounds the same way.</p><p class="mb-5 text-gray-700 text-left">Train consistently. Build consistently.</p><p class="mb-5 text-gray-700 text-left">The process is one.</p></div><div class="flex items-center gap-4 mt-16 border-t border-primary/10 pt-8"><span class="text-primary/60">Share:</span><div class="flex items-center gap-3"><button class="text-primary hover:text-[#1877F2] transition-colors duration-300" aria-label="Share on Facebook"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4z"></path></svg></button><button class="text-primary hover:text-black transition-colors duration-300" aria-label="Share on X (Twitter)"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></button><button class="text-primary hover:text-[#0A66C2] transition-colors duration-300" aria-label="Share on LinkedIn"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></button><button class="text-primary hover:text-gray-700 transition-colors duration-300" aria-label="Copy link"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button></div></div></div></article></div></main><footer class="bg-primary w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] mt-auto" role="contentinfo"><div class="container mx-auto"><div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-8 py-6"><div class="space-y-2"><a class="block" aria-label="Home" href="/" data-discover="true"><div class="flex flex-col items-center text-center space-y-2"><img class="w-32 h-32 object-cover rounded-full" src="/assets/hhm_logo-DjLuYJux.png" alt="Half Half Man Logo" loading="lazy" width="128" height="128" decoding="async"><span class="text-tertiary font-serif text-2xl font-bold">Half Half Man</span><span class="text-muted text-base italic">Synthesis of Code and Water</span></div></a></div><div class="text-center"><h3 class="text-tertiary font-medium mb-2">Navigation</h3><ul class="space-y-1 flex flex-col items-center"><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Home" href="/" data-discover="true">Home</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Tech Stack" href="/tech-stack" data-discover="true">Tech Stack</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Projects" href="/projects" data-discover="true">Projects</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Blog" href="/blog" data-discover="true">Blog</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Contact" href="/contact" data-discover="true">Contact</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="FAQ" href="/faq" data-discover="true">FAQ</a></li><li><a class="text-muted hover:text-tertiary text-sm transition-colors duration-200 inline-flex justify-center" aria-label="Privacy Policy" href="/privacy-policy" data-discover="true">Privacy Policy</a></li></ul></div><div><h3 class="text-tertiary font-medium mb-2 text-center">Connect</h3><div class="flex justify-center space-x-4"><a href="https://www.facebook.com/profile.php?id=61591582768040" target="_blank" rel="noopener noreferrer nofollow" class="text-muted hover:text-tertiary transition-all duration-200 hover:scale-110" aria-label="Visit Facebook profile"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a><a href="https://www.instagram.com/half_half_man/" target="_blank" rel="noopener noreferrer nofollow" class="text-muted hover:text-tertiary transition-all duration-200 hover:scale-110" aria-label="Visit Instagram profile"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a><a href="https://www.linkedin.com/company/half-half-man/about/?viewAsMember=true" target="_blank" rel="noopener noreferrer nofollow" class="text-muted hover:text-tertiary transition-all duration-200 hover:scale-110" aria-label="Visit LinkedIn profile"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a><a href="https://github.com/mihajlovicn10" target="_blank" rel="noopener noreferrer nofollow" class="text-muted hover:text-tertiary transition-all duration-200 hover:scale-110" aria-label="Visit GitHub profile"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg></a></div></div></div><div class="border-t border-secondary/20 mt-2 pt-2 px-8"><p class="text-muted text-sm text-center pb-2">© 2026 Half Half Man. All rights reserved.<span aria-hidden="true"> · </span><button type="button" class="underline hover:text-tertiary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded">Cookie settings</button></p></div></div></footer></div></div></div>
+  
+
+</body></html>

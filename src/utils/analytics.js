@@ -36,6 +36,13 @@ const grantAnalyticsStorage = () => {
   });
 };
 
+// Visitor withdrew consent (via "Cookie settings"): stop GA4 storage for the
+// rest of the session. trackPageView/trackEvent already stop sending hits.
+export const revokeAnalyticsConsent = () => {
+  if (!initGtagConsentDefaults._done) return;
+  window.gtag('consent', 'update', { analytics_storage: 'denied' });
+};
+
 // Initialize GA4 with your measurement ID
 export const initGA = () => {
   if (!hasAnalyticsConsent()) return;

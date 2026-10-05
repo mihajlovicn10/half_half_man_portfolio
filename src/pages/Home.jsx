@@ -10,8 +10,7 @@ import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import profileImg from '../assets/images/about/profile_img.jpg';
-import { useSEO } from '../hooks/useSEO';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
 import { buildOrganization, buildService } from '../utils/structuredData';
 import { useSectionView } from '../hooks/useSectionView';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -21,15 +20,6 @@ import PageShell from '../components/layout/PageShell';
 const Home = () => {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
-  
-  // SEO meta tags for Home page
-  useSEO({
-    title: 'Half Half Man | Freelance Programmer & Developer - Web Development & Security',
-    description: 'Professional freelance programmer and developer specializing in web development, React, and cybersecurity. Expert developer services and portfolio. Half Half Man - your trusted developer partner.',
-    keywords: 'Half Half Man, freelance programmer, developer, web development, React developer, cybersecurity, freelance developer, programmer, coding, software development, web developer, frontend developer, backend developer, security consultant',
-    image: 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website'
-  });
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [expanded, setExpanded] = useState(null);
@@ -182,14 +172,11 @@ const Home = () => {
 
   return (
     <PageShell variant="home">
-      <Helmet>
-        <title>Half Half Man | Freelance Programmer & Developer - Web Development & Security</title>
-        <meta
-          name="description"
-          content="Professional freelance programmer and developer specializing in web development, React, and cybersecurity. Expert developer services and portfolio. Half Half Man - your trusted developer partner."
-        />
-        <script type="application/ld+json">
-          {JSON.stringify([
+      <Seo
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
+        path="/"
+        jsonLd={[
             buildOrganization({
               name: 'Half Half Man',
               url: 'https://half-half-man.com/',
@@ -211,9 +198,8 @@ const Home = () => {
               description: 'Security audits, consulting, and secure-by-default implementation.',
               url: 'https://half-half-man.com/#services',
             }),
-          ])}
-        </script>
-      </Helmet>
+        ]}
+      />
       <motion.div 
         ref={heroRef}
         style={{ 

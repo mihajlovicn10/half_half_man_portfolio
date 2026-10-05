@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
+import Seo from '../components/common/Seo';
+import { motion } from 'framer-motion';
+import Collapsible from '../components/common/Collapsible';
 import { useTranslation } from 'react-i18next';
 import PageShell from '../components/layout/PageShell';
 
@@ -14,10 +15,7 @@ const Faq = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{t('faq.meta.title')}</title>
-        <meta name="description" content={t('faq.meta.description')} />
-      </Helmet>
+      <Seo title={t('seo.faq.title')} description={t('seo.faq.description')} path="/faq" />
       <PageShell>
         <div className="max-w-4xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
           <motion.h1 
@@ -50,10 +48,10 @@ const Faq = () => {
               >
                 <motion.button
                   onClick={() => toggleQuestion(index)}
-                  className="w-full px-8 py-6 text-left flex justify-between items-center bg-[#ffffff] transition-all duration-300 focus:outline-none"
+                  className="w-full px-8 py-6 text-left flex justify-between items-center bg-[#ffffff] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
                   whileHover={{ scale: 1.01 }}
                   transition={{ type: "spring", stiffness: 400 }}
-                  style={{ borderBottom: 'none', outline: 'none' }}
+                  style={{ borderBottom: 'none' }}
                   aria-expanded={openIndex === index}
                   aria-controls={`faq-answer-${item.id || index}`}
                   id={`faq-question-${item.id || index}`}
@@ -83,49 +81,19 @@ const Faq = () => {
                   </motion.div>
                 </motion.button>
                 
-                <AnimatePresence mode="wait">
-                  {openIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ 
-                        height: "auto", 
-                        opacity: 1,
-                        transition: {
-                          height: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.25, ease: "linear" }
-                        }
-                      }}
-                      exit={{ 
-                        height: 0, 
-                        opacity: 0,
-                        transition: {
-                          height: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.15, ease: "linear" }
-                        }
-                      }}
-                      className="overflow-hidden"
-                      style={{ borderTop: 'none' }}
-                      id={`faq-answer-${item.id || index}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${item.id || index}`}
-                    >
-                      <motion.div 
-                        className="px-8 pb-6"
-                        initial={{ y: -10, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -10, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        style={{ borderTop: 'none' }}
-                      >
-                        <div className="p-6" style={{ borderTop: 'none' }}>
-                          <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <Collapsible
+                  isOpen={openIndex === index}
+                  id={`faq-answer-${item.id || index}`}
+                  labelledBy={`faq-question-${item.id || index}`}
+                >
+                  <div className="px-8 pb-6">
+                    <div className="p-6">
+                      <p className="text-[17px] font-['Poppins'] text-primary/80 leading-relaxed">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                </Collapsible>
               </motion.div>
             ))}
           </motion.div>

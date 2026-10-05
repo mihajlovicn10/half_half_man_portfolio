@@ -1,11 +1,11 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { FaGithub, FaApple, FaGooglePlay } from 'react-icons/fa';
-import { useSEO } from '../hooks/useSEO';
-import { generateCanonicalUrl } from '../utils/seo';
+import Seo from '../components/common/Seo';
+import { toAbsoluteUrl } from '../utils/seo';
+import NotFound from './NotFound';
 import { buildCreativeWork, buildBreadcrumbList } from '../utils/structuredData';
 import { track } from '../utils/events';
 import PageShell from '../components/layout/PageShell';
@@ -41,14 +41,8 @@ import { getProjectSortOrder } from '../data/projectSortOrder';
 const ProjectDetail = () => {
   const { t } = useTranslation();
   const { slug } = useParams();
-  const [project, setProject] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
-  const [absoluteOgImage, setAbsoluteOgImage] = useState(null);
   const hasTrackedViewRef = useRef(false);
-
-  const canonicalUrl = typeof window !== 'undefined'
-    ? generateCanonicalUrl(window.location.pathname)
-    : 'https://half-half-man.com/projects';
 
   const projectsData = {
     'minivod': {
@@ -303,12 +297,7 @@ const ProjectDetail = () => {
   };
 
 
-  useEffect(() => {
-    const projectData = projectsData[slug];
-    if (projectData) {
-      setProject(projectData);
-    }
-  }, [slug]);
+  const project = projectsData[slug] ?? null;
 
   useEffect(() => {
     if (!slug || !project) return;
@@ -316,26 +305,6 @@ const ProjectDetail = () => {
     hasTrackedViewRef.current = true;
     track('project_detail_view', { slug });
   }, [slug, project]);
-
-  useEffect(() => {
-    if (!project?.images?.[0]) {
-      setAbsoluteOgImage(null);
-      return;
-    }
-    try {
-      const abs = new URL(project.images[0], window.location.origin).toString();
-      setAbsoluteOgImage(abs);
-    } catch {
-      setAbsoluteOgImage(null);
-    }
-  }, [project]);
-
-  useSEO({
-    title: project ? `${project.title} | ${t('projects.meta.title')}` : `Project | ${t('projects.meta.title')}`,
-    description: project?.description,
-    image: absoluteOgImage || 'https://half-half-man.com/images/og-image.jpg',
-    type: 'website',
-  });
 
   const handleImageClick = (index) => {
     setSelectedImageIndex(index);
@@ -377,18 +346,7 @@ const ProjectDetail = () => {
   }, [handleKeyDown]);
 
   if (!project) {
-    return (
-      <PageShell>
-        <div className="max-w-6xl mx-auto px-4 pt-24">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-primary">{t('projects.projectNotFound')}</h2>
-            <Link to="/projects" className="text-primary hover:text-primary-dark underline mt-4 inline-block">
-              {t('projects.backToProjects')}
-            </Link>
-          </div>
-        </div>
-      </PageShell>
-    );
+    return <NotFound />;
   }
 
   const allProjectsList = Object.entries(projectsData)
@@ -423,29 +381,31 @@ const ProjectDetail = () => {
     .slice(0, 3);
 
   const cs = project.caseStudy || {};
+  const ogImage = toAbsoluteUrl(project.images?.[0]);
 
   return (
     <PageShell>
-      <Helmet>
-        <title>{`${project.title} | ${t('projects.meta.title')}`}</title>
-        <meta name="description" content={project.description} />
-        <script type="application/ld+json">
-          {JSON.stringify([
-            buildCreativeWork({
-              name: project.title,
-              description: project.description,
-              imageUrl: absoluteOgImage || 'https://half-half-man.com/images/og-image.jpg',
-              url: canonicalUrl,
-              authorName: 'Half Half Man',
-            }),
-            buildBreadcrumbList([
-              { name: 'Home', url: '/' },
-              { name: 'Projects', url: '/projects' },
-              { name: project.title, url: `/projects/${slug}` },
-            ]),
-          ])}
-        </script>
-      </Helmet>
+      <Seo
+        title={t('seo.projectDetail.title', { title: project.title })}
+        description={project.description}
+        path={`/projects/${slug}`}
+        image={ogImage}
+        imageAlt={project.title}
+        jsonLd={[
+          buildCreativeWork({
+            name: project.title,
+            description: project.description,
+            imageUrl: ogImage,
+            url: `/projects/${slug}`,
+            authorName: 'Half Half Man',
+          }),
+          buildBreadcrumbList([
+            { name: 'Home', url: '/' },
+            { name: 'Projects', url: '/projects' },
+            { name: project.title, url: `/projects/${slug}` },
+          ]),
+        ]}
+      />
       <div className="max-w-6xl mx-auto px-4 pt-28 sm:pt-36 lg:pt-48 pb-12">
         {/* Navigation */}
         <motion.div
