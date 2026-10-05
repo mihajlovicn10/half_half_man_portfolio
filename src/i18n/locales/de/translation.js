@@ -337,7 +337,11 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
       "Jede Lösung basiert auf fundierter Erfahrung und technischer Klarheit.",
       "Mein Fokus liegt auf Sicherheit, Skalierbarkeit und langfristiger Wartbarkeit.",
       "Wenn du jemanden suchst, der nicht nur umsetzt, sondern mitdenkt – bin ich für dich da."
-    ]
+    ],
+    mentorship: {
+      title: "Mentoring & Coaching",
+      description: "Einzel- und Gruppenmentoring für alle, die in IT, Programmierung oder Cybersicherheit einsteigen wollen, und für Profis, die sich in eine bestimmte Technologie vertiefen möchten.",
+    }
   },
   projects: {
     title: 'Beweise, in Produktion',
@@ -852,6 +856,11 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
       subtitle: "Erzählen Sie Half Half Man, was Sie bauen. Ein kostenloses 30-minütiges Gespräch reicht, um den Umfang zu klären, Risiken zu erkennen und die nächsten Schritte festzulegen.",
       secondaryCta: "Nachricht senden",
     },
+    mentorship: {
+      title: "Sie wollen in die IT einsteigen oder Ihre Skills ausbauen?",
+      text: "Einzel- und Gruppenmentoring in Programmierung, Web- und Mobile-Entwicklung und Cybersicherheit, für Einsteiger, Quereinsteiger und Profis.",
+      cta: "Mentoring & Coaching entdecken",
+    },
   },
   cookies: {
     title: "Cookies & Datenschutz",
@@ -929,6 +938,280 @@ Ich schätze seine Hingabe, Reaktionsfähigkeit und technische Kompetenz sehr un
     notFound: {
       title: "Seite nicht gefunden",
       description: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    },
+  },
+  servicePages: {
+    common: {
+      allServices: "← Alle Leistungen",
+      learnMore: "Mehr erfahren",
+      whatYouGet: "Was Sie bekommen",
+      goodFitFor: "Passend für",
+      howItWorks: "So läuft es ab",
+      relatedWork: "Passende Projekte",
+      faqTitle: "Fragen",
+      process: [
+        {
+          title: "Kostenloses Erstgespräch",
+          text: "Ein 30-minütiges Gespräch, um Ziele, Rahmenbedingungen und Zeitplan zu verstehen.",
+        },
+        {
+          title: "Umfang & Plan",
+          text: "Ein klarer schriftlicher Umfang mit Meilensteinen, Risiken und Schätzung, bevor die Arbeit beginnt.",
+        },
+        {
+          title: "Entwicklung & Abstimmung",
+          text: "Arbeit in kurzen Iterationen mit regelmäßigen Updates, damit Sie den Fortschritt sehen und früh gegensteuern können.",
+        },
+        {
+          title: "Launch & Support",
+          text: "Ein sorgfältiger Release, eine nachvollziehbare Übergabe und Unterstützung nach dem Launch.",
+        },
+      ],
+      topics: "Themen",
+    },
+    webDev: {
+      intro: "Websites, Web-Apps und mobile Apps, die schnell, sicher und leicht erweiterbar sind: von einer fokussierten Unternehmensseite bis zum kompletten plattformübergreifenden Produkt.",
+      deliverables: [
+        "Eine responsive Website oder Web-App mit React und Django- oder Node-Backend",
+        "iOS- und Android-Apps aus einer React-Native-Codebasis, bereit für die Stores",
+        "Sicher umgesetzte Anmeldung, Zahlungen und Abos (Stripe, In-App-Käufe)",
+        "SEO, Barrierefreiheit und Performance ab dem ersten Release",
+      ],
+      goodFor: [
+        "Gründer, die eine Idee oder einen Prototyp in ein echtes Produkt verwandeln",
+        "Kleine Unternehmen, die eine professionelle, schnelle Website brauchen",
+        "Teams, die zusätzliche Entwicklungskapazität für ein neues Feature oder eine App brauchen",
+      ],
+      faq: [
+        {
+          question: "Wie lange dauert ein typisches Projekt?",
+          answer: "Eine fokussierte Website dauert meist einige Wochen. Eine typische Webanwendung braucht je nach Umfang 2–3 Monate von der Idee bis zum Launch.",
+        },
+        {
+          question: "Können Sie mit einer bestehenden Codebasis arbeiten?",
+          answer: "Ja. Wir beginnen mit einer kurzen Prüfung von Code und Architektur und legen dann fest, was bleibt, verbessert oder neu gebaut wird.",
+        },
+        {
+          question: "Entwickeln Sie Web und Mobile?",
+          answer: "Ja. Web-Apps entstehen mit React, mobile Apps mit React Native, mit demselben Backend und oft einem Großteil gemeinsamer Logik.",
+        },
+      ],
+    },
+    security: {
+      intro: "Penetrationstests, Sicherheitsprüfungen und Härtung, die Lücken finden, bevor Angreifer es tun, mit klaren Maßnahmen, die Ihr Team umsetzen kann.",
+      deliverables: [
+        "Penetrationstests von Webanwendungen auf Basis der OWASP Top 10",
+        "Sicherheitsprüfung von Code, Authentifizierung und Infrastruktur-Konfiguration",
+        "Ein priorisierter Bericht mit klaren, praktischen Maßnahmen",
+        "Unterstützung bei der Umsetzung und erneuter Test danach",
+      ],
+      goodFor: [
+        "Produkte kurz vor dem Launch oder mit sensiblen Daten",
+        "Teams, die sich auf einen Sicherheitsfragebogen oder ein Audit eines Kunden vorbereiten",
+        "Unternehmen, die nach einem Vorfall wissen wollen, wo sie stehen",
+      ],
+      faq: [
+        {
+          question: "Was umfasst eine Sicherheitsprüfung?",
+          answer: "Tests von Authentifizierung, Zugriffskontrolle, Eingabeverarbeitung, Sitzungen und Konfiguration nach den OWASP-Richtlinien sowie eine Prüfung, wie Secrets und Daten behandelt werden.",
+        },
+        {
+          question: "Beeinträchtigen die Tests meine Live-Website?",
+          answer: "Tests werden vorab abgestimmt und so eingegrenzt, dass es keine Ausfälle gibt. Wenn möglich laufen sie gegen eine Staging-Umgebung.",
+        },
+        {
+          question: "Melden Sie nur Probleme oder beheben Sie sie auch?",
+          answer: "Beides. Sie erhalten einen priorisierten Bericht, und wir können die Maßnahmen umsetzen oder mit Ihrem Team zusammenarbeiten.",
+        },
+      ],
+    },
+    tools: {
+      intro: "Maßgeschneiderte Tools und Automatisierung, die wiederkehrende Arbeit abnehmen, Ihre Systeme verbinden und Ihrem Team Zeit zurückgeben.",
+      deliverables: [
+        "Interne Tools und Dashboards, zugeschnitten auf die Arbeitsweise Ihres Teams",
+        "Skripte und Integrationen, die Ihre bestehenden Dienste verbinden",
+        "Automatisierte Abläufe für Reports, Datenverarbeitung und Deployments",
+        "Dokumentation, damit Ihr Team die Tools betreiben und anpassen kann",
+      ],
+      goodFor: [
+        "Teams, die jede Woche Stunden mit manuellen, wiederkehrenden Aufgaben verlieren",
+        "Unternehmen, deren Tools nicht miteinander sprechen",
+        "Produkte, die eine zuverlässige Build- und Release-Pipeline brauchen",
+      ],
+      faq: [
+        {
+          question: "Was lässt sich automatisieren?",
+          answer: "Die meiste wiederkehrende Arbeit mit klaren Regeln: Daten zwischen Systemen übertragen, Reports erstellen, Dateien verarbeiten, Benachrichtigungen und Deployments.",
+        },
+        {
+          question: "Muss ich meine aktuellen Tools ersetzen?",
+          answer: "Meist nicht. Automatisierung funktioniert am besten auf den Tools, die Sie schon nutzen, verbunden über deren APIs.",
+        },
+        {
+          question: "Wer betreut die Tools danach?",
+          answer: "Sie erhalten dokumentierten, lesbaren Code, den Sie selbst pflegen können, oder wir übernehmen das im Rahmen eines Wartungsplans.",
+        },
+      ],
+    },
+    maintenance: {
+      intro: "Laufende Updates, Monitoring und Fehlerbehebung, die Ihre Website oder App stabil, sicher und aktuell halten, sodass Probleme auffallen, bevor Ihre Nutzer sie bemerken.",
+      deliverables: [
+        "Regelmäßige Updates von Abhängigkeiten, Frameworks und Sicherheit",
+        "Verfügbarkeits- und Fehler-Monitoring mit schneller Reaktion",
+        "Backups und ein getesteter Wiederherstellungsplan",
+        "Kleine Verbesserungen und Korrekturen, wenn sich Ihre Anforderungen ändern",
+      ],
+      goodFor: [
+        "Unternehmen, die täglich auf ihre Website oder App angewiesen sind",
+        "Produkte, deren ursprünglicher Entwickler nicht mehr verfügbar ist",
+        "Teams, die sich auf neue Features statt auf Pflege konzentrieren wollen",
+      ],
+      faq: [
+        {
+          question: "Was umfasst ein Wartungsplan?",
+          answer: "Regelmäßige Updates und Sicherheitspatches, Monitoring, Backups, technischen Support und ein festes Zeitkontingent für kleine Verbesserungen.",
+        },
+        {
+          question: "Können Sie ein Projekt betreuen, das Sie nicht gebaut haben?",
+          answer: "Ja. Wir beginnen mit einer Prüfung, um das Projekt und seine Risiken zu verstehen, und übernehmen dann Updates und Support.",
+        },
+        {
+          question: "Wie schnell reagieren Sie bei Problemen?",
+          answer: "Reaktionszeiten werden im Plan festgelegt. Als Richtwert antworten wir an Werktagen innerhalb von 24 Stunden, bei kritischen Problemen schneller.",
+        },
+      ],
+    },
+    performance: {
+      intro: "Audits und gezielte Optimierungen, die Ihre Website oder App schneller laden und flüssiger wirken lassen, für bessere Rankings und mehr Conversions.",
+      deliverables: [
+        "Ein Performance-Audit mit Core Web Vitals und echten Nutzerdaten",
+        "Schnellere Ladezeiten durch Optimierung von Bildern, Code und Caching",
+        "Optimierung von Backend und Datenbankabfragen, wo es sich lohnt",
+        "Vorher-nachher-Messungen, damit Sie die Wirkung sehen",
+      ],
+      goodFor: [
+        "Websites mit langsamen Seiten oder schlechten Core-Web-Vitals-Werten",
+        "Shops und Landingpages, bei denen Geschwindigkeit den Umsatz beeinflusst",
+        "Apps, die mit dem Wachstum langsamer geworden sind",
+      ],
+      faq: [
+        {
+          question: "Warum ist die Ladegeschwindigkeit wichtig?",
+          answer: "Schnelle Seiten halten Besucher, konvertieren besser und ranken besser: Google nutzt die Core Web Vitals als Rankingsignal.",
+        },
+        {
+          question: "Wie messen Sie die Verbesserung?",
+          answer: "Wir messen vorher und nachher mit Labortools und echten Nutzerdaten und fassen die Ergebnisse in einem kurzen Bericht zusammen.",
+        },
+        {
+          question: "Muss meine Website neu gebaut werden?",
+          answer: "Selten. Die meisten Verbesserungen entstehen durch gezielte Änderungen an Bildern, Code-Laden, Caching und langsamen Abfragen.",
+        },
+      ],
+    },
+    consulting: {
+      intro: "Klare, unabhängige Beratung zu Architektur, Technologie und Sicherheit, damit wichtige Entscheidungen früh fallen, solange Änderungen noch günstig sind.",
+      deliverables: [
+        "Architektur- und Technologieentscheidungen für ein neues Produkt",
+        "Prüfung eines bestehenden Systems mit priorisiertem Plan",
+        "Beratung zu Sicherheit und Skalierbarkeit vor dem Launch",
+        "Eine zweite Meinung zu Angeboten, Schätzungen und Dienstleistern",
+      ],
+      goodFor: [
+        "Nicht-technische Gründer, die einen vertrauenswürdigen Technikpartner brauchen",
+        "Teams vor einer großen Entscheidung: neu schreiben, migrieren oder skalieren",
+        "Unternehmen, die ein Agenturangebot oder einen Kostenvoranschlag prüfen",
+      ],
+      faq: [
+        {
+          question: "Wie läuft eine Beratung ab?",
+          answer: "Meist mit einem Gespräch und einer Analyse Ihrer Situation, gefolgt von einer schriftlichen Empfehlung und bei Bedarf weiteren Terminen.",
+        },
+        {
+          question: "Können Sie bei der Wahl des Tech-Stacks helfen?",
+          answer: "Ja. Wir empfehlen einen Stack passend zu Ihren Zielen, Ihrem Team, Budget und Zeitplan, nicht nach Trends.",
+        },
+        {
+          question: "Kann die Beratung in die Entwicklung übergehen?",
+          answer: "Ja. Viele Projekte beginnen mit Beratung und gehen in die Entwicklung über, aber Sie können den Plan auch mit jedem anderen Team umsetzen.",
+        },
+      ],
+      seeAlso: "Möchten Sie Ihr Team in einer neuen Technologie oder in sicherer Programmierung schulen?",
+    },
+    mentorship: {
+      intro: "Persönliches Mentoring, einzeln oder in kleinen Gruppen, für Einsteiger in IT, Programmierung oder Cybersicherheit und für Profis, die eine bestimmte Technologie beherrschen wollen.",
+      deliverables: [
+        "Einzel- oder Gruppensitzungen von 60–90 Minuten, online oder vor Ort",
+        "Ein persönlicher Lernplan, kurz- oder langfristig, abgestimmt auf Ihre Ziele",
+        "Praktische Übungen und echte Projekte statt nur Theorie",
+        "Ehrliches Feedback zu Ihrem Code, Ihren Projekten und Ihren nächsten Karriereschritten",
+      ],
+      goodFor: [
+        "Einsteiger, die ihre ersten Schritte in IT und Programmierung machen",
+        "Quereinsteiger auf dem Weg in die Softwareentwicklung oder Cybersicherheit",
+        "Profis, die sich in eine bestimmte Technologie vertiefen wollen",
+        "Technikbegeisterte, die strukturierte, persönliche Begleitung suchen",
+      ],
+      topics: [
+        {
+          title: "IT-Grundlagen",
+          text: "Wie Computer, Netzwerke, das Internet und Betriebssysteme funktionieren, und die Werkzeuge, die jeder IT-Profi nutzt.",
+        },
+        {
+          title: "Grundlagen von Programmierung & Softwareentwicklung",
+          text: "Problemlösung, sauberer Code, Versionsverwaltung mit Git, Tests und wie echte Software entsteht.",
+        },
+        {
+          title: "Programmiersprachen",
+          text: "Eine neue Sprache lernen oder eine bekannte vertiefen, von den ersten Schritten bis zu sauberem, professionellem Code.",
+        },
+        {
+          title: "Web- & Mobile-Frameworks",
+          text: "Moderne Frameworks wie React, React Native und Django, gelernt an echten Projekten.",
+        },
+        {
+          title: "Cybersicherheit",
+          text: "Sicherheitsgrundlagen, häufige Schwachstellen, sichere Programmierung und eine Einführung in Penetrationstests.",
+        },
+      ],
+      process: [
+        {
+          title: "Kostenloses Erstgespräch",
+          text: "Ein 30-minütiges Gespräch über Ihren Hintergrund, Ihre Ziele und das passende Format.",
+        },
+        {
+          title: "Ihr Lernplan",
+          text: "Ein kurz- oder langfristiger Plan, ausgehend davon, wo Sie stehen und wohin Sie wollen.",
+        },
+        {
+          title: "Sitzungen",
+          text: "Regelmäßige Sitzungen von 60–90 Minuten, einzeln oder in der Gruppe, online oder vor Ort.",
+        },
+        {
+          title: "Übung & Feedback",
+          text: "Übungen und Projekte zwischen den Sitzungen, mit Feedback und Anpassungen im Laufe Ihres Fortschritts.",
+        },
+      ],
+      faq: [
+        {
+          question: "Brauche ich Vorkenntnisse?",
+          answer: "Nein. Das Mentoring richtet sich nach Ihrem Ausgangspunkt, vom absoluten Einsteiger bis zum erfahrenen Profi.",
+        },
+        {
+          question: "Finden die Sitzungen online oder vor Ort statt?",
+          answer: "Beides ist möglich. Meist finden die Sitzungen online statt; Termine vor Ort werden individuell vereinbart.",
+        },
+        {
+          question: "In welchen Sprachen finden die Sitzungen statt?",
+          answer: "Auf Englisch oder Griechisch. Serbisch ist auf Anfrage möglich.",
+        },
+        {
+          question: "Wie lange dauert ein Mentoring?",
+          answer: "Das hängt von Ihren Zielen ab. Manchen genügen wenige gezielte Sitzungen, andere folgen über mehrere Monate einem langfristigen Plan. Häufigkeit, Dauer und Konditionen werden nach dem Erstgespräch vereinbart.",
+        },
+      ],
+      closingTitle: "Bereit, loszulegen?",
+      closingText: "Buchen Sie ein kostenloses 30-minütiges Erstgespräch. Wir sprechen darüber, wo Sie stehen, wohin Sie wollen und wie Sie am besten dorthin kommen.",
     },
   }
 };

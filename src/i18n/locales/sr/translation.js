@@ -14,6 +14,11 @@ const translation = {
         subtitle: "Recite Half Half Man-u šta gradite. Besplatan poziv od 30 minuta je dovoljan da definišemo obim, uočimo rizike i dogovorimo sledeće korake.",
         secondaryCta: "Pošalji poruku",
       },
+      mentorship: {
+        title: "Želite da uđete u IT ili da podignete svoje veštine na viši nivo?",
+        text: "Individualno i grupno mentorstvo iz programiranja, razvoja veb i mobilnih aplikacija i sajber bezbednosti, za početnike, one koji menjaju karijeru i profesionalce.",
+        cta: "Pogledaj mentorstvo i coaching",
+      },
     
         
     },
@@ -395,7 +400,11 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
             'Pružamo sveobuhvatna digitalna rešenja prilagođena vašim potrebama.',
             'Svaka usluga je podržana godinama iskustva i dokazanom stručnošću.',
             'Naš fokus je na kreiranju sigurnih, skalabilnih i održivih rešenja.'
-        ]
+        ],
+        mentorship: {
+          title: "Mentorstvo i coaching",
+          description: "Individualno i grupno mentorstvo za sve koji žele da uđu u svet IT-a, programiranja ili sajber bezbednosti, i za profesionalce koji žele da prodube znanje o određenoj tehnologiji.",
+        }
     },
     projects: {
         meta: {
@@ -892,6 +901,280 @@ je retka. On nije samo developer — on je inženjer sa okom dizajnera i umom st
       notFound: {
         title: "Stranica nije pronađena",
         description: "Stranica koju tražite ne postoji ili je premeštena.",
+      },
+    },
+    servicePages: {
+      common: {
+        allServices: "← Sve usluge",
+        learnMore: "Saznaj više",
+        whatYouGet: "Šta dobijate",
+        goodFitFor: "Idealno za",
+        howItWorks: "Kako radimo",
+        relatedWork: "Povezani projekti",
+        faqTitle: "Pitanja",
+        process: [
+          {
+            title: "Besplatan uvodni poziv",
+            text: "Poziv od 30 minuta da razumemo vaše ciljeve, ograničenja i rokove.",
+          },
+          {
+            title: "Obim i plan",
+            text: "Jasan pisani obim sa fazama, rizicima i procenom, pre nego što rad počne.",
+          },
+          {
+            title: "Izrada i pregled",
+            text: "Rad u kratkim iteracijama sa redovnim izveštajima, da vidite napredak i na vreme korigujete pravac.",
+          },
+          {
+            title: "Pokretanje i podrška",
+            text: "Pažljivo puštanje u rad, jasna primopredaja i podrška nakon pokretanja.",
+          },
+        ],
+        topics: "Teme",
+      },
+      webDev: {
+        intro: "Sajtovi, veb i mobilne aplikacije koje su brze, bezbedne i lake za proširivanje: od fokusiranog prezentacionog sajta do kompletnog proizvoda za sve platforme.",
+        deliverables: [
+          "Responsivni sajt ili veb aplikacija u React-u sa Django ili Node backend-om",
+          "iOS i Android aplikacije iz jednog React Native koda, spremne za prodavnice",
+          "Bezbedno urađena prijava, plaćanja i pretplate (Stripe, kupovine u aplikaciji)",
+          "SEO, pristupačnost i performanse ugrađeni od prve verzije",
+        ],
+        goodFor: [
+          "Osnivače koji žele da ideju ili prototip pretvore u pravi proizvod",
+          "Mala preduzeća kojima treba profesionalan i brz sajt",
+          "Timove kojima treba dodatni razvojni kapacitet za novu funkcionalnost ili aplikaciju",
+        ],
+        faq: [
+          {
+            question: "Koliko traje tipičan projekat?",
+            answer: "Fokusiran sajt obično traje nekoliko nedelja. Tipična veb aplikacija traje 2–3 meseca od ideje do pokretanja, u zavisnosti od obima.",
+          },
+          {
+            question: "Možete li da radite na postojećem kodu?",
+            answer: "Da. Počinjemo kratkim pregledom postojećeg koda i arhitekture, a zatim se dogovaramo šta zadržavamo, unapređujemo ili pravimo iznova.",
+          },
+          {
+            question: "Radite li i veb i mobilne aplikacije?",
+            answer: "Da. Veb aplikacije radimo u React-u, a mobilne u React Native-u, sa istim backend-om i često velikim delom zajedničke logike.",
+          },
+        ],
+      },
+      security: {
+        intro: "Penetraciono testiranje, bezbednosne provere i ojačavanje sistema koji pronalaze propuste pre napadača, uz jasne ispravke koje vaš tim može da primeni.",
+        deliverables: [
+          "Penetraciono testiranje veb aplikacija na osnovu OWASP Top 10",
+          "Bezbednosna provera koda, autentifikacije i konfiguracije infrastrukture",
+          "Izveštaj sa prioritetima i jasnim, praktičnim ispravkama",
+          "Pomoć pri primeni ispravki i ponovno testiranje nakon toga",
+        ],
+        goodFor: [
+          "Proizvode pred pokretanje ili one koji rade sa osetljivim podacima",
+          "Timove koji se pripremaju za bezbednosni upitnik ili reviziju klijenta",
+          "Firme koje posle incidenta žele da znaju gde stoje",
+        ],
+        faq: [
+          {
+            question: "Šta obuhvata bezbednosna provera?",
+            answer: "Testiranje autentifikacije, kontrole pristupa, obrade unosa, sesija i konfiguracije po OWASP smernicama, kao i proveru kako se čuvaju tajni podaci i lozinke.",
+          },
+          {
+            question: "Da li će testiranje uticati na sajt koji radi?",
+            answer: "Testiranje se unapred dogovara i ograničava da ne bi bilo prekida. Kad god je moguće, radi se na test (staging) okruženju.",
+          },
+          {
+            question: "Da li samo prijavljujete probleme ili ih i ispravljate?",
+            answer: "Oboje. Dobijate izveštaj sa prioritetima, a ispravke možemo da uradimo mi ili zajedno sa vašim timom.",
+          },
+        ],
+      },
+      tools: {
+        intro: "Alati po meri i automatizacija koji uklanjaju ponavljajući posao, povezuju vaše sisteme i vraćaju vreme vašem timu.",
+        deliverables: [
+          "Interni alati i kontrolne table prilagođeni načinu rada vašeg tima",
+          "Skripte i integracije koje povezuju servise koje već koristite",
+          "Automatizovani tokovi za izveštaje, obradu podataka i objavljivanje",
+          "Dokumentacija kako bi tim mogao da koristi i prilagođava alate",
+        ],
+        goodFor: [
+          "Timove koji svake nedelje gube sate na ručne, ponavljajuće zadatke",
+          "Firme čiji alati ne komuniciraju međusobno",
+          "Proizvode kojima treba pouzdan proces izrade i objavljivanja",
+        ],
+        faq: [
+          {
+            question: "Šta može da se automatizuje?",
+            answer: "Većina ponavljajućeg posla sa jasnim pravilima: prenos podataka između sistema, izveštaji, obrada fajlova, obaveštenja i objavljivanje.",
+          },
+          {
+            question: "Da li moram da zamenim postojeće alate?",
+            answer: "Najčešće ne. Automatizacija najbolje radi preko alata koje već koristite, povezujući ih kroz njihove API-je.",
+          },
+          {
+            question: "Ko održava alate posle?",
+            answer: "Dobijate dokumentovan, čitljiv kod koji možete sami da održavate, ili to možemo mi kroz plan održavanja.",
+          },
+        ],
+      },
+      maintenance: {
+        intro: "Stalna ažuriranja, nadzor i ispravke koji drže vaš sajt ili aplikaciju stabilnim, bezbednim i ažurnim, tako da se problemi uoče pre nego što ih korisnici primete.",
+        deliverables: [
+          "Redovna ažuriranja zavisnosti, frejmvorka i bezbednosne zakrpe",
+          "Nadzor dostupnosti i grešaka uz brzu reakciju",
+          "Rezervne kopije i testiran plan oporavka",
+          "Manja unapređenja i ispravke kako se vaše potrebe menjaju",
+        ],
+        goodFor: [
+          "Firme koje se svakodnevno oslanjaju na svoj sajt ili aplikaciju",
+          "Proizvode koje je napravio neko ko više nije dostupan",
+          "Timove koji žele da se fokusiraju na nove funkcionalnosti, a ne na održavanje",
+        ],
+        faq: [
+          {
+            question: "Šta obuhvata plan održavanja?",
+            answer: "Redovna ažuriranja i bezbednosne zakrpe, nadzor, rezervne kopije, tehničku podršku i određeno vreme za manja unapređenja.",
+          },
+          {
+            question: "Možete li da održavate projekat koji niste vi napravili?",
+            answer: "Da. Počinjemo pregledom da bismo razumeli projekat i njegove rizike, a zatim preuzimamo ažuriranja i podršku.",
+          },
+          {
+            question: "Koliko brzo reagujete na probleme?",
+            answer: "Rokovi za odgovor se dogovaraju u planu. Okvirno odgovaramo u roku od 24 sata radnim danima, a brže kod kritičnih problema.",
+          },
+        ],
+      },
+      performance: {
+        intro: "Analize i ciljana unapređenja koja ubrzavaju učitavanje vašeg sajta ili aplikacije i čine ih glađim za korišćenje, za bolje rangiranje i više konverzija.",
+        deliverables: [
+          "Analiza performansi sa Core Web Vitals pokazateljima i podacima stvarnih korisnika",
+          "Brže učitavanje kroz optimizaciju slika, koda i keširanja",
+          "Optimizacija backend-a i upita ka bazi tamo gde je važno",
+          "Merenja pre i posle da biste videli efekat",
+        ],
+        goodFor: [
+          "Sajtove sa sporim stranicama ili lošim Core Web Vitals rezultatima",
+          "Prodavnice i landing stranice gde brzina utiče na prodaju",
+          "Aplikacije koje su postale spore kako su rasle",
+        ],
+        faq: [
+          {
+            question: "Zašto je brzina stranice važna?",
+            answer: "Brze stranice zadržavaju posetioce, bolje konvertuju i bolje se rangiraju: Google koristi Core Web Vitals kao signal za rangiranje.",
+          },
+          {
+            question: "Kako merite poboljšanje?",
+            answer: "Merimo pre i posle laboratorijskim alatima i podacima stvarnih korisnika i rezultate delimo u kratkom izveštaju.",
+          },
+          {
+            question: "Da li sajt mora da se pravi iznova?",
+            answer: "Retko. Najveći deo poboljšanja dolazi od ciljanih izmena slika, učitavanja koda, keširanja i sporih upita.",
+          },
+        ],
+      },
+      consulting: {
+        intro: "Jasni, nezavisni saveti o arhitekturi, tehnologiji i bezbednosti, da se važne odluke donesu rano, dok ih je još jeftino menjati.",
+        deliverables: [
+          "Izbor arhitekture i tehnologija za novi proizvod",
+          "Pregled postojećeg sistema sa planom prioriteta",
+          "Smernice za bezbednost i skalabilnost pre pokretanja",
+          "Drugo mišljenje o ponudama, procenama i dobavljačima",
+        ],
+        goodFor: [
+          "Netehničke osnivače kojima treba pouzdan tehnički partner",
+          "Timove pred velikom odlukom: prepisati, migrirati ili skalirati",
+          "Firme koje procenjuju ponudu ili predračun neke agencije",
+        ],
+        faq: [
+          {
+            question: "Kako izgleda konsultantska saradnja?",
+            answer: "Obično počinje pozivom i analizom vaše situacije, zatim sledi pisana preporuka i, po potrebi, naredni sastanci.",
+          },
+          {
+            question: "Možete li da mi pomognete da izaberem tehnologije?",
+            answer: "Da. Preporučujemo tehnologije prema vašim ciljevima, timu, budžetu i rokovima, a ne prema trendovima.",
+          },
+          {
+            question: "Može li konsalting da se nastavi razvojem?",
+            answer: "Da. Mnogi projekti počinju konsaltingom i nastavljaju se razvojem, ali plan slobodno možete dati bilo kom timu.",
+          },
+        ],
+        seeAlso: "Želite da obučite svoj tim za novu tehnologiju ili bezbedno programiranje?",
+      },
+      mentorship: {
+        intro: "Lično mentorstvo, individualno ili u malim grupama, za one koji počinju u IT-u, programiranju ili sajber bezbednosti, i za profesionalce koji žele da savladaju određenu tehnologiju.",
+        deliverables: [
+          "Individualni ili grupni časovi od 60 do 90 minuta, onlajn ili uživo",
+          "Lični plan učenja, kratkoročni ili dugoročni, prilagođen vašim ciljevima",
+          "Praktične vežbe i pravi projekti, ne samo teorija",
+          "Iskrene povratne informacije o vašem kodu, projektima i sledećim koracima u karijeri",
+        ],
+        goodFor: [
+          "Početnike koji prave prve korake u IT-u i programiranju",
+          "One koji menjaju karijeru i prelaze u razvoj softvera ili sajber bezbednost",
+          "Profesionalce koji žele da prodube znanje o određenoj tehnologiji",
+          "Ljubitelje tehnologije kojima treba strukturisano, lično vođenje",
+        ],
+        topics: [
+          {
+            title: "Osnove informacionih tehnologija",
+            text: "Kako rade računari, mreže, internet i operativni sistemi, i alati koje koristi svaki IT profesionalac.",
+          },
+          {
+            title: "Osnove programiranja i softverskog inženjerstva",
+            text: "Rešavanje problema, čist kod, verzionisanje uz Git, testiranje i kako se pravi pravi softver.",
+          },
+          {
+            title: "Programski jezici",
+            text: "Naučite novi jezik ili produbite onaj koji koristite, od prvih koraka do čistog, profesionalnog koda.",
+          },
+          {
+            title: "Veb i mobilni frejmvorci",
+            text: "Savremeni frejmvorci kao što su React, React Native i Django, kroz izradu pravih projekata.",
+          },
+          {
+            title: "Sajber bezbednost",
+            text: "Osnove bezbednosti, česte ranjivosti, bezbedno programiranje i uvod u penetraciono testiranje.",
+          },
+        ],
+        process: [
+          {
+            title: "Besplatan uvodni poziv",
+            text: "Poziv od 30 minuta o vašem iskustvu, ciljevima i formatu koji vam odgovara.",
+          },
+          {
+            title: "Vaš plan učenja",
+            text: "Kratkoročni ili dugoročni plan, napravljen na osnovu toga gde ste sada i gde želite da stignete.",
+          },
+          {
+            title: "Časovi",
+            text: "Redovni časovi od 60 do 90 minuta, individualno ili u grupi, onlajn ili uživo.",
+          },
+          {
+            title: "Vežba i povratne informacije",
+            text: "Vežbe i projekti između časova, uz povratne informacije i prilagođavanja kako napredujete.",
+          },
+        ],
+        faq: [
+          {
+            question: "Da li mi je potrebno prethodno iskustvo?",
+            answer: "Ne. Mentorstvo se planira prema vašem polaznom nivou, od potpunog početnika do iskusnog profesionalca.",
+          },
+          {
+            question: "Da li su časovi onlajn ili uživo?",
+            answer: "Moguće je i jedno i drugo. Časovi su najčešće onlajn, a časovi uživo se dogovaraju pojedinačno.",
+          },
+          {
+            question: "Na kom jeziku se održavaju časovi?",
+            answer: "Na engleskom ili grčkom. Srpski je moguć na zahtev.",
+          },
+          {
+            question: "Koliko traje mentorstvo?",
+            answer: "Zavisi od vaših ciljeva. Nekima je dovoljno nekoliko ciljanih časova, a neki prate dugoročni plan nekoliko meseci. Učestalost, trajanje i uslovi se dogovaraju posle uvodnog poziva.",
+          },
+        ],
+        closingTitle: "Spremni da počnete da učite?",
+        closingText: "Zakažite besplatan uvodni poziv od 30 minuta. Razgovaraćemo o tome gde ste sada, gde želite da stignete i kako da najbolje dođete do toga.",
       },
     },
 };
