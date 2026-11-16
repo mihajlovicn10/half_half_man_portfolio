@@ -1,100 +1,110 @@
+# Half Half Man — Portfolio
 
-# 🌐 Half-Half Man – Web Development & Security Portfolio
+Production site for **Half Half Man**: freelance web development, cybersecurity, and digital craft.
 
-Welcome to my official portfolio project!  
-This is my digital business card where I present my knowledge, skills, and vision – as a developer, security consultant, and builder of a new IT era.
+Built for prospective clients and collaborators who want to evaluate services, case studies, and contact options before booking a call.
 
----
-
-## 📌 About the Project
-
-The goal of this project is to:
-- Present my personal brand: **Half-Half Man**
-- Demonstrate skills in web development and security
-- Connect with clients and collaborators
-- Build a base for future monetization (blog, AdSense, courses, digital products)
+**Live:** [https://half-half-man.com](https://half-half-man.com)
 
 ---
 
-## ⚙️ Technologies Used
+## Stack
 
-- React.js (Vite)
-- Tailwind CSS
-- JavaScript (ES6+)
-- Git & GitHub
-- HTML5 & CSS3
-- (Future plans: Node.js, Firebase, CMS, API integrations)
+| Layer | Choice |
+|-------|--------|
+| UI | React 18, Vite 6, Tailwind CSS, Framer Motion |
+| CMS | Sanity (`production` dataset, public reads — no browser token) |
+| i18n | i18next — EN, DE, FR, ES, IT, EL, SR |
+| Analytics | GA4 (`react-ga4`) after cookie consent + Consent Mode |
+| Contact | Formspree; Calendly booking |
+| Hosting | Cloudflare Workers & Pages (`himportfolio`) via Wrangler |
+| SEO | Build-time prerender, `sitemap.xml`, `llms.txt`, JSON-LD, real HTTP security headers |
+
+Fonts are self-hosted (`@fontsource` Poppins + Manrope for Greek/Cyrillic). No Google Fonts, AdSense, or GTM on the site.
 
 ---
 
-## 📂 Project Structure
+## What’s in production
+
+- **Home** — conversion-focused hero, services, featured work, testimonials, CTA
+- **Services** — dedicated pages (`/services/:slug`) plus Mentorship & Coaching
+- **Projects** — case studies (including MiniVod web & mobile)
+- **Blog** — Sanity-backed posts, prerendered at build time
+- **Contact** — Formspree form, Calendly embed, thank-you page (`/thank-you`, noindex)
+- **FAQ / Privacy** — GDPR-oriented privacy policy (controller, providers, rights)
+- **Consent** — cookie banner; analytics only after Accept
+- **Mobile** — sticky “Book a call” CTA; responsive layout
+- **Social** — Facebook, Instagram, LinkedIn, GitHub (no X/Twitter profile)
+
+---
+
+## Project structure
 
 ```
 src/
-│
-├── assets/             # Images, logo, icons
-├── components/         # Shared components (Navbar, Footer, Button, Card, Spinner etc.)
-├── pages/              # Individual pages (Home, About, Contact, Blog)
-├── data/               # Dummy data and configurations
-└── App.jsx             # Main application
+├── assets/           # Images, logo, icons (WebP where possible)
+├── components/       # Layout, CookieBanner, Chatbot, shared UI
+├── config/           # Contact emails, routes list, security headers
+├── hooks/
+├── i18n/locales/     # 7 language packs
+├── pages/            # Home, Services, Projects, Blog, Contact, …
+├── routes.js         # Lazy-loaded route table (code-split per page)
+└── utils/            # analytics, consent, Sanity, SEO, structured data
+worker/               # Cloudflare Worker (SPA shell vs real 404)
+scripts/
+├── postbuild.mjs     # Prerender routes, sitemap, llms.txt, headers
+└── optimize-image.mjs
+docs/
+└── AUTO_REBUILD.md   # Sanity webhook → Cloudflare Deploy Hook
+wrangler.jsonc
 ```
 
 ---
 
-## 🚀 Getting Started (Locally)
+## Local development
 
-1. Clone the repository:
-```bash
-git clone https://github.com/your-username/half_half_man_portfolio.git
-```
+**Requirements:** Node.js 18+
 
-2. Install dependencies:
 ```bash
+git clone https://github.com/mihajlovicn10/half_half_man_portfolio.git
+cd half_half_man_portfolio
 npm install
-```
-
-3. Run development server:
-```bash
 npm run dev
 ```
 
----
+Useful scripts:
 
-## 💬 Commit Naming Convention
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build + prerender / sitemap / headers |
+| `npm run preview` | Preview the `dist/` build |
+| `npm run deploy` | Build and deploy with Wrangler |
+| `npx wrangler dev --port 8787` | Local Worker + assets |
 
-We follow the **Conventional Commits** standard:
-
-| Type       | Purpose                              |
-|------------|--------------------------------------|
-| `feat:`    | New features                         |
-| `fix:`     | Bug fixes                            |
-| `docs:`    | Documentation changes                |
-| `style:`   | CSS or UI changes (no logic)         |
-| `refactor:`| Code refactoring                     |
-| `chore:`   | Other technical tasks                |
-
-Example:
-```
-feat: Added responsive Footer component  
-fix: Corrected padding issue on Navbar  
-```
+No `.env.production` with Sanity tokens is required for the public site. Blog content uses the public Sanity dataset and CORS.
 
 ---
 
-## ✨ To-Do / Roadmap
+## Deploy
 
-- [ ] CMS Integration (Blog module)
-- [ ] AdSense Integration
-- [ ] SEO Optimization
-- [ ] Contact Forms / Email API Integration
-- [ ] Digital Product Sales (Bots, Courses)
-- [ ] Multi-language support (EN/DE/FR/ES/IT/GR/RS)
+1. Push to `master` (Cloudflare build: `npm run build`, deploy: `npx wrangler deploy`)
+2. Or run `npm run deploy` with Wrangler credentials
+
+Cloudflare builds `dist/` itself — do not commit build output.
+
+Optional: when a Sanity blog post is published, a Deploy Hook can rebuild the site so prerender + sitemap stay current — see [docs/AUTO_REBUILD.md](docs/AUTO_REBUILD.md).
 
 ---
 
-💬 Author
-Developed by Half-Half Man,
-Synthesis of Code and Water.
+## License
 
-🔗 Portfolio Website - www.half-half-man.com
-📧 nmihajlovic.dev@gmail.com
+MIT — see [LICENSE](LICENSE).
+
+---
+
+## Author
+
+**Half Half Man** — Synthesis of Code and Water.
+
+- Site: [half-half-man.com](https://half-half-man.com)
