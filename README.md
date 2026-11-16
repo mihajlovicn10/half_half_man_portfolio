@@ -2,6 +2,8 @@
 
 Production site for **Half Half Man**: freelance web development, cybersecurity, and digital craft.
 
+Built for prospective clients and collaborators who want to evaluate services, case studies, and contact options before booking a call.
+
 **Live:** [https://half-half-man.com](https://half-half-man.com)
 
 ---
